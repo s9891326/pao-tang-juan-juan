@@ -1,0 +1,24 @@
+// 用機器人跑每一天，看目標訂得合不合理。node tools/balance.mjs
+import { DAYS, UPGRADES, config, unlockedAt } from '../js/data.js';
+import { Game, suggest, perform } from '../js/game.js';
+
+export function simulate(day, ups, delay, seed) {
+  const D = DAYS[day];
+  const g = new Game({ mode: 'day', seed, menu: unlockedAt(day), cfg: config(ups), dur: D.dur, gap: D.gap, patience: D.patience, level: day, starRate: D.star ?? 0.1 });
+  let next = 0.5;
+  while (!g.over && g.t < 300) { g.tick(0.05); if (g.t >= next) { const s = suggest(g); perform(g, s); next = g.t + delay * (s?.act === 'shave' ? 1.4 : 1); } }
+  return g;
+}
+const ORDER = ['blade', 'board', 'fan', 'recipe', 'drink', 'stool', 'fryer', 'sign'];
+if (process.argv[1].endsWith('balance.mjs')) for (const delay of [0.45, 0.7, 1.0, 1.3]) {
+  const ups = {}; let coins = 0; const row = [];
+  for (let d = 0; d < DAYS.length; d++) {
+    const runs = Array.from({ length: 20 }, (_, s) => simulate(d, ups, delay, s * 77 + d));
+    const avg = Math.round(runs.reduce((s, g) => s + g.revenue, 0) / 20);
+    const lost = (runs.reduce((s, g) => s + g.lost, 0) / 20).toFixed(1);
+    coins += avg;
+    for (let again = true; again;) { again = false; for (const k of ORDER) { const c = UPGRADES[k].cost[ups[k] || 0]; if (c && c <= coins) { coins -= c; ups[k] = (ups[k] || 0) + 1; again = true; break; } } }
+    row.push(`${avg}/${DAYS[d].goal}(${lost})`);
+  }
+  console.log(`動作間隔 ${delay}s:`, row.join(' '));
+}
