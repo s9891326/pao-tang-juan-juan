@@ -41,18 +41,17 @@ test('吃霸王餐：抓到才有錢', () => {
   const g = mk(); seat(g, {}, { who: 'thief' }); g.boards[0] = { skin: true, powder: 1, scoops: ['taro'], rolled: true };
   g.deliver({ type: 'roll', b: 0 }, 0); assert.equal(g.revenue, 0); g.catchThief(0); assert.equal(g.revenue, 90);
 });
-const pourTo = (g, i, amount) => { g.hold(i, true, amount); while (g.flow[i] != null) g.tick(0.02); };
-test('飲料：要裝到線、冰塊對、有蓋才能送', () => {
-  const g = mk(); seat(g, {}); g.seats[0].items = [{ type: 'tea', ice: true, done: false }];
-  assert.equal(g.hold(0, true), false); g.placeCup(0); g.topCup('ice', 0);
-  pourTo(g, 0, 0.4); assert.equal(g.deliver({ type: 'cup', i: 0 }, 0), false); assert.equal(g.wrong, 0);
-  pourTo(g, 0, 0.9); assert.equal(drinkKind(g.cups[0]), 'tea');
-  assert.equal(g.deliver({ type: 'cup', i: 0 }, 0), false); g.topCup('lid', 0);
+const pour = (g, i) => { assert.ok(g.tap(i)); while (g.flow[i] != null) g.tick(0.02); };
+test('飲料：點一下自動放杯子裝滿，冰塊對、有蓋才能送', () => {
+  const g = mk({ menu: unlockedAt(8) }); seat(g, {}); g.seats[0].items = [{ type: 'tea', ice: true, done: false }];
+  assert.ok(g.tap(0)); assert.equal(g.deliver({ type: 'cup', i: 0 }, 0), false); assert.equal(g.wrong, 0);
+  while (g.flow[0] != null) g.tick(0.02); assert.equal(drinkKind(g.cups[0]), 'tea'); assert.equal(g.tap(0), false);
+  assert.ok(g.topCup('ice')); assert.equal(g.deliver({ type: 'cup', i: 0 }, 0), false); assert.ok(g.topCup('lid'));
   assert.ok(g.deliver({ type: 'cup', i: 0 }, 0)); assert.equal(g.cups[0], null);
 });
-test('飲料：各半要換邊裝，按太久會滿出來', () => {
-  const g = mk(); g.placeCup(0); pourTo(g, 0, 0.45); g.moveCup(0, 1); pourTo(g, 1, 0.9); assert.equal(drinkKind(g.cups[1]), 'mix');
-  g.placeCup(0); g.hold(0, true); for (let i = 0; i < 100; i++) g.tick(0.05); assert.ok(g.cups[0].spill); assert.equal(g.topCup('lid', 0), false);
+test('飲料：有各半以後，兩邊各點一下是各半，同一邊兩下是整杯', () => {
+  const g = mk(); pour(g, 0); assert.equal(drinkKind(g.cups[0]), null); pour(g, 1); assert.equal(g.cups[0], null); assert.equal(drinkKind(g.cups[1]), 'mix');
+  pour(g, 0); pour(g, 0); assert.equal(drinkKind(g.cups[0]), 'tea');
 });
 test('梅粉要跟點單一樣', () => {
   const g = mk(); seat(g, {}); g.seats[0].items = [{ type: 'balls', plum: true, done: false }]; g.shelf.push({ plum: false });

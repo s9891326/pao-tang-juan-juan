@@ -35,8 +35,6 @@ const SFX = {
   poke: () => { tone(880, 0.12, { to: 1250, vol: 0.16 }); noise(0.05, 1500, 0.2); },
   shoo: () => { tone(1100, 0.3, { to: 420, vol: 0.15 }); SFX.coin(); },
   pick: () => tone(330, 0.06, { to: 440, vol: 0.12, type: 'sine' }),
-  shake: () => noise(0.07, 4200, 0.16, { q: 0.7 }),
-  spill: () => { noise(0.5, 900, 0.25, { q: 0.5 }); tone(300, 0.3, { to: 120, vol: 0.12 }); },
   rush: () => [784, 988, 784, 988, 1175].forEach((f, i) => tone(f, 0.16, { at: i * 0.1, vol: 0.14 })),
   add: () => tone(420, 0.1, { to: 260, vol: 0.2, type: 'sine' }),
   roll: () => { noise(0.2, 900, 0.16, { q: 0.6 }); tone(300, 0.2, { to: 620, vol: 0.14 }); },

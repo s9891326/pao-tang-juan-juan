@@ -37,11 +37,11 @@ export const priceOf = (it, bonus = 0) => it.type === 'roll'
   : PRICE[it.type] + (it.plum ? PRICE.plum : 0);
 
 export const CAT_TIME = 6;
-const emptyCup = () => ({ tea: 0, melon: 0, ice: false, lid: false, spill: false });
+const emptyCup = () => ({ tea: 0, melon: 0, ice: false, lid: false });
 /** 杯子裡現在算哪一種飲料；還沒裝好就是 null */
 export function drinkKind(c) {
   const sum = c.tea + c.melon;
-  if (c.spill || sum < FILL.min) return null;
+  if (sum < FILL.min) return null;
   const m = c.melon / sum;
   return m < 0.12 ? 'tea' : m > 0.88 ? 'melon' : m >= 0.3 && m <= 0.7 ? 'mix' : 'bad';
 }
@@ -59,7 +59,7 @@ export class Game {
     this.powder = this.pk ? 3 : 0; this.acc = 0; this.block = 1; this.reload = 0;
     this.boards = Array.from({ length: cfg.boards }, emptyBoard); this.active = 0;
     this.fry = Array(cfg.fry).fill(null); this.shelf = [];
-    this.cups = [null, null]; this.flow = [null, null];   // 兩個龍頭各一個杯位；flow 是正在裝時的停水高度
+    this.cups = [null, null]; this.flow = [null, null]; this.lastCup = 0;   // 兩個龍頭各一個杯位；flow 是正在裝時的停水高度
     this.cat = null; this.catIn = (14 + this.rand() * 12) * cfg.catGap;
     this.revenue = 0; this.tips = 0; this.served = 0; this.lost = 0; this.wrong = 0; this.combo = 0; this.bestCombo = 0; this.hearts = 3;
   }
@@ -80,9 +80,7 @@ export class Game {
       if (stop == null) return;
       const c = this.cups[i];
       c[DRINKS[i]] += dt / this.cfg.pour;
-      const sum = c.tea + c.melon;
-      if (sum >= stop) this.hold(i, false);
-      else if (sum > FILL.max) { c.spill = true; this.flow[i] = null; this.emit('spill', { i }); }
+      if (c.tea + c.melon >= stop) { this.flow[i] = null; this.emit('poured', { i }); }
     });
     this.seats.forEach((c, i) => c && this.tickCustomer(c, i, dt));
     if (this.over) return;
@@ -177,7 +175,7 @@ export class Game {
   add(id, at = null) {
     if (this.over || !this.menu.has(id)) return false;
     if (id === 'skin') {
-      const i = at ?? this.boards.findIndex((b) => !b.skin);
+      const i = at ?? this.boards.findIndex((b, k) => !b.skin && this.cat?.b !== k);
       if (i < 0) return this.no('砧板滿了');
       if (this.blocked(i)) return false;
       if (this.boards[i].skin) return this.no('這塊砧板有東西了');
@@ -225,9 +223,11 @@ export class Game {
     if (s === 'done') { if (this.shelf.length >= 4) return this.no('架子滿了'); this.shelf.push({ plum: false }); }
     this.fry[i] = null; this.emit('lift', { i, burnt: s === 'burnt' }); return true;
   }
-  addPlum(k) {
+  /** 沒指定就撒在第一份還沒撒的 */
+  addPlum(k = Math.max(0, this.shelf.findIndex((b) => !b.plum))) {
     const b = this.shelf[k];
-    if (this.over || !b || !this.menu.has('plum')) return false;
+    if (this.over || !this.menu.has('plum')) return false;
+    if (!b) return this.no('架上沒有地瓜球');
     if (b.plum) return this.no('已經撒過了');
     b.plum = true; this.emit('add', { id: 'plum' }); return true;
   }
@@ -236,32 +236,35 @@ export class Game {
   placeCup(i) {
     if (this.over || !this.menu.has(DRINKS[i])) return false;
     if (this.cups[i]) return this.no('這裡有杯子了');
-    this.cups[i] = emptyCup(); this.emit('cup', { i }); return true;
+    this.cups[i] = emptyCup(); this.lastCup = i; this.emit('cup', { i }); return true;
   }
   moveCup(i, to) {
     if (this.over || !this.cups[i] || i === to || !this.menu.has(DRINKS[to])) return false;
     if (this.cups[to]) return this.no('那邊有杯子了');
-    this.flow[i] = null; this.cups[to] = this.cups[i]; this.cups[i] = null; this.emit('cup', { i: to }); return true;
+    this.flow[i] = null; this.cups[to] = this.cups[i]; this.cups[i] = null; this.lastCup = to; this.emit('cup', { i: to }); return true;
   }
   dumpCup(i) { if (this.over || !this.cups[i]) return false; this.cups[i] = null; this.flow[i] = null; this.emit('trash', {}); return true; }
-  /** 按住／放開龍頭。stop：裝到這個高度自動停 */
-  hold(i, on, stop = null) {
-    if (!on) { if (this.flow[i] == null) return false; this.flow[i] = null; this.emit('poured', { i }); return true; }
-    const c = this.cups[i];
-    if (this.over || !this.menu.has(DRINKS[i])) return false;
-    if (!c) return this.no('先放一個杯子');
-    if (c.lid) return this.no('蓋上就不能再裝了');
-    if (c.spill) return this.no('滿出來了，倒掉重裝');
-    const auto = this.cfg.autoStop && c.tea + c.melon < FILL.line ? FILL.line : Infinity;
-    this.flow[i] = stop ?? auto; this.emit('pour', { i }); return true;
+  /** 點龍頭：沒杯子會自動放。有「各半」以後一下是半杯，之前一下就裝滿 */
+  tap(i) {
+    if (this.over || !this.menu.has(DRINKS[i]) || this.flow[i] != null) return false;
+    const halves = this.menu.has('mix'), other = this.cups[1 - i];
+    if (!this.cups[i]) {
+      const half = halves && other && !other.lid && this.flow[1 - i] == null && other.tea + other.melon > 0 && !drinkKind(other);
+      if (half) this.moveCup(1 - i, i); else this.placeCup(i);
+    }
+    const c = this.cups[i], sum = c.tea + c.melon;
+    if (c.lid) return this.no('這杯已經蓋上了');
+    if (drinkKind(c)) return this.no('這杯裝滿了');
+    this.lastCup = i; this.flow[i] = halves && sum < FILL.line / 2 - 0.05 ? FILL.line / 2 : FILL.line;
+    this.emit('pour', { i }); return true;
   }
-  topCup(id, i) {
+  /** 沒指定杯子時，先選剛剛碰過的那杯 */
+  topCup(id, i = [this.lastCup, 1 - this.lastCup].find((k) => { const c = this.cups[k]; return c && !c.lid && (id === 'ice' ? !c.ice : drinkKind(c)); }) ?? (this.cups[this.lastCup] ? this.lastCup : 1 - this.lastCup)) {
     const c = this.cups[i];
     if (this.over || !this.menu.has(id)) return false;
     if (!c) return this.no('先放一個杯子');
     if (c.lid) return this.no('已經蓋上了');
     if (id === 'ice') { if (c.ice) return this.no('已經加冰了'); c.ice = true; } else {
-      if (c.spill) return this.no('滿出來了，倒掉重裝');
       if (!drinkKind(c)) return this.no('還沒裝滿');
       this.flow[i] = null; c.lid = true;
     }
@@ -290,7 +293,6 @@ export class Game {
     if (c?.state !== 'wait') return false;
     if (src.type === 'cup') {
       const u = this.cups[src.i];
-      if (u.spill) return this.no('滿出來了，倒掉重裝');
       if (!drinkKind(u)) return this.no('還沒裝滿');
       if (this.menu.has('lid') && !u.lid) return this.no('還沒蓋杯蓋');
       this.flow[src.i] = null;
@@ -309,8 +311,8 @@ export class Game {
     this.combo++; this.bestCombo = Math.max(this.bestCombo, this.combo); this.served++;
     let pay = c.items.reduce((s, it) => s + priceOf(it, this.cfg.price), 0);
     let tip = Math.round(pay * 0.3 * ratio * this.cfg.tip) + Math.min(this.combo - 1, 10) * this.cfg.combo;
-    const fast = ratio >= 0.72;   // 手腳快的獎勵
-    if (fast) tip += 10;
+    const fast = ratio >= this.cfg.fastAt;   // 手腳快的獎勵
+    if (fast) tip += this.cfg.fastPay;
     if (c.who === 'star') { pay *= 2; tip *= 2; }
     c.age = 0;
     if (c.who === 'thief' && !this.pk) { c.state = 'flee'; c.owed = pay * 2; this.emit('flee', { i, c, secs }); }
@@ -332,16 +334,18 @@ function suggestDrink(g, needs) {
   for (let i = 0; i < 2; i++) {
     const c = g.cups[i];
     if (!c) continue;
-    const k = c.spill || c.lid ? -1 : left.findIndex((it) => { const t = cupGoal(it); return (!c.ice || it.ice) && c.tea <= t.tea + 0.12 && c.melon <= t.melon + 0.12; });
-    if (k < 0) { if (c.spill || needs.length) return { act: 'dump', i }; continue; }
+    const k = c.lid ? -1 : left.findIndex((it) => { const t = cupGoal(it); return (!c.ice || it.ice) && c.tea <= t.tea + 0.12 && c.melon <= t.melon + 0.12; });
+    if (k < 0) { if (needs.length) return { act: 'dump', i }; continue; }
     const it = left.splice(k, 1)[0], t = cupGoal(it);
     if (it.ice && !c.ice) return { act: 'top', id: 'ice', i };
     if (drinkKind(c) === it.type) return { act: 'top', id: 'lid', i };
     const tap = c.tea < t.tea - 0.1 ? 0 : 1;
-    if (tap === i) return { act: 'pour', i, stop: tap === 0 ? t.tea : FILL.line, half: it.type === 'mix' && tap === 0 };
-    if (free(tap)) return { act: 'move', i, to: tap };
+    if (g.flow[i] == null && (tap === i || free(tap))) return { act: 'pour', i: tap };
   }
-  for (const it of left) { const i = it.type === 'melon' ? 1 : 0; if (free(i)) return { act: 'cup', i }; }
+  for (const it of left) {
+    const i = it.type === 'melon' ? 1 : 0;
+    if (free(i)) return g.cups[1 - i] ? { act: 'cup', i } : { act: 'pour', i };
+  }
   return null;
 }
 
@@ -388,7 +392,7 @@ export function perform(g, s, shaveDist = 400) {
   ({
     shave: () => g.shave(shaveDist), add: () => g.add(s.id, s.i), roll: () => g.roll(s.i), trash: () => g.trash(s.i),
     fry: () => g.fryStart(), lift: () => g.fryLift(s.i), plum: () => g.addPlum(s.k),
-    cup: () => g.placeCup(s.i), move: () => g.moveCup(s.i, s.to), dump: () => g.dumpCup(s.i), top: () => g.topCup(s.id, s.i), pour: () => g.hold(s.i, true, s.stop),
+    cup: () => g.placeCup(s.i), dump: () => g.dumpCup(s.i), top: () => g.topCup(s.id, s.i), pour: () => g.tap(s.i),
     deliver: () => g.deliver(s.src, s.i), catch: () => g.catchThief(s.i), shoo: () => g.shoo(),
   })[s.act]?.();
 }
