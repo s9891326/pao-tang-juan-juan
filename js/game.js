@@ -46,6 +46,16 @@ export function drinkKind(c) {
   return m < 0.12 ? 'tea' : m > 0.88 ? 'melon' : m >= 0.3 && m <= 0.7 ? 'mix' : 'bad';
 }
 
+/** 做得多像客人點的：1 是全對，每錯一樣少兩成，最低 0.2 */
+export function rollQuality(it, b) {
+  let miss = Math.abs(it.powder - b.powder);
+  let extra = 0, lack = 0;
+  for (const s of SCOOPS) { const d = b.scoops.filter((x) => x === s).length - it.scoops.filter((x) => x === s).length; if (d > 0) extra += d; else lack -= d; }
+  miss += Math.max(extra, lack);
+  for (const k of ['cilantro', 'mochi', 'milk']) if (!!it[k] !== !!b[k]) miss++;
+  return Math.max(0.2, 1 - miss * 0.2);
+}
+
 export class Game {
   /** mode: day | endless | race（先做完 target 份）| timed（dur 秒內賺最多） */
   constructor({ mode = 'day', seed = 1, menu, cfg, dur = 90, gap = 8, patience = 40, level = 0, target = 0, starRate = 0.1, emit = () => {} }) {
@@ -171,6 +181,12 @@ export class Game {
     const i = this.boards.findIndex((b) => b.skin && !b.rolled);
     if (i >= 0) this.active = i;
   }
+  /** 換成在第 i 塊砧板上加料 */
+  select(i) {
+    const b = this.boards[i];
+    if (this.over || !b?.skin || b.rolled || i === this.active || this.blocked(i)) return false;
+    this.active = i; this.emit('select', { b: i }); return true;
+  }
   /** 把料放上第 i 塊砧板 */
   add(id, at = null) {
     if (this.over || !this.menu.has(id)) return false;
@@ -281,6 +297,14 @@ export class Game {
         : (it) => { const u = this.cups[src.i]; return drinkKind(u) === it.type && !!it.ice === u.ice && (u.lid || !this.menu.has('lid')); };
     return c.items.find((it) => !it.done && fits(it)) || null;
   }
+  /** 東西不完全對時，找客人還沒拿到的同類餐點裡最像的一份 */
+  closest(src, c) {
+    if (c?.state !== 'wait' || !this.has(src)) return null;
+    const isDrink = (it) => it.type !== 'roll' && it.type !== 'balls', u = this.cups[src.i];
+    const score = src.type === 'roll' ? (it) => rollQuality(it, this.boards[src.b]) : src.type === 'balls' ? () => 0.5
+      : (it) => Math.max(0.2, (drinkKind(u) === it.type ? 1 : 0.4) - (!!it.ice !== u.ice ? 0.2 : 0) - (this.menu.has('lid') && !u.lid ? 0.2 : 0));
+    return c.items.filter((it) => !it.done && (src.type === 'cup' ? isDrink(it) : it.type === src.type)).map((it) => ({ it, q: score(it) })).sort((a, b) => b.q - a.q)[0] || null;
+  }
   /** seat 省略時，自動送給最急的那位符合的客人 */
   deliver(src, seat = null) {
     if (this.over || !this.has(src) || (src.type === 'roll' && this.blocked(src.b))) return false;
@@ -294,29 +318,41 @@ export class Game {
     if (src.type === 'cup') {
       const u = this.cups[src.i];
       if (!drinkKind(u)) return this.no('還沒裝滿');
-      if (this.menu.has('lid') && !u.lid) return this.no('還沒蓋杯蓋');
+      if (this.mode === 'race' && this.menu.has('lid') && !u.lid) return this.no('還沒蓋杯蓋');
       this.flow[src.i] = null;
     }
-    const it = this.match(src, c);
+    let it = this.match(src, c), q = 1;
+    if (!it) {
+      const near = this.closest(src, c);
+      if (!near) return this.no('他沒有點這個');
+      // 搶單賽比誰先做完，所以一定要做對；其他模式做錯也收，只是錢比較少
+      if (this.mode !== 'race') ({ it, q } = near);
+    }
     if (!it) { this.wrong++; this.combo = 0; c.patience = Math.max(0.1, c.patience - c.max * 0.15); this.emit('wrong', { i: seat, c }); return false; }
     if (src.type === 'roll') { this.boards[src.b] = emptyBoard(); this.fixActive(); } else if (src.type === 'balls') this.shelf.splice(src.k, 1); else this.cups[src.i] = null;
-    it.done = true;
-    this.emit('deliver', { i: seat, c, it });
-    if (c.items.every((x) => x.done)) this.complete(c, seat); else c.patience = Math.min(c.max, c.patience + c.max * 0.15);
+    it.done = true; it.q = q;
+    if (q < 1) { this.wrong++; this.combo = 0; }
+    this.emit('deliver', { i: seat, c, it, q });
+    if (c.items.every((x) => x.done)) this.complete(c, seat); else if (q === 1) c.patience = Math.min(c.max, c.patience + c.max * 0.15);
     return true;
   }
   complete(c, i) {
     const ratio = c.patience / c.max;
     const secs = c.age;
-    this.combo++; this.bestCombo = Math.max(this.bestCombo, this.combo); this.served++;
-    let pay = c.items.reduce((s, it) => s + priceOf(it, this.cfg.price), 0);
-    let tip = Math.round(pay * 0.3 * ratio * this.cfg.tip) + Math.min(this.combo - 1, 10) * this.cfg.combo;
-    const fast = ratio >= this.cfg.fastAt;   // 手腳快的獎勵
+    const good = c.items.reduce((s, it) => s + (it.q ?? 1), 0) / c.items.length, clean = good === 1;
+    c.meh = !clean;
+    if (clean) this.combo++; else this.combo = 0;
+    this.bestCombo = Math.max(this.bestCombo, this.combo); this.served++;
+    let pay = c.items.reduce((s, it) => s + Math.round(priceOf(it, this.cfg.price) * (it.q ?? 1)), 0);
+    let tip = !clean ? 0 : Math.round(pay * 0.3 * ratio * this.cfg.tip) + Math.min(this.combo - 1, 10) * this.cfg.combo;
+    const fast = clean && ratio >= this.cfg.fastAt;   // 手腳快的獎勵
     if (fast) tip += this.cfg.fastPay;
     if (c.who === 'star') { pay *= 2; tip *= 2; }
     c.age = 0;
     if (c.who === 'thief' && !this.pk) { c.state = 'flee'; c.owed = pay * 2; this.emit('flee', { i, c, secs }); }
-    else { c.state = 'happy'; this.earn(pay, tip); this.emit('complete', { i, c, pay, tip, secs, fast }); }
+    else { c.state = 'happy'; this.earn(pay, tip); this.emit('complete', { i, c, pay, tip, secs, fast, clean }); }
+    // 無限模式太離譜會扣一顆心，不然亂丟就能一直撐下去
+    if (this.mode === 'endless' && good < 0.6) { this.emit('upset', { i }); if (--this.hearts <= 0) this.end(); }
     if (this.mode === 'race' && this.served >= this.target) this.end();
   }
   earn(pay, tip = 0) { this.revenue += pay + tip; this.tips += tip; }

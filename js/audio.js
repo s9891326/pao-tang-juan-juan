@@ -34,6 +34,7 @@ const SFX = {
   shaved: () => { noise(0.12, 5200, 0.12); tone(760, 0.07, { vol: 0.07 }); },
   poke: () => { tone(880, 0.12, { to: 1250, vol: 0.16 }); noise(0.05, 1500, 0.2); },
   shoo: () => { tone(1100, 0.3, { to: 420, vol: 0.15 }); SFX.coin(); },
+  meh: () => { tone(330, 0.16, { to: 300, vol: 0.13 }); tone(262, 0.26, { to: 220, vol: 0.13, at: 0.15 }); },
   pick: () => tone(330, 0.06, { to: 440, vol: 0.12, type: 'sine' }),
   rush: () => [784, 988, 784, 988, 1175].forEach((f, i) => tone(f, 0.16, { at: i * 0.1, vol: 0.14 })),
   add: () => tone(420, 0.1, { to: 260, vol: 0.2, type: 'sine' }),

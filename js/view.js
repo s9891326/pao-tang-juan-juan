@@ -131,7 +131,8 @@ export class View {
     else if (act === 'src') { p.src = id; this.grab(e, p, { ...CARRY[id], id }); }
     else if (act === 'board') {
       if (g.boards[n].rolled) this.grab(e, p, { pic: 'station/roll', w: 180, to: '.seat', src: { type: 'roll', b: n } });
-      else if (g.boards[n].skin) g.roll(n); else g.add('skin', n);
+      else if (!g.boards[n].skin) g.add('skin', n);
+      else if (n === g.active) g.roll(n); else g.select(n);   // 點別塊是換過去，點選中的那塊才是捲起來
     } else if (act === 'fried' || act === 'pot') { const k = act === 'fried' && g.fry[n] ? n : g.fry.findIndex((f) => f && g.fryState(f) !== 'raw'); if (k >= 0) g.fryLift(k); else g.no(g.fry.some(Boolean) ? '還沒熟' : '點「生的」下鍋'); }
     else if (act === 'ball' && g.shelf[n]) this.grab(e, p, { pic: `station/balls-${g.shelf[n].plum ? 'plum' : 'bag'}`, w: 72, to: '.seat', src: { type: 'balls', k: n } });
     else if (act === 'cupslot') { const c = g.cups[n]; if (!c) g.placeCup(n); else this.grab(e, p, { html: this.cupEls[n].querySelector('.cupbox').outerHTML, w: 62, to: '.seat,.cupslot', src: { type: 'cup', i: n } }); }
@@ -210,12 +211,12 @@ export class View {
       el.dataset.s = c ? c.state : 'none';
       if (!c) { this.set(el.querySelector('.who'), `w${i}`, ''); this.set(el.querySelector('.bubble'), `b${i}`, ''); return; }
       const f = c.patience / c.max;
-      const mood = c.state === 'mad' || (c.state === 'wait' && f < 0.3) ? 'mad' : c.state === 'happy' ? 'happy' : 'ok';
+      const mood = c.state === 'mad' || (c.state === 'wait' && f < 0.3) ? 'mad' : c.state === 'happy' && !c.meh ? 'happy' : 'ok';
       this.set(el.querySelector('.who'), `w${i}`, `<div class="in" data-n="${c.n}">${img(`cust/${c.who}-${mood}`)}</div>`);
       this.set(el.querySelector('.bubble'), `b${i}`, c.state === 'flee' ? '<div class="run">想溜！<br>快點他</div>' : bubbleHTML(c));
       const bar = el.querySelector('.pat i'); bar.style.transform = `scaleX(${f})`; bar.dataset.l = f > 0.6 ? 'a' : f > 0.3 ? 'b' : 'c';
     });
-    g.boards.forEach((b, i) => { this.set(this.boardEls[i], `bd${i}`, boardHTML(b, i)); this.boardEls[i].classList.toggle('active', i === g.active && b.skin && !b.rolled && g.boards.length > 1); });
+    g.boards.forEach((b, i) => { this.set(this.boardEls[i], `bd${i}`, boardHTML(b, i)); const making = b.skin && !b.rolled && g.boards.length > 1; this.boardEls[i].classList.toggle('active', making && i === g.active); this.boardEls[i].classList.toggle('idle', making && i !== g.active); });
     const heap = this.$('.heap'), p = g.powder / g.cfg.powderCap;
     heap.style.transform = `scale(${p ? 0.35 + 0.65 * p : 0})`;
     this.set(this.$('.cnt'), 'cnt', `${g.powder}<small>/${g.cfg.powderCap}</small>`);
@@ -293,10 +294,12 @@ export class View {
   }
   /** 把遊戲事件變成聲音和特效 */
   on(ev, d) {
-    const map = { shaved: 'shaved', add: 'add', roll: 'roll', no: 'no', fry: 'fry', fried: 'ding', poured: 'ding', pour: 'pour', deliver: 'deliver', arrive: 'bell', complete: 'coin', caught: 'coin', lost: 'mad', wrong: 'mad', cat: 'meow', poke: 'poke', stolen: 'mad', trash: 'no', burnt: 'no', lift: 'add', flee: 'mad', shoo: 'shoo', cup: 'add', rush: 'rush' };
+    const map = { shaved: 'shaved', add: 'add', roll: 'roll', no: 'no', fry: 'fry', fried: 'ding', poured: 'ding', pour: 'pour', deliver: 'deliver', arrive: 'bell', complete: 'coin', caught: 'coin', lost: 'mad', wrong: 'mad', cat: 'meow', poke: 'poke', stolen: 'mad', trash: 'no', burnt: 'no', lift: 'add', flee: 'mad', shoo: 'shoo', cup: 'add', select: 'pick', rush: 'rush' };
     if (map[ev]) sfx(map[ev]);
     if (ev === 'no') this.say(d.msg);
-    else if (ev === 'complete') this.float(d.i, `${d.fast ? '<small>神速！</small>' : ''}+${d.pay + d.tip}${this.g.combo > 1 ? `<small>連續 ${this.g.combo} 位</small>` : ''}`);
+    else if (ev === 'deliver' && d.q < 1) { sfx('meh'); this.float(d.i, `做錯了，只給 ${Math.round(d.q * 100)}%`, 'bad low'); }
+    else if (ev === 'upset') this.say('做得太離譜，扣一顆心！');
+    else if (ev === 'complete') this.float(d.i, d.clean === false ? `+${d.pay}` : `${d.fast ? '<small>神速！</small>' : ''}+${d.pay + d.tip}${this.g.combo > 1 ? `<small>連續 ${this.g.combo} 位</small>` : ''}`);
     else if (ev === 'caught') this.float(d.i, `抓到了 +${d.pay}`);
     else if (ev === 'escaped') this.float(d.i, '跑掉了…', 'bad');
     else if (ev === 'lost') this.float(d.i, '不等了！', 'bad');

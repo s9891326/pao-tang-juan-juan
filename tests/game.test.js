@@ -27,9 +27,16 @@ test('做一支花生捲並送出', () => {
   g.add('powder'); g.add('taro'); assert.ok(g.roll(0)); assert.ok(g.deliver({ type: 'roll', b: 0 }));
   assert.equal(g.served, 1); assert.ok(g.revenue >= 45);
 });
-test('送錯會扣耐心、中斷連續，東西還在', () => {
-  const g = mk(); seat(g, { cilantro: true }); g.combo = 4; g.boards[0] = { skin: true, powder: 1, scoops: ['taro'], rolled: true };
-  assert.equal(g.deliver({ type: 'roll', b: 0 }, 0), false); assert.equal(g.combo, 0); assert.equal(g.wrong, 1); assert.ok(g.boards[0].rolled);
+test('做錯也能送：錯愈多錢愈少，沒小費、連續中斷', () => {
+  const pay = (b) => { const g = mk(); seat(g, { cilantro: true }); g.combo = 4; g.boards[0] = { skin: true, powder: 1, scoops: ['taro'], cilantro: true, rolled: true, ...b }; assert.ok(g.deliver({ type: 'roll', b: 0 }, 0)); return g; };
+  const ok = pay({}), one = pay({ cilantro: false }), bad = pay({ cilantro: false, scoops: ['peanut', 'peanut'], mochi: true });
+  assert.equal(ok.combo, 5); assert.equal(one.revenue, 40); assert.equal(one.combo, 0); assert.equal(one.wrong, 1); assert.equal(one.tips, 0); assert.ok(bad.revenue > 0 && bad.revenue < one.revenue && one.revenue < ok.revenue);
+  const g = mk(); seat(g, {}); g.shelf.push({ plum: false }); assert.equal(g.deliver({ type: 'balls', k: 0 }, 0), false); assert.equal(g.shelf.length, 1);
+});
+test('搶單賽做錯不收；無限模式太離譜扣一顆心', () => {
+  const bad = { skin: true, powder: 2, scoops: ['peanut', 'peanut', 'peanut'], mochi: true, rolled: true };
+  let g = mk({ mode: 'race', target: 5 }); seat(g, { cilantro: true }); g.boards[0] = { ...bad }; assert.equal(g.deliver({ type: 'roll', b: 0 }, 0), false); assert.equal(g.served, 0); assert.ok(g.boards[0].rolled);
+  g = mk({ mode: 'endless' }); seat(g, { cilantro: true }); g.boards[0] = { ...bad }; assert.ok(g.deliver({ type: 'roll', b: 0 }, 0)); assert.equal(g.hearts, 2);
 });
 test('冰球順序不影響', () => assert.equal(recipeKey({ powder: 1, scoops: ['taro', 'peanut'] }), recipeKey({ powder: 1, scoops: ['peanut', 'taro'] })));
 test('地瓜球：沒熟不能撈，太久會焦', () => {
@@ -42,11 +49,11 @@ test('吃霸王餐：抓到才有錢', () => {
   g.deliver({ type: 'roll', b: 0 }, 0); assert.equal(g.revenue, 0); g.catchThief(0); assert.equal(g.revenue, 90);
 });
 const pour = (g, i) => { assert.ok(g.tap(i)); while (g.flow[i] != null) g.tick(0.02); };
-test('飲料：點一下自動放杯子裝滿，冰塊對、有蓋才能送', () => {
+test('飲料：點一下自動放杯子裝滿，冰塊對、有蓋才算全對', () => {
   const g = mk({ menu: unlockedAt(8) }); seat(g, {}); g.seats[0].items = [{ type: 'tea', ice: true, done: false }];
   assert.ok(g.tap(0)); assert.equal(g.deliver({ type: 'cup', i: 0 }, 0), false); assert.equal(g.wrong, 0);
   while (g.flow[0] != null) g.tick(0.02); assert.equal(drinkKind(g.cups[0]), 'tea'); assert.equal(g.tap(0), false);
-  assert.ok(g.topCup('ice')); assert.equal(g.deliver({ type: 'cup', i: 0 }, 0), false); assert.ok(g.topCup('lid'));
+  assert.ok(g.topCup('ice')); assert.equal(g.closest({ type: 'cup', i: 0 }, g.seats[0]).q, 0.8); assert.ok(g.topCup('lid'));
   assert.ok(g.deliver({ type: 'cup', i: 0 }, 0)); assert.equal(g.cups[0], null);
 });
 test('飲料：有各半以後，兩邊各點一下是各半，同一邊兩下是整杯', () => {
@@ -56,6 +63,11 @@ test('飲料：有各半以後，兩邊各點一下是各半，同一邊兩下�
 test('梅粉要跟點單一樣', () => {
   const g = mk(); seat(g, {}); g.seats[0].items = [{ type: 'balls', plum: true, done: false }]; g.shelf.push({ plum: false });
   assert.equal(g.match({ type: 'balls', k: 0 }, g.seats[0]), null); g.addPlum(0); assert.ok(g.deliver({ type: 'balls', k: 0 }, 0));
+});
+test('兩塊砧板：料放到選中的那塊，點另一塊可以換', () => {
+  const g = mk({ cfg: config({ board: 1 }) }); g.add('skin'); g.add('skin'); assert.equal(g.active, 1);
+  assert.ok(g.select(0)); g.powder = 2; g.add('powder'); assert.equal(g.boards[0].powder, 1); assert.equal(g.boards[1].powder, 0);
+  g.add('taro'); g.roll(0); assert.equal(g.active, 1); assert.equal(g.select(0), false);
 });
 test('橘貓：霸佔砧板，點三下趕走有賞金，太慢會吃掉', () => {
   const g = mk({ mode: 'day' }); g.boards[0].skin = true; g.catIn = 0; g.tick(0.05); assert.equal(g.cat.b, 0);

@@ -75,12 +75,12 @@ function how() {
   show('how', `${head('怎麼玩')}<div class="card how"><ol>
     <li>${img('station/planer')}<p><b>刨糖</b>按住花生糖磚左右來回刨，刨出花生糖粉。沒客人的時候先備著。</p></li>
     <li>${img('ing/skin')}<p><b>鋪料</b>點一下食材就會放上去。照客人泡泡裡的圖加，看清楚香菜要不要！</p></li>
-    <li>${img('station/roll')}<p><b>捲起來</b>點餅皮捲好，再按住拖給客人。</p></li>
+    <li>${img('station/roll')}<p><b>捲起來</b>點餅皮捲好，再按住拖給客人。有兩塊砧板時，料會放到亮黃框的那塊，點另一塊就換過去。</p></li>
     <li>${img('ing/balls')}<p><b>地瓜球</b>點「生的」下鍋，金黃時點一下撈起。要梅粉的再點梅粉罐。</p></li>
     <li>${img('ing/tea')}<p><b>飲料</b>點龍頭會自動放杯子、裝滿就停。裝好拖給客人。</p></li>
     <li>${img('ing/mix')}<p><b>冰塊、各半、杯蓋</b>有冰塊圖案才加冰。各半就兩邊龍頭各點一下。最後點杯蓋。</p></li>
     <li>${img('scene/cat')}<p><b>橘貓</b>牠會跳上砧板霸位，那塊就不能用。連點 3 下趕走有賞金，太慢會被吃掉。</p></li>
-    <li>${img('ui/fire')}<p><b>連續滿意</b>客人都滿意，小費愈來愈多。送錯或氣走客人就重算。</p></li></ol>
+    <li>${img('ui/fire')}<p><b>連續滿意</b>客人都滿意，小費愈來愈多。做錯也能送，但錯愈多錢愈少、沒有小費，連續也會重算。</p></li></ol>
     <p class="tip">新東西每天多一樣，第一次遇到時會有小手示範。</p></div>`);
 }
 
@@ -222,7 +222,7 @@ function lobby() {
     <section class="card opts"><div><h2>比法</h2>${opts('mode', [['race', '搶單賽'], ['timed', '限時賽']])}</div>
       <div><h2>${race ? '先做完' : '時間'}</h2>${opts('target', race ? [[5, '5 位'], [10, '10 位'], [15, '15 位'], [20, '20 位']] : [[60, '60 秒'], [90, '90 秒'], [120, '120 秒']])}</div>
       <div><h2>菜單</h2>${opts('menu', [['easy', '簡單'], ['full', '全部配料']])}</div><div><h2>搗蛋</h2>${opts('mess', [[true, '開'], [false, '關']])}</div>
-      <p>${race ? '最快服務完所有客人的人贏。' : '時間內賺最多的人贏。'}大家拿到的客人順序一樣。${S.mess ? '連續 5 位滿意，就會對其他人灑香菜。' : ''}</p></section>
+      <p>${race ? '最快服務完所有客人的人贏，這裡做錯不收。' : '時間內賺最多的人贏。'}大家拿到的客人順序一樣。${S.mess ? '連續 5 位滿意，就會對其他人灑香菜。' : ''}</p></section>
     <section class="act"><p>${status}</p>${r.isHost ? `<button class="btn" data-go="start" ${r.canStart ? '' : 'disabled'}>開始比賽</button>` : `<button class="btn ${r.me.ready ? 'alt' : ''}" data-go="ready" ${r.found ? '' : 'disabled'}>${r.me.ready ? '取消準備' : '我準備好了'}</button>`}</section></div>`;
   if (screen === 'lobby' && html === lobbyHTML) return;
   lobbyHTML = html;

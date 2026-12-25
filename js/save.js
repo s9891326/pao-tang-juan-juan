@@ -26,11 +26,11 @@ export function track(ev, d, g) {
   const s = save.stats;
   if (ev === 'shaved') bump('shaved');
   else if (ev === 'lift') { if (d.burnt) { bump('burnt'); s.crisp = 0; } else { s.crisp = (s.crisp || 0) + 1; best('crispBest', s.crisp); } }
-  else if (ev === 'deliver' && d.it.type === 'roll') { bump('rolls'); bump(d.it.cilantro ? 'cilantro' : 'noCilantro'); }
+  else if (ev === 'deliver' && d.it.type === 'roll') { bump('rolls'); if (d.q === 1) bump(d.it.cilantro ? 'cilantro' : 'noCilantro'); }
   else if (ev === 'complete' || ev === 'flee') {
     bump('served'); best('bestCombo', g.combo);
-    if (d.c.who === 'star') bump('stars');
-    if (d.secs <= 4 && d.c.items.length > 1) unlock('speed');
+    if (d.c.who === 'star' && !d.c.meh) bump('stars');
+    if (d.secs <= 4 && !d.c.meh && d.c.items.length > 1) unlock('speed');
   } else if (ev === 'caught') bump('thieves');
   else if (ev === 'shoo') bump('cats');
   else if (ev === 'end') store();
