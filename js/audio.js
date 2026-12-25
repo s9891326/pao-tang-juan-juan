@@ -61,7 +61,9 @@ export const sfx = (n) => { if (ctx && !save.mute) SFX[n]?.(); };
 
 // 主題曲：theme 有人聲（選單），shop 是器樂版（營業中）。瀏覽器要等第一次點擊才准播放，所以 wakeAudio 會再試一次。
 const tracks = {}; let want = null;
-const track = (n) => (tracks[n] ||= Object.assign(new Audio(`assets/music/${n}.mp3`), { loop: true, preload: 'none' }));
+// 換歌或改歌詞時把數字加一，瀏覽器才不會繼續用快取裡的舊檔
+export const MUSIC_V = 2;
+const track = (n) => (tracks[n] ||= Object.assign(new Audio(`assets/music/${n}.mp3?v=${MUSIC_V}`), { loop: true, preload: 'none' }));
 // 音樂也接進同一個總音量。iPhone 不理會 audio.volume，只有這樣才調得動
 function route(n) {
   const a = track(n);

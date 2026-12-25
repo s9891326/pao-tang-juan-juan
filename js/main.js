@@ -3,7 +3,7 @@ import { DAYS, UPGRADES, ACH, CUSTOMERS, CUST_NAME, ING, PK_UPGRADES, config, un
 import { Game } from './game.js';
 import { View, img, esc, face } from './view.js';
 import { save, store, unlock, bump, best, buy, track, setUnlockHandler } from './save.js';
-import { sfx, wakeAudio, applyMute, setVolume, music, syncMusic, hurry, themeTime, seekTheme } from './audio.js';
+import { MUSIC_V, sfx, wakeAudio, applyMute, setVolume, music, syncMusic, hurry, themeTime, seekTheme } from './audio.js';
 import { Room, MAX_PLAYERS } from './room.js';
 import { makeCode, cleanCode } from './net.js';
 
@@ -93,7 +93,7 @@ async function song() {
     seek: (v) => { seekTheme(+v); save.music = true; save.mute = false; store(); applyMute(); app.querySelector('.songbox .btn').textContent = btn(); },
   });
   const box = app.querySelector('.lyr');
-  let L; try { L = await (await fetch('assets/music/lyrics.json')).json(); } catch { box.textContent = '歌詞載入失敗，請重新整理。'; return; }
+  let L; try { L = await (await fetch(`assets/music/lyrics.json?v=${MUSIC_V}`)).json(); } catch { box.textContent = '歌詞載入失敗，請重新整理。'; return; }
   box.innerHTML = L.map((l) => `<button data-go="seek" data-v="${Math.max(0, l.t - 0.15)}">${l.show.replace(/[\u4e00-\u9fff][^\u4e00-\u9fff]*/g, (c) => `<span>${c}</span>`)}</button>`).join('');
   const els = [...box.children]; let cur = -1;
   const step = () => {
