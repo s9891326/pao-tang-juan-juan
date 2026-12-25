@@ -32,7 +32,7 @@ kbd{font:700 12px/1 ui-monospace,Consolas,monospace;border:2px solid var(--ink);
 .big.solo{grid-column:1/-1;background:var(--red);color:#fff;padding:18px 20px;grid-template-columns:76px 1fr}.big.solo img{width:76px}.big.solo b{font-size:32px}.big.solo small{font-size:17px}
 .big.pk{background:var(--pine)}.big.end{background:var(--taro-l)}
 .sub{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:20px}
-.sub button{display:flex;align-items:center;gap:6px;font-size:17px;min-height:44px;padding:0 4px;border-bottom:3px solid #0000}.sub button:hover{border-color:var(--ink)}.sub img{width:30px;height:30px}
+.sub button,.sub a{display:flex;align-items:center;gap:6px;font-size:17px;min-height:44px;padding:0 4px;border-bottom:3px solid #0000}.sub a{color:inherit;text-decoration:none}.sub :is(button,a):hover{border-color:var(--ink)}.sub img{width:30px;height:30px}
 .hero img{width:100%;max-height:82vh;object-fit:contain}
 
 /* 內頁 */
@@ -151,7 +151,7 @@ kbd{font:700 12px/1 ui-monospace,Consolas,monospace;border:2px solid var(--ink);
 
 @media(max-width:860px){.days{grid-template-columns:repeat(3,1fr)}.achs{grid-template-columns:1fr 1fr}.ups,.how ol{grid-template-columns:1fr}}
 @media(max-width:700px) and (orientation:portrait){.s-home{grid-template-columns:1fr;padding-top:66px;gap:6px}.hero{order:-1}.hero img{max-height:34vh}.title h1{justify-content:center;font-size:21vw}.title p{text-align:center;margin:12px 0}.big{padding:10px;grid-template-columns:42px 1fr;column-gap:8px}.big img{width:42px}.big b{font-size:20px}.big small{font-size:13px}.sub{justify-content:center}.achs,.lob,.opts{grid-template-columns:1fr}.plist{grid-row:auto}.bar{padding:12px;gap:10px}.purse{font-size:16px;padding:7px 12px}.up{grid-template-columns:58px 1fr auto;gap:10px;padding:10px}.up img:not(.ic){width:58px}.up .btn{padding:.4em .7em;font-size:17px}.days{gap:10px;padding-inline:12px}.how{padding:18px}}
-@media(max-height:480px) and (orientation:landscape){.s-home{padding:44px max(20px,env(safe-area-inset-left)) 10px;gap:16px}.awning{height:34px;top:-18px}.title h1{font-size:54px}.title p{margin:6px 0 8px;font-size:15px}.big,.big.solo{padding:6px 12px}.big.solo,.big{grid-template-columns:42px 1fr}.big img,.big.solo img{width:42px}.big b,.big.solo b{font-size:20px}.big small,.big.solo small{font-size:13px}.menu{gap:8px}.sub{margin-top:8px;gap:0 14px}.sub button{font-size:15px}.pop{gap:7px;padding:14px 20px}.pop h2{font-size:22px}.guest{height:80px}.stars{font-size:30px}.huge{font-size:44px}}
+@media(max-height:480px) and (orientation:landscape){.s-home{padding:44px max(20px,env(safe-area-inset-left)) 10px;gap:16px}.awning{height:34px;top:-18px}.title h1{font-size:54px}.title p{margin:6px 0 8px;font-size:15px}.big,.big.solo{padding:6px 12px}.big.solo,.big{grid-template-columns:42px 1fr}.big img,.big.solo img{width:42px}.big b,.big.solo b{font-size:20px}.big small,.big.solo small{font-size:13px}.menu{gap:8px}.sub{margin-top:8px;gap:0 14px}.sub button,.sub a{font-size:15px}.pop{gap:7px;padding:14px 20px}.pop h2{font-size:22px}.guest{height:80px}.stars{font-size:30px}.huge{font-size:44px}}
 @media(prefers-reduced-motion:reduce){*,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}.seat[data-s=flee] .in{animation-duration:2.4s!important}}
 
 /* 主題曲 */

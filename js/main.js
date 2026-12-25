@@ -45,7 +45,7 @@ function home() {
         <button class="big pk" data-go="pk">${img('ui/bolt')}<b>連線對戰</b><small>2–${MAX_PLAYERS} 人比手快</small></button>
         <button class="big end" data-go="endless">${img('ui/moon')}<b>無限模式</b><small>${save.stats.endlessBest ? `最高 ${save.stats.endlessBest} 位客人` : '氣走三位就收攤'}</small></button>
       </nav>
-      <div class="sub"><button data-go="shop">${img('up/blade')}設備升級</button><button data-go="ach">${img('ui/trophy')}成就 ${got}/${ACH.length}</button><button data-go="how">${img('ing/cilantro')}怎麼玩</button><button data-go="song">${img('ui/star')}主題曲</button>
+      <div class="sub"><button data-go="shop">${img('up/blade')}設備升級</button><button data-go="ach">${img('ui/trophy')}成就 ${got}/${ACH.length}</button><button data-go="how">${img('ing/cilantro')}怎麼玩</button><button data-go="song">${img('ui/star')}主題曲</button><a href="../game-lobby/">${img('ui/home')}回大廳</a>
         ${volume()}</div>
     </section><div class="hero">${img('scene/hero')}</div>`,
   { days, pk: () => pkHome(), endless: () => solo({ endless: true }), shop, ach, how, song });
