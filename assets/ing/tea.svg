@@ -1,1 +1,128 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0.598 3.5) scale(0.967)"><g transform="translate(49 51) scale(0.95)"><path d="M6 -26L15 -44L23 -41L14 -24Z" fill="#E4574A" stroke="#3B2340" stroke-width="3.68" /><path d="M-25 -24H25L18 36Q17 41 12 41H-12Q-17 41 -18 36Z" fill="#E4F4F2" stroke="#3B2340" stroke-width="3.68" /><path d="M-22 -14H22L16 36Q15 38 12 38H-12Q-15 38 -16 36Z" fill="#3F6B3A" /><path d="M9 -14H22L16 36Q15 38 9 38Z" fill="#294A2C" /><ellipse cx="0" cy="-14" rx="22" ry="3.5" fill="#6E9A52" /><g transform="translate(-4 8) rotate(-40) scale(0.55)"><path d="M0 12C-12 6 -11 -7 0 -15C11 -7 12 6 0 12Z" fill="#8FD06B" stroke="#3B2340" stroke-width="3.64" /><path d="M0 10V-9" fill="none" stroke="#347A38" stroke-width="3.64" /></g><g transform="translate(6 22) rotate(50) scale(0.45)"><path d="M0 12C-12 6 -11 -7 0 -15C11 -7 12 6 0 12Z" fill="#8FD06B" stroke="#3B2340" stroke-width="4.44" /><path d="M0 10V-9" fill="none" stroke="#347A38" stroke-width="4.44" /></g><path d="M-17 -7L-12 30" fill="none" stroke="#fff" stroke-width="4.74" opacity=".8"/><path d="M-25 -24H25L18 36Q17 41 12 41H-12Q-17 41 -18 36Z" fill="none" stroke="#3B2340" stroke-width="3.68" /><rect x="-29" y="-30" width="58" height="8" rx="4" fill="#F1F5FA" stroke="#3B2340" stroke-width="3.68" /><g transform="translate(-15 -36) rotate(-42)"><path d="M0 12C-12 6 -11 -7 0 -15C11 -7 12 6 0 12Z" fill="#8FD06B" stroke="#3B2340" stroke-width="3" /><path d="M0 10V-9" fill="none" stroke="#347A38" stroke-width="2" /></g><g transform="translate(-4 -40) rotate(8) scale(0.85)"><path d="M0 12C-12 6 -11 -7 0 -15C11 -7 12 6 0 12Z" fill="#8FD06B" stroke="#3B2340" stroke-width="3.53" /><path d="M0 10V-9" fill="none" stroke="#347A38" stroke-width="2.35" /></g></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="ing__tea_liquid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7B913C"/>
+      <stop offset="28%" stop-color="#5B6B2A"/>
+      <stop offset="72%" stop-color="#4A5820"/>
+      <stop offset="100%" stop-color="#354015"/>
+    </linearGradient>
+    <linearGradient id="ing__tea_liquidV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#222B0B" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="ing__tea_dome" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#DDF0F7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#A6C8D8" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="ing__tea_straw" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F6887C"/>
+      <stop offset="35%" stop-color="#E4574A"/>
+      <stop offset="100%" stop-color="#AE332A"/>
+    </linearGradient>
+    <linearGradient id="ing__tea_rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F7FCFE"/>
+      <stop offset="40%" stop-color="#D5E8F2"/>
+      <stop offset="100%" stop-color="#9EBAC9"/>
+    </linearGradient>
+    <linearGradient id="ing__tea_mint" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8FD06B"/>
+      <stop offset="55%" stop-color="#4FA34A"/>
+      <stop offset="100%" stop-color="#357A34"/>
+    </linearGradient>
+    <clipPath id="ing__tea_cupClip">
+      <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z"/>
+    </clipPath>
+    <clipPath id="ing__tea_domeClip">
+      <path d="M23 39 A25 22 0 0 1 73 39 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Straw segment inside cup (behind front tea tint) -->
+    <g>
+      <path d="M51 22 L44.5 81" stroke="#3B2340" stroke-width="9.5" opacity="0.22"/>
+    </g>
+
+    <!-- Back rim of dome lid -->
+    <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="#CFE4EE" opacity="0.45"/>
+
+    <!-- Clear cup body background -->
+    <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z" fill="#EAF5FA"/>
+
+    <!-- Deep green herbal tea liquid -->
+    <g clip-path="url(#ing__tea_cupClip)">
+      <rect x="20" y="42" width="56" height="48" fill="url(#ing__tea_liquid)"/>
+      <rect x="20" y="42" width="56" height="48" fill="url(#ing__tea_liquidV)"/>
+      <!-- Submerged faint red straw inside herbal tea -->
+      <path d="M49 41 L44.2 83" stroke="#E4574A" stroke-width="7.2" opacity="0.42"/>
+      <path d="M47.8 41 L43 83" stroke="#FFF4DC" stroke-width="1.6" opacity="0.28"/>
+      <!-- Subtle submerged ice cube glints -->
+      <rect x="52" y="46" width="12" height="10" rx="2.5" transform="rotate(14 58 51)" fill="#DFF3FA" opacity="0.24" stroke="#FFFFFF" stroke-width="1.2"/>
+      <rect x="33" y="51" width="10" height="8.5" rx="2" transform="rotate(-12 38 55)" fill="#DFF3FA" opacity="0.2" stroke="#FFFFFF" stroke-width="1.1"/>
+      <!-- Glossy meniscus surface -->
+      <ellipse cx="48" cy="44" rx="24" ry="4.5" fill="#8DA347" opacity="0.9"/>
+      <path d="M26 44 Q48 48.5 70 44" fill="none" stroke="#C6D982" stroke-width="2" opacity="0.85"/>
+      <!-- Clear left glass specular highlight strip -->
+      <path d="M30 49 L35 81" stroke="#FFFFFF" stroke-width="4.2" opacity="0.52"/>
+      <path d="M37.5 51 L41 79" stroke="#FFFFFF" stroke-width="1.8" opacity="0.28"/>
+      <!-- Right side inner depth shadow -->
+      <path d="M68.5 45 L62 84" stroke="#222B0B" stroke-width="5" opacity="0.25"/>
+      <!-- Bottom curved clear plastic base sheen -->
+      <path d="M34 83.5 Q48 87.5 62 83.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity="0.42"/>
+    </g>
+
+    <!-- Cup body outline -->
+    <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Mint leaf sprig nestled inside the dome on top of tea -->
+    <g>
+      <!-- Smaller back mint leaf -->
+      <path d="M43 38 C46 31 53 28 57 31 C55 37 49 40 43 38 Z" fill="#6DB59D" stroke="#3B2340" stroke-width="2.2"/>
+      <path d="M45 36.8 Q50.5 34.5 54.5 31.8" fill="none" stroke="#3B2340" stroke-width="1.4" opacity="0.55"/>
+      <!-- Larger front mint leaf -->
+      <path d="M44 39 C37 39 30 35 28 29 C35 27 42 30 44 39 Z" fill="url(#ing__tea_mint)" stroke="#3B2340" stroke-width="2.4"/>
+      <path d="M42.2 37.2 Q36 33.8 30.8 30.4" fill="none" stroke="#3B2340" stroke-width="1.5" opacity="0.55"/>
+      <path d="M33 30.3 Q36.5 29.8 39 31.5" fill="none" stroke="#FFF4DC" stroke-width="1.6" opacity="0.78"/>
+    </g>
+
+    <!-- Translucent red straw passing inside the dome -->
+    <g transform="rotate(9 51 22)">
+      <rect x="47.2" y="21" width="7.6" height="20" fill="#E4574A" opacity="0.72"/>
+      <rect x="48.5" y="21" width="2" height="19" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+
+    <!-- Clear dome lid front shell & highlights -->
+    <g clip-path="url(#ing__tea_domeClip)">
+      <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="url(#ing__tea_dome)"/>
+      <!-- Sweeping glossy specular arc -->
+      <path d="M29.5 35.5 Q32 24.5 43.5 21.5" fill="none" stroke="#FFFFFF" stroke-width="4.2" opacity="0.88"/>
+      <circle cx="46" cy="21" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+      <!-- Cool right edge shading inside dome -->
+      <path d="M62 21 Q70 27 71 39" fill="none" stroke="#7AA1B5" stroke-width="4" opacity="0.35"/>
+    </g>
+    <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Flared clear snap-rim -->
+    <rect x="20" y="36.5" width="56" height="7" rx="3.5" fill="url(#ing__tea_rim)" stroke="#3B2340" stroke-width="3.5"/>
+    <line x1="25" y1="39.2" x2="39" y2="39.2" stroke="#FFFFFF" stroke-width="2" opacity="0.88"/>
+
+    <!-- Straw hole collar on dome top -->
+    <ellipse cx="51" cy="19.5" rx="6.2" ry="2.6" fill="#D5E8F2" stroke="#3B2340" stroke-width="2.2"/>
+
+    <!-- Bright red straw protruding out the top -->
+    <g transform="rotate(10 51 19.5)">
+      <path d="M47 6 L47 20 Q51 21.6 55 20 L55 6 Z" fill="url(#ing__tea_straw)" stroke="#3B2340" stroke-width="3.2"/>
+      <!-- Crisp straw white highlight -->
+      <line x1="49.3" y1="9" x2="49.3" y2="18.2" stroke="#FFF4DC" stroke-width="1.8" opacity="0.82"/>
+      <!-- Top oval opening -->
+      <ellipse cx="51" cy="6" rx="4" ry="1.8" fill="#9E2A22" stroke="#3B2340" stroke-width="2.4"/>
+    </g>
+
+    <!-- Chilled condensation droplets -->
+    <circle cx="67.5" cy="56" r="1.8" fill="#FFFFFF" opacity="0.85" stroke="#3B2340" stroke-width="1.2"/>
+    <circle cx="64.8" cy="63" r="1.3" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="29.5" cy="66" r="1.5" fill="#FFFFFF" opacity="0.82"/>
+  </g>
+</svg>

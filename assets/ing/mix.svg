@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="ing__mix_green" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7B913C"/>
+      <stop offset="28%" stop-color="#5B6B2A"/>
+      <stop offset="72%" stop-color="#4A5820"/>
+      <stop offset="100%" stop-color="#354015"/>
+    </linearGradient>
+    <linearGradient id="ing__mix_amber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EBA93B"/>
+      <stop offset="30%" stop-color="#C98322"/>
+      <stop offset="72%" stop-color="#B06D16"/>
+      <stop offset="100%" stop-color="#8A4E0D"/>
+    </linearGradient>
+    <linearGradient id="ing__mix_liquidV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#5C2D04" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="ing__mix_dome" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#DDF0F7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#A6C8D8" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="ing__mix_straw" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F6887C"/>
+      <stop offset="35%" stop-color="#E4574A"/>
+      <stop offset="100%" stop-color="#AE332A"/>
+    </linearGradient>
+    <linearGradient id="ing__mix_rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F7FCFE"/>
+      <stop offset="40%" stop-color="#D5E8F2"/>
+      <stop offset="100%" stop-color="#9EBAC9"/>
+    </linearGradient>
+    <clipPath id="ing__mix_cupClip">
+      <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z"/>
+    </clipPath>
+    <clipPath id="ing__mix_domeClip">
+      <path d="M23 39 A25 22 0 0 1 73 39 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Back of dome lid -->
+    <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="#CFE4EE" opacity="0.45"/>
+
+    <!-- Clear cup body background -->
+    <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z" fill="#EAF5FA"/>
+
+    <!-- Two distinct layered teas -->
+    <g clip-path="url(#ing__mix_cupClip)">
+      <!-- Bottom layer: amber winter melon tea -->
+      <path d="M20 63 Q48 68.5 76 63 L76 90 L20 90 Z" fill="url(#ing__mix_amber)"/>
+      <!-- Top layer: deep green herbal tea -->
+      <path d="M20 42 L76 42 L76 63 Q48 68.5 20 63 Z" fill="url(#ing__mix_green)"/>
+      <!-- Soft cylindrical interface band between layers -->
+      <path d="M24 63 Q48 68.5 72 63" fill="none" stroke="#E0C35E" stroke-width="2.6" opacity="0.72"/>
+      <path d="M26 63.6 Q48 68.8 70 63.6" fill="none" stroke="#3B2340" stroke-width="1.5" opacity="0.32"/>
+      <!-- Vertical liquid depth shade -->
+      <rect x="20" y="42" width="56" height="48" fill="url(#ing__mix_liquidV)"/>
+      <!-- Submerged faint red straw inside both layers -->
+      <path d="M49 41 L44.2 83" stroke="#E4574A" stroke-width="7.2" opacity="0.42"/>
+      <path d="M47.8 41 L43 83" stroke="#FFF4DC" stroke-width="1.6" opacity="0.3"/>
+      <!-- Glossy meniscus surface -->
+      <ellipse cx="48" cy="44" rx="24" ry="4.5" fill="#8DA347" opacity="0.9"/>
+      <path d="M26 44 Q48 48.5 70 44" fill="none" stroke="#C6D982" stroke-width="2" opacity="0.85"/>
+      <!-- Clear left glass specular highlight strip -->
+      <path d="M30 49 L35 81" stroke="#FFFFFF" stroke-width="4.2" opacity="0.54"/>
+      <path d="M37.5 51 L41 79" stroke="#FFFFFF" stroke-width="1.8" opacity="0.28"/>
+      <!-- Right side inner depth shadow -->
+      <path d="M68.5 45 L62 84" stroke="#3B2340" stroke-width="5" opacity="0.2"/>
+      <!-- Bottom curved clear plastic base sheen -->
+      <path d="M34 83.5 Q48 87.5 62 83.5" fill="none" stroke="#FFF4DC" stroke-width="2.6" opacity="0.46"/>
+    </g>
+
+    <!-- Cup body outline -->
+    <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Translucent red straw passing inside the dome -->
+    <g transform="rotate(9 51 22)">
+      <rect x="47.2" y="21" width="7.6" height="20" fill="#E4574A" opacity="0.72"/>
+      <rect x="48.5" y="21" width="2" height="19" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+
+    <!-- Clear dome lid front shell & highlights -->
+    <g clip-path="url(#ing__mix_domeClip)">
+      <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="url(#ing__mix_dome)"/>
+      <path d="M29.5 35.5 Q32 24.5 43.5 21.5" fill="none" stroke="#FFFFFF" stroke-width="4.2" opacity="0.88"/>
+      <circle cx="46" cy="21" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+      <path d="M62 21 Q70 27 71 39" fill="none" stroke="#7AA1B5" stroke-width="4" opacity="0.35"/>
+    </g>
+    <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Flared clear snap-rim -->
+    <rect x="20" y="36.5" width="56" height="7" rx="3.5" fill="url(#ing__mix_rim)" stroke="#3B2340" stroke-width="3.5"/>
+    <line x1="25" y1="39.2" x2="39" y2="39.2" stroke="#FFFFFF" stroke-width="2" opacity="0.88"/>
+
+    <!-- Straw hole collar on dome top -->
+    <ellipse cx="51" cy="19.5" rx="6.2" ry="2.6" fill="#D5E8F2" stroke="#3B2340" stroke-width="2.2"/>
+
+    <!-- Bright red straw protruding out the top -->
+    <g transform="rotate(10 51 19.5)">
+      <path d="M47 6 L47 20 Q51 21.6 55 20 L55 6 Z" fill="url(#ing__mix_straw)" stroke="#3B2340" stroke-width="3.2"/>
+      <line x1="49.3" y1="9" x2="49.3" y2="18.2" stroke="#FFF4DC" stroke-width="1.8" opacity="0.82"/>
+      <ellipse cx="51" cy="6" rx="4" ry="1.8" fill="#9E2A22" stroke="#3B2340" stroke-width="2.4"/>
+    </g>
+
+    <!-- Chilled condensation droplets -->
+    <circle cx="67.5" cy="56" r="1.8" fill="#FFFFFF" opacity="0.85" stroke="#3B2340" stroke-width="1.2"/>
+    <circle cx="64.8" cy="63" r="1.3" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="29.5" cy="66" r="1.5" fill="#FFFFFF" opacity="0.82"/>
+  </g>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="station__lids-dome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/>
+      <stop offset="45%" stop-color="#DCF1FC" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#9DCBE5" stop-opacity="0.86"/>
+    </linearGradient>
+    <linearGradient id="station__lids-rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="45%" stop-color="#D7EEF9" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#8FBFD9" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="station__lids-straw" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="55%" stop-color="#FFF4DC"/>
+      <stop offset="100%" stop-color="#DFCEA9"/>
+    </linearGradient>
+    <clipPath id="station__lids-straw-a">
+      <rect x="51.2" y="15.5" width="5.6" height="53.5" rx="2"/>
+    </clipPath>
+    <clipPath id="station__lids-straw-b">
+      <rect x="58.2" y="11" width="5.6" height="58.5" rx="2"/>
+    </clipPath>
+    <clipPath id="station__lids-straw-c">
+      <rect x="65.2" y="17.5" width="5.6" height="52.5" rx="2"/>
+    </clipPath>
+  </defs>
+
+  <!-- Red striped straws neatly beside the lids -->
+  <!-- Straw A (left back) -->
+  <g transform="rotate(-6 54 42)">
+    <g clip-path="url(#station__lids-straw-a)">
+      <rect x="51.2" y="15.5" width="5.6" height="53.5" fill="url(#station__lids-straw)"/>
+      <path d="M 50.5 22 L 57.5 19.5 L 57.5 22.8 L 50.5 25.3 Z" fill="#E4574A"/>
+      <path d="M 50.5 30 L 57.5 27.5 L 57.5 30.8 L 50.5 33.3 Z" fill="#E4574A"/>
+      <path d="M 50.5 38 L 57.5 35.5 L 57.5 38.8 L 50.5 41.3 Z" fill="#E4574A"/>
+      <path d="M 50.5 46 L 57.5 43.5 L 57.5 46.8 L 50.5 49.3 Z" fill="#E4574A"/>
+      <path d="M 50.5 54 L 57.5 51.5 L 57.5 54.8 L 50.5 57.3 Z" fill="#E4574A"/>
+      <path d="M 50.5 62 L 57.5 59.5 L 57.5 62.8 L 50.5 65.3 Z" fill="#E4574A"/>
+    </g>
+    <rect x="51.2" y="15.5" width="5.6" height="53.5" rx="2" fill="none" stroke="#3B2340" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="52.7" y1="18.5" x2="52.7" y2="66" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65" stroke-linecap="round"/>
+    <ellipse cx="54" cy="15.5" rx="2.8" ry="1.1" fill="#B83B32" stroke="#3B2340" stroke-width="1.8"/>
+  </g>
+
+  <!-- Straw B (middle tallest) -->
+  <g transform="rotate(1 61 40)">
+    <g clip-path="url(#station__lids-straw-b)">
+      <rect x="58.2" y="11" width="5.6" height="58.5" fill="url(#station__lids-straw)"/>
+      <path d="M 57.5 17.5 L 64.5 15 L 64.5 18.3 L 57.5 20.8 Z" fill="#E4574A"/>
+      <path d="M 57.5 25.5 L 64.5 23 L 64.5 26.3 L 57.5 28.8 Z" fill="#E4574A"/>
+      <path d="M 57.5 33.5 L 64.5 31 L 64.5 34.3 L 57.5 36.8 Z" fill="#E4574A"/>
+      <path d="M 57.5 41.5 L 64.5 39 L 64.5 42.3 L 57.5 44.8 Z" fill="#E4574A"/>
+      <path d="M 57.5 49.5 L 64.5 47 L 64.5 50.3 L 57.5 52.8 Z" fill="#E4574A"/>
+      <path d="M 57.5 57.5 L 64.5 55 L 64.5 58.3 L 57.5 60.8 Z" fill="#E4574A"/>
+      <path d="M 57.5 65.5 L 64.5 63 L 64.5 66.3 L 57.5 68.8 Z" fill="#E4574A"/>
+    </g>
+    <rect x="58.2" y="11" width="5.6" height="58.5" rx="2" fill="none" stroke="#3B2340" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="59.7" y1="14" x2="59.7" y2="66.5" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7" stroke-linecap="round"/>
+    <ellipse cx="61" cy="11" rx="2.8" ry="1.1" fill="#B83B32" stroke="#3B2340" stroke-width="1.8"/>
+  </g>
+
+  <!-- Straw C (right front) -->
+  <g transform="rotate(8 68 43.5)">
+    <g clip-path="url(#station__lids-straw-c)">
+      <rect x="65.2" y="17.5" width="5.6" height="52.5" fill="url(#station__lids-straw)"/>
+      <path d="M 64.5 23.5 L 71.5 21 L 71.5 24.3 L 64.5 26.8 Z" fill="#E4574A"/>
+      <path d="M 64.5 31.5 L 71.5 29 L 71.5 32.3 L 64.5 34.8 Z" fill="#E4574A"/>
+      <path d="M 64.5 39.5 L 71.5 37 L 71.5 40.3 L 64.5 42.8 Z" fill="#E4574A"/>
+      <path d="M 64.5 47.5 L 71.5 45 L 71.5 48.3 L 64.5 50.8 Z" fill="#E4574A"/>
+      <path d="M 64.5 55.5 L 71.5 53 L 71.5 56.3 L 64.5 58.8 Z" fill="#E4574A"/>
+      <path d="M 64.5 63.5 L 71.5 61 L 71.5 64.3 L 64.5 66.8 Z" fill="#E4574A"/>
+    </g>
+    <rect x="65.2" y="17.5" width="5.6" height="52.5" rx="2" fill="none" stroke="#3B2340" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="66.7" y1="20.5" x2="66.7" y2="67" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7" stroke-linecap="round"/>
+    <ellipse cx="68" cy="17.5" rx="2.8" ry="1.1" fill="#B83B32" stroke="#3B2340" stroke-width="1.8"/>
+  </g>
+
+  <!-- Neat pile of 5 clear dome lids on the left -->
+  <g stroke="#3B2340" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Lid 1 (bottom) -->
+    <path d="M 8.5 64.5 A 21 4.6 0 0 0 50.5 64.5 L 50.5 67.2 A 21 4.6 0 0 1 8.5 67.2 Z" fill="url(#station__lids-rim)" stroke-width="2.8"/>
+    <path d="M 13.5 68.2 Q 21 69.8 30 69.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9"/>
+
+    <!-- Lid 2 -->
+    <path d="M 9 57 L 9 63.5 A 20.5 4.4 0 0 0 50 63.5 L 50 57 Z" fill="url(#station__lids-dome)" stroke-width="2.2"/>
+    <path d="M 8.5 56.5 A 21 4.6 0 0 0 50.5 56.5 L 50.5 59.2 A 21 4.6 0 0 1 8.5 59.2 Z" fill="url(#station__lids-rim)" stroke-width="2.8"/>
+    <path d="M 13.5 60.2 Q 21 61.8 30 61.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9"/>
+
+    <!-- Lid 3 -->
+    <path d="M 9 49 L 9 55.5 A 20.5 4.4 0 0 0 50 55.5 L 50 49 Z" fill="url(#station__lids-dome)" stroke-width="2.2"/>
+    <path d="M 8.5 48.5 A 21 4.6 0 0 0 50.5 48.5 L 50.5 51.2 A 21 4.6 0 0 1 8.5 51.2 Z" fill="url(#station__lids-rim)" stroke-width="2.8"/>
+    <path d="M 13.5 52.2 Q 21 53.8 30 53.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9"/>
+
+    <!-- Lid 4 -->
+    <path d="M 9 41 L 9 47.5 A 20.5 4.4 0 0 0 50 47.5 L 50 41 Z" fill="url(#station__lids-dome)" stroke-width="2.2"/>
+    <path d="M 8.5 40.5 A 21 4.6 0 0 0 50.5 40.5 L 50.5 43.2 A 21 4.6 0 0 1 8.5 43.2 Z" fill="url(#station__lids-rim)" stroke-width="2.8"/>
+    <path d="M 13.5 44.2 Q 21 45.8 30 45.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9"/>
+
+    <!-- Lid 5 (top full dome) -->
+    <path d="M 9 33 C 9 11.5 50 11.5 50 33 Z" fill="url(#station__lids-dome)" stroke-width="3"/>
+    <!-- Straw hole on top dome -->
+    <ellipse cx="29.5" cy="20" rx="5.2" ry="1.9" fill="#7FB1CE" fill-opacity="0.72" stroke-width="1.9"/>
+    <path d="M 26.2 19.6 Q 29.5 18.6 32.8 19.6" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.7"/>
+    <!-- Glossy highlights on top dome -->
+    <path d="M 14 29.5 C 15.8 23.5 19.5 20.2 23.5 19.2" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-opacity="0.92"/>
+    <circle cx="17.8" cy="27.2" r="1.4" fill="#FFFFFF" stroke="none"/>
+    <path d="M 44.8 29 C 43.5 24.8 41 22 38 20.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.5"/>
+    <!-- Top lid rolled rim -->
+    <path d="M 8.5 32.5 A 21 4.6 0 0 0 50.5 32.5 L 50.5 35.2 A 21 4.6 0 0 1 8.5 35.2 Z" fill="url(#station__lids-rim)" stroke-width="2.8"/>
+    <path d="M 13.5 36.2 Q 21 37.8 30 37.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.9"/>
+  </g>
+</svg>

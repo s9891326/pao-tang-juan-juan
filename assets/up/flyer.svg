@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><rect x="30" y="8" width="52" height="68" rx="5" transform="rotate(12 56 42)" fill="#A9DCC8" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="14" width="54" height="72" rx="5" transform="rotate(-7 43 50)" fill="#FFF4DC" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><g transform="rotate(-7 43 50)"><path d="M18 19q0-3 3-3h44q3 0 3 3v11H18z" fill="#E4574A"/><path d="M26 23h34" stroke="#FFF4DC" stroke-width="4" stroke-linecap="round"/><path d="M27 70h32M27 77h20" stroke="#B9783F" stroke-width="3.5" stroke-linecap="round"/></g><svg x="16" y="34" width="56" height="28" viewBox="0 0 200 90">
+  <defs>
+    <linearGradient id="station__roll-crepe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7E2"/>
+      <stop offset="28%" stop-color="#FBEBCB"/>
+      <stop offset="72%" stop-color="#ECCB93"/>
+      <stop offset="100%" stop-color="#D4A364"/>
+    </linearGradient>
+    <linearGradient id="station__roll-paper" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#FFF4DC"/>
+      <stop offset="100%" stop-color="#E7D1B2"/>
+    </linearGradient>
+    <linearGradient id="station__roll-paperShade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#3B2340" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#3B2340" stop-opacity="0.22"/>
+    </linearGradient>
+    <radialGradient id="station__roll-taro" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#D1C0F2"/>
+      <stop offset="45%" stop-color="#9B7BD4"/>
+      <stop offset="100%" stop-color="#7453B0"/>
+    </radialGradient>
+    <radialGradient id="station__roll-pine" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF3A8"/>
+      <stop offset="45%" stop-color="#FFD042"/>
+      <stop offset="100%" stop-color="#DC9514"/>
+    </radialGradient>
+    <clipPath id="station__roll-sleeveClip">
+      <path d="M22 18.5 L72 17 C62 32 62 58 72 73 L22 71.5 C12 71 9 60 9 45 C9 30 12 19 22 18.5 Z"/>
+    </clipPath>
+    <clipPath id="station__roll-crepeClip">
+      <path d="M62 17 L160 17 C174 17 186 29.5 186 45 C186 60.5 174 73 160 73 L62 73 Z"/>
+    </clipPath>
+    <clipPath id="station__roll-cutClip">
+      <ellipse cx="160" cy="45" rx="21.5" ry="23.5"/>
+    </clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cilantro leaves peeking out from back top of cut end -->
+    <path d="M164 19 C168 10 176 7 181 11 C184 13.5 181 20 173 22 Z" fill="#4FA34A" stroke="#3B2340" stroke-width="4.5"/>
+    <path d="M156 18 C153 10 159 6 165 9 C169 11 168 17 164 20 Z" fill="#8FD06B" stroke="#3B2340" stroke-width="4.5"/>
+
+    <!-- Crepe cylinder body -->
+    <path d="M62 17 L160 17 C174 17 186 29.5 186 45 C186 60.5 174 73 160 73 L62 73 Z" fill="url(#station__roll-crepe)"/>
+    <g clip-path="url(#station__roll-crepeClip)">
+      <!-- Toasted patches and warm blisters -->
+      <ellipse cx="94" cy="28" rx="18" ry="8" fill="#E3BE86" opacity="0.72"/>
+      <ellipse cx="122" cy="38" rx="22" ry="9" fill="#E3BE86" opacity="0.65"/>
+      <ellipse cx="88" cy="56" rx="16" ry="7.5" fill="#D5A462" opacity="0.6"/>
+      <ellipse cx="124" cy="60" rx="18" ry="8" fill="#C9924F" opacity="0.55"/>
+      <ellipse cx="105" cy="22" rx="9" ry="4" fill="#FFF8E8" opacity="0.85"/>
+      <ellipse cx="132" cy="24" rx="10" ry="3.5" fill="#FFF8E8" opacity="0.8"/>
+      <ellipse cx="109" cy="44" rx="5.5" ry="3.2" fill="#D8AA69" opacity="0.75"/>
+      <ellipse cx="83" cy="36" rx="4.2" ry="2.6" fill="#D5A360" opacity="0.7"/>
+      <ellipse cx="130" cy="49" rx="4.8" ry="2.8" fill="#CE9B57" opacity="0.65"/>
+      <circle cx="98" cy="52" r="2.2" fill="#BA823F" opacity="0.65"/>
+      <circle cx="116" cy="31" r="2.1" fill="#C9934F" opacity="0.65"/>
+      <!-- Subtle crepe overlap fold seam -->
+      <path d="M68 57 C90 53 114 49 138 56" fill="none" stroke="#BA823F" stroke-width="2.4" opacity="0.75"/>
+      <path d="M68 59 C90 55 114 51 138 58" fill="none" stroke="#FFF4DC" stroke-width="1.8" opacity="0.6"/>
+      <!-- Crisp crepe highlight -->
+      <path d="M78 21.5 L138 21.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" opacity="0.75"/>
+    </g>
+    <path d="M62 17 L160 17 C174 17 186 29.5 186 45 C186 60.5 174 73 160 73 L62 73 Z" fill="none" stroke="#3B2340" stroke-width="5"/>
+
+    <!-- Right cut end: outer crepe ring -->
+    <ellipse cx="160" cy="45" rx="26.5" ry="28" fill="#FBEBCB" stroke="#3B2340" stroke-width="5"/>
+    <ellipse cx="160" cy="45" rx="23" ry="24.5" fill="none" stroke="#E3BE86" stroke-width="2.5"/>
+
+    <!-- Inside cut opening -->
+    <ellipse cx="160" cy="45" rx="21.5" ry="23.5" fill="#6B4527"/>
+    <g clip-path="url(#station__roll-cutClip)">
+      <!-- Peanut powder bed inside bottom -->
+      <path d="M136 52 C146 47 166 47 184 53 L184 72 L136 72 Z" fill="#D9984A"/>
+      <path d="M136 56 C148 53 168 53 184 58 L184 72 L136 72 Z" fill="#A9652A" opacity="0.65"/>
+
+      <!-- Pineapple yellow ice cream scoop (upper/right) -->
+      <path d="M155 43 C154 27 165 20 175 24 C185 28 187 43 177 51 C168 57 156 54 155 43 Z" fill="url(#station__roll-pine)" stroke="#3B2340" stroke-width="2.2"/>
+      <ellipse cx="167" cy="30.5" rx="4.5" ry="2.4" transform="rotate(-24 167 30.5)" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="174" cy="42" r="2.2" fill="#F59D1A"/>
+      <circle cx="165" cy="46" r="1.7" fill="#FFF4B5"/>
+
+      <!-- Taro purple ice cream scoop (center/left) -->
+      <path d="M137 42 C136 27 146 20 157 24 C168 28 170 43 160 51 C150 58 138 54 137 42 Z" fill="url(#station__roll-taro)" stroke="#3B2340" stroke-width="2.2"/>
+      <ellipse cx="147.5" cy="30.5" rx="4.6" ry="2.5" transform="rotate(-28 147.5 30.5)" fill="#FFFFFF" opacity="0.92"/>
+      <circle cx="143.5" cy="38" r="1.6" fill="#FFFFFF" opacity="0.8"/>
+      <circle cx="155.5" cy="43.5" r="1.7" fill="#5E3E98" opacity="0.8"/>
+      <circle cx="148" cy="47.5" r="1.4" fill="#C9B4F0"/>
+
+      <!-- Rich peanut brittle powder mound across lower edge -->
+      <path d="M135 55 C140 50 147 51 153 53.5 C160 50.5 166 51.5 173 53.5 C179 51 183 54 185 57 L185 72 L135 72 Z" fill="#E3A554" stroke="#3B2340" stroke-width="2"/>
+      <circle cx="146" cy="57" r="2.2" fill="#F3C982"/>
+      <circle cx="156" cy="59.5" r="2.6" fill="#A9652A"/>
+      <circle cx="165" cy="57" r="2.3" fill="#FFF4DC"/>
+      <circle cx="172" cy="60.5" r="2.1" fill="#A9652A"/>
+      <circle cx="151" cy="63" r="1.9" fill="#F3C982"/>
+      <circle cx="162" cy="64" r="1.8" fill="#8A5229"/>
+      <circle cx="170" cy="55" r="1.6" fill="#D9984A"/>
+
+      <!-- Fresh cilantro leaves tucked on top & right -->
+      <path d="M156 27 C153 21 158 17 163 21 C166 23.5 164 28 159 29 Z" fill="#4FA34A" stroke="#3B2340" stroke-width="1.9"/>
+      <path d="M161 28 C164 21 171 21 173 25 C174 28.5 169 32 163 31 Z" fill="#8FD06B" stroke="#3B2340" stroke-width="1.9"/>
+      <path d="M159 29 L167 25" fill="none" stroke="#3B2340" stroke-width="1.3" opacity="0.65"/>
+      <path d="M158 27.5 L158.5 22.5" fill="none" stroke="#3B2340" stroke-width="1.3" opacity="0.65"/>
+    </g>
+    <ellipse cx="160" cy="45" rx="21.5" ry="23.5" fill="none" stroke="#3B2340" stroke-width="2.5"/>
+
+    <!-- Tiny bright cilantro sprig overlapping top-front crepe rim -->
+    <path d="M162 20 C166 13.5 174 12.5 177.5 16.5 C179.5 19 175.5 23.5 168 23.5 Z" fill="#8FD06B" stroke="#3B2340" stroke-width="2.2"/>
+    <path d="M166 21.5 L173.5 17.5" fill="none" stroke="#4FA34A" stroke-width="1.6"/>
+
+    <!-- Short red-white striped paper sleeve on the left -->
+    <path d="M22 18.5 L72 17 C62 32 62 58 72 73 L22 71.5 C12 71 9 60 9 45 C9 30 12 19 22 18.5 Z" fill="url(#station__roll-paper)"/>
+    <g clip-path="url(#station__roll-sleeveClip)">
+      <path d="M10 14 L23 14 L15 76 L2 76 Z" fill="#E4574A"/>
+      <path d="M31 14 L44 14 L36 76 L23 76 Z" fill="#E4574A"/>
+      <path d="M52 14 L65 14 L57 76 L44 76 Z" fill="#E4574A"/>
+      <path d="M70 14 L82 14 L74 76 L62 76 Z" fill="#E4574A"/>
+      <rect x="6" y="15" width="74" height="62" fill="url(#station__roll-paperShade)"/>
+      <path d="M19 24 L59 23.5" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.72"/>
+      <circle cx="15" cy="24.5" r="2.2" fill="#FFFFFF" opacity="0.8"/>
+    </g>
+    <path d="M22 18.5 L72 17 C62 32 62 58 72 73 L22 71.5 C12 71 9 60 9 45 C9 30 12 19 22 18.5 Z" fill="none" stroke="#3B2340" stroke-width="5"/>
+  </g>
+</svg></svg>

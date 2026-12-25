@@ -1,1 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round"><rect x="43" y="9" width="9" height="16" rx="2" fill="#B9783F" stroke="#3B2340" stroke-width="3.5" /><path d="M13 30H51V55Q51 59 47 59H17Q13 59 13 55Z" fill="#FFF4DC" stroke="#3B2340" stroke-width="3.5" /><path d="M41 33H49V55Q49 57 46 57H41Z" fill="#E3BE86" /><rect x="26" y="40" width="13" height="19" rx="3" fill="#6DB59D" stroke="#3B2340" stroke-width="3.5" /><circle cx="35.5" cy="50" r="1.6" fill="#3B2340" /><path d="M4 31L29 7Q32 4.5 35 7L60 31Q61 36 55 36L32 17L9 36Q3 36 4 31Z" fill="#E4574A" stroke="#3B2340" stroke-width="3.5" /><path d="M11 30L28 13" fill="none" stroke="#F6897B" stroke-width="3" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ui__home-roof" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#FF8C7E"/>
+      <stop offset="48%" stop-color="#E4574A"/>
+      <stop offset="100%" stop-color="#B52E2B"/>
+    </linearGradient>
+    <linearGradient id="ui__home-wall" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FFF4DC"/>
+      <stop offset="100%" stop-color="#E3BE86"/>
+    </linearGradient>
+    <linearGradient id="ui__home-door" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#D9984A"/>
+      <stop offset="52%" stop-color="#B9783F"/>
+      <stop offset="100%" stop-color="#8A5229"/>
+    </linearGradient>
+  </defs>
+  <rect x="42.5" y="12.5" width="8.5" height="15" rx="2.5" fill="#B9783F" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M13 28.5 L32 14.5 L51 28.5 L51 50.5 C51 53.5 48.5 56 45.5 56 L18.5 56 C15.5 56 13 53.5 13 50.5 Z" fill="url(#ui__home-wall)"/>
+  <path d="M13 29.5 L51 29.5 L51 35 L13 35 Z" fill="#C99962" opacity="0.4"/>
+  <path d="M13 28.5 L32 14.5 L51 28.5 L51 50.5 C51 53.5 48.5 56 45.5 56 L18.5 56 C15.5 56 13 53.5 13 50.5 Z" fill="none" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M25 56 L25 43 C25 39.1 28.1 36 32 36 C35.9 36 39 39.1 39 43 L39 56 Z" fill="url(#ui__home-door)" stroke="#3B2340" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M28.2 44.5 L28.2 41.2 C28.2 39.9 29.2 38.9 30.5 38.9" fill="none" stroke="#F3C982" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <circle cx="35.3" cy="46.8" r="2" fill="#FFD042" stroke="#3B2340" stroke-width="1.4"/>
+  <circle cx="32" cy="27.2" r="4.8" fill="#A9DCC8" stroke="#3B2340" stroke-width="2.6"/>
+  <path d="M29.8 25.8 A2.8 2.8 0 0 1 32.5 24.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+  <path d="M7 29.5 C5.4 30.8 6 33.4 8.2 33.6 C10.4 33.8 11.9 32.4 13.3 31.1 L30.2 16.5 C31.2 15.6 32.8 15.6 33.8 16.5 L50.7 31.1 C52.1 32.4 53.6 33.8 55.8 33.6 C58 33.4 58.6 30.8 57 29.5 L35.2 10.6 C33.4 9 30.6 9 28.8 10.6 Z" fill="url(#ui__home-roof)" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M12.5 28.2 L29.2 13.8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+</svg>

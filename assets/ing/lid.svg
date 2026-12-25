@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="ing__lid_dome" x1="12%" y1="8%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="46%" stop-color="#DAF0F8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#9BC2D6" stop-opacity="0.58"/>
+    </linearGradient>
+    <linearGradient id="ing__lid_rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F7FCFE"/>
+      <stop offset="38%" stop-color="#CEE4EF"/>
+      <stop offset="78%" stop-color="#9EBBC9"/>
+      <stop offset="100%" stop-color="#87A6B7"/>
+    </linearGradient>
+    <linearGradient id="ing__lid_inside" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8FB5C9" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#DDF1F8" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="ing__lid_straw" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F78E82"/>
+      <stop offset="36%" stop-color="#E4574A"/>
+      <stop offset="100%" stop-color="#AA2F27"/>
+    </linearGradient>
+    <clipPath id="ing__lid_domeClip">
+      <path d="M13 68 A35 32 0 0 1 83 68 Q48 77 13 68 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Hollow underside rim oval (back/interior view) -->
+    <ellipse cx="48" cy="70" rx="38.5" ry="13.5" fill="url(#ing__lid_rim)" stroke="#3B2340" stroke-width="3.5"/>
+    <ellipse cx="48" cy="71.2" rx="31" ry="8.8" fill="url(#ing__lid_inside)" stroke="#3B2340" stroke-width="2.2" opacity="0.72"/>
+
+    <!-- Straw end peeking inside the hollow clear dome -->
+    <g transform="rotate(11 51.5 39)">
+      <rect x="46.4" y="38" width="10.2" height="33" rx="2" fill="#E4574A" opacity="0.62"/>
+      <rect x="48.2" y="38" width="2.4" height="31" fill="#FFFFFF" opacity="0.45"/>
+      <ellipse cx="51.5" cy="71" rx="5.1" ry="1.8" fill="#A92F27" opacity="0.5"/>
+    </g>
+
+    <!-- Clear dome lid front curve -->
+    <g clip-path="url(#ing__lid_domeClip)">
+      <path d="M13 68 A35 32 0 0 1 83 68 Q48 77 13 68 Z" fill="url(#ing__lid_dome)"/>
+      <!-- Big sweeping glossy specular highlight on upper-left -->
+      <path d="M21 63 Q24 46 39 40.5" fill="none" stroke="#FFFFFF" stroke-width="5.2" opacity="0.9"/>
+      <circle cx="43.5" cy="39.5" r="2.3" fill="#FFFFFF" opacity="0.88"/>
+      <!-- Secondary lower-left glass glint -->
+      <path d="M25.5 67 Q36 70.5 48 70.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity="0.65"/>
+      <!-- Right side cool curvature shade -->
+      <path d="M68 41 Q78 51 80 68" fill="none" stroke="#6E99B2" stroke-width="5.2" opacity="0.34"/>
+    </g>
+    <!-- Upper dome outer contour -->
+    <path d="M13 68 A35 32 0 0 1 83 68" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+    <!-- Subtle inner front snap groove along rim -->
+    <path d="M15.5 68.5 Q48 78.5 80.5 68.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity="0.72"/>
+    <path d="M13.5 67.5 Q48 77.5 82.5 67.5" fill="none" stroke="#3B2340" stroke-width="2.2" opacity="0.45"/>
+    <!-- Crisp left lip highlight -->
+    <path d="M16 74.5 Q24 79.5 36 81.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity="0.8"/>
+
+    <!-- Oval straw hole collar on top of dome -->
+    <ellipse cx="51.5" cy="38.5" rx="8.8" ry="3.7" fill="#D4E8F2" stroke="#3B2340" stroke-width="2.5"/>
+
+    <!-- Bright red straw sticking up out of the lid -->
+    <g transform="rotate(11 51.5 38.5)">
+      <path d="M46.3 10.5 L46.3 39 Q51.5 41.2 56.7 39 L56.7 10.5 Z" fill="url(#ing__lid_straw)" stroke="#3B2340" stroke-width="3.5"/>
+      <!-- Crisp vertical glossy highlight -->
+      <line x1="49.2" y1="14.5" x2="49.2" y2="36.2" stroke="#FFF4DC" stroke-width="2.2" opacity="0.85"/>
+      <!-- Right edge subtle shade -->
+      <line x1="54.2" y1="14.5" x2="54.2" y2="36.8" stroke="#8C221B" stroke-width="1.8" opacity="0.4"/>
+      <!-- Top oval straw opening -->
+      <ellipse cx="51.5" cy="10.5" rx="5.2" ry="2.4" fill="#92241D" stroke="#3B2340" stroke-width="2.8"/>
+    </g>
+  </g>
+</svg>

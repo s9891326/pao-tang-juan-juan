@@ -1,1 +1,133 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(2.065 0.629) scale(0.957)"><g transform="translate(48 49) scale(1.1)"><circle cx="-15" cy="-13" r="14" fill="#F6B93B" stroke="#3B2340" stroke-width="3.18" /><path d="M-3.52 -15.8A12.04 12.04 0 0 1 -21.3 -2.64Q-7.3 -4.6 -3.52 -15.8Z" fill="#D98B1F" /><ellipse cx="-19.62" cy="-18.32" rx="4.2" ry="2.8" fill="#FFE08A" transform="rotate(-35 -19.62 -18.32)"/><circle cx="15" cy="-14" r="14" fill="#F6B93B" stroke="#3B2340" stroke-width="3.18" /><path d="M26.48 -16.8A12.04 12.04 0 0 1 8.7 -3.64Q22.7 -5.6 26.48 -16.8Z" fill="#D98B1F" /><ellipse cx="10.38" cy="-19.32" rx="4.2" ry="2.8" fill="#FFE08A" transform="rotate(-35 10.38 -19.32)"/><circle cx="0" cy="-25" r="14.5" fill="#F6B93B" stroke="#3B2340" stroke-width="3.18" /><path d="M11.89 -27.9A12.47 12.47 0 0 1 -6.52 -14.27Q7.98 -16.3 11.89 -27.9Z" fill="#D98B1F" /><ellipse cx="-4.78" cy="-30.51" rx="4.35" ry="2.9" fill="#FFE08A" transform="rotate(-35 -4.78 -30.51)"/><circle cx="1" cy="-7" r="13" fill="#F6B93B" stroke="#3B2340" stroke-width="3.18" /><path d="M11.66 -9.6A11.18 11.18 0 0 1 -4.85 2.62Q8.15 0.8 11.66 -9.6Z" fill="#D98B1F" /><ellipse cx="-3.29" cy="-11.94" rx="3.9" ry="2.6" fill="#FFE08A" transform="rotate(-35 -3.29 -11.94)"/><path d="M-30 -9L-21 -4L-11 -10L0 -4L11 -10L21 -4L30 -9L23 38Q22 41 19 41H-19Q-22 41 -23 38Z" fill="#E9C08A" stroke="#3B2340" stroke-width="3.18" /><path d="M15 -7L21 -4L30 -9L23 38Q22 41 19 41H12Z" fill="#C9965C" /><rect x="-17" y="7" width="34" height="20" rx="5" fill="#FFF4DC" stroke="#3B2340" stroke-width="2.39" /><circle cx="0" cy="17" r="7.5" fill="#F6B93B" stroke="#3B2340" stroke-width="1.91" /><path d="M6.15 15.5A6.45 6.45 0 0 1 -3.37 22.55Q4.13 21.5 6.15 15.5Z" fill="#D98B1F" /><ellipse cx="-2.47" cy="14.15" rx="2.25" ry="1.5" fill="#FFE08A" transform="rotate(-35 -2.47 14.15)"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="ing__balls_ballA" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="32%" stop-color="#F7BA46"/>
+      <stop offset="76%" stop-color="#D9984A"/>
+      <stop offset="100%" stop-color="#A9652A"/>
+    </radialGradient>
+    <radialGradient id="ing__balls_ballB" cx="34%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#FFE48F"/>
+      <stop offset="38%" stop-color="#EAA13B"/>
+      <stop offset="80%" stop-color="#C97C2E"/>
+      <stop offset="100%" stop-color="#9A5620"/>
+    </radialGradient>
+    <linearGradient id="ing__balls_bagShade" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="22%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="52%" stop-color="#3B2340" stop-opacity="0"/>
+      <stop offset="84%" stop-color="#3B2340" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#3B2340" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="ing__balls_bagBottom" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3B2340" stop-opacity="0.18"/>
+      <stop offset="18%" stop-color="#3B2340" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#3B2340" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3B2340" stop-opacity="0.2"/>
+    </linearGradient>
+    <linearGradient id="ing__balls_bagInner" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E3BE86"/>
+      <stop offset="100%" stop-color="#A9652A"/>
+    </linearGradient>
+    <clipPath id="ing__balls_bagClip">
+      <path d="M19 48 Q48 56 77 48 L71 84 Q70 89 63 89 L33 89 Q26 89 25 84 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Back lip of paper bag -->
+    <path d="M19 48 Q22 37 31 36 L65 36 Q74 37 77 48 L73 58 L23 58 Z" fill="url(#ing__balls_bagInner)" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Back row sweet potato balls -->
+    <g>
+      <circle cx="48" cy="21" r="12" fill="url(#ing__balls_ballB)" stroke="#3B2340" stroke-width="3.5"/>
+      <path d="M40 16 Q44 12 49 12" fill="none" stroke="#FFF4DC" stroke-width="2.6" opacity="0.88"/>
+      <circle cx="52" cy="13.5" r="1.4" fill="#FFF4DC" opacity="0.9"/>
+      <circle cx="43" cy="25" r="1.3" fill="#A9652A" opacity="0.55"/>
+      <circle cx="54" cy="21" r="1.1" fill="#A9652A" opacity="0.5"/>
+      <circle cx="49" cy="27" r="1" fill="#F3C982" opacity="0.6"/>
+    </g>
+
+    <g>
+      <circle cx="31" cy="29" r="11.5" fill="url(#ing__balls_ballA)" stroke="#3B2340" stroke-width="3.5"/>
+      <path d="M23.5 25 Q26.5 21 31 20.5" fill="none" stroke="#FFF4DC" stroke-width="2.4" opacity="0.9"/>
+      <circle cx="34" cy="22" r="1.2" fill="#FFF4DC" opacity="0.88"/>
+      <circle cx="27" cy="34" r="1.2" fill="#A9652A" opacity="0.5"/>
+      <circle cx="35" cy="31" r="1" fill="#A9652A" opacity="0.45"/>
+    </g>
+
+    <g>
+      <circle cx="65" cy="29" r="11.5" fill="url(#ing__balls_ballB)" stroke="#3B2340" stroke-width="3.5"/>
+      <path d="M58 24.5 Q61 21 65.5 20.5" fill="none" stroke="#FFF4DC" stroke-width="2.3" opacity="0.82"/>
+      <circle cx="68.5" cy="22.5" r="1.2" fill="#FFF4DC" opacity="0.8"/>
+      <circle cx="62" cy="33" r="1.2" fill="#A9652A" opacity="0.55"/>
+      <circle cx="70" cy="31" r="1.1" fill="#A9652A" opacity="0.5"/>
+    </g>
+
+    <!-- Front row sweet potato balls -->
+    <g>
+      <circle cx="27" cy="42" r="11.5" fill="url(#ing__balls_ballA)" stroke="#3B2340" stroke-width="3.5"/>
+      <path d="M20 38 Q22.5 34.5 27 33.5" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.9"/>
+      <circle cx="30" cy="35" r="1.2" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="23" cy="46" r="1.1" fill="#A9652A" opacity="0.48"/>
+      <circle cx="31" cy="43" r="1.1" fill="#A9652A" opacity="0.45"/>
+    </g>
+
+    <g>
+      <circle cx="68" cy="42" r="11.5" fill="url(#ing__balls_ballB)" stroke="#3B2340" stroke-width="3.5"/>
+      <path d="M61 38 Q63.5 34.5 68 33.5" fill="none" stroke="#FFF4DC" stroke-width="2.4" opacity="0.88"/>
+      <circle cx="71" cy="35" r="1.2" fill="#FFF4DC" opacity="0.85"/>
+      <circle cx="65" cy="46" r="1.2" fill="#A9652A" opacity="0.52"/>
+      <circle cx="72" cy="44" r="1" fill="#A9652A" opacity="0.48"/>
+    </g>
+
+    <g>
+      <circle cx="47.5" cy="36" r="13" fill="url(#ing__balls_ballA)" stroke="#3B2340" stroke-width="3.5"/>
+      <path d="M39 31 Q42.5 26.5 48 26" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.92"/>
+      <circle cx="51.5" cy="27.8" r="1.6" fill="#FFFFFF" opacity="0.92"/>
+      <circle cx="42" cy="40" r="1.4" fill="#A9652A" opacity="0.45"/>
+      <circle cx="53" cy="39" r="1.2" fill="#A9652A" opacity="0.48"/>
+      <circle cx="48" cy="43" r="1.1" fill="#F3C982" opacity="0.65"/>
+      <circle cx="56" cy="33" r="1" fill="#A9652A" opacity="0.4"/>
+    </g>
+
+    <g>
+      <circle cx="38" cy="48" r="10.5" fill="url(#ing__balls_ballB)" stroke="#3B2340" stroke-width="3.5"/>
+      <path d="M31.5 44.5 Q34 41.5 37.8 40.8" fill="none" stroke="#FFF4DC" stroke-width="2.2" opacity="0.86"/>
+      <circle cx="40.5" cy="42" r="1.1" fill="#FFF4DC" opacity="0.85"/>
+      <circle cx="35" cy="49" r="1" fill="#A9652A" opacity="0.45"/>
+    </g>
+
+    <g>
+      <circle cx="57.5" cy="48" r="10.5" fill="url(#ing__balls_ballA)" stroke="#3B2340" stroke-width="3.5"/>
+      <path d="M51 44.5 Q53.5 41.5 57.5 40.8" fill="none" stroke="#FFF4DC" stroke-width="2.2" opacity="0.86"/>
+      <circle cx="60" cy="42" r="1.1" fill="#FFF4DC" opacity="0.85"/>
+      <circle cx="56" cy="50" r="1" fill="#A9652A" opacity="0.45"/>
+    </g>
+
+    <!-- Front red-white striped paper bag -->
+    <g clip-path="url(#ing__balls_bagClip)">
+      <rect x="17" y="45" width="62" height="47" fill="#FFF4DC"/>
+      <!-- Vertical slightly fanned tomato red stripes -->
+      <polygon points="18,46 27,46 31,91 21,91" fill="#E4574A"/>
+      <polygon points="34,46 43,46 44,91 36,91" fill="#E4574A"/>
+      <polygon points="50,46 59,46 57,91 49,91" fill="#E4574A"/>
+      <polygon points="66,46 76,46 72,91 63,91" fill="#E4574A"/>
+      <!-- Bag inner rim cuff highlight -->
+      <path d="M18 50 Q48 58 78 50 L78 55 Q48 63 18 55 Z" fill="#FFFFFF" opacity="0.42"/>
+      <!-- Cylindrical shading -->
+      <rect x="17" y="45" width="62" height="47" fill="url(#ing__balls_bagShade)"/>
+      <rect x="17" y="45" width="62" height="47" fill="url(#ing__balls_bagBottom)"/>
+      <!-- Crisp paper highlight pill -->
+      <path d="M26 57 L29.5 81" stroke="#FFFFFF" stroke-width="3" opacity="0.58"/>
+      <circle cx="25.5" cy="52.5" r="1.6" fill="#FFFFFF" opacity="0.65"/>
+      <!-- Cute subtle red band accent line inside bag lip -->
+      <path d="M18 49.5 Q48 57.5 78 49.5" fill="none" stroke="#3B2340" stroke-width="2" opacity="0.28"/>
+      <!-- Bottom crease -->
+      <path d="M31 85.5 L65 85.5" stroke="#3B2340" stroke-width="2" opacity="0.2"/>
+    </g>
+
+    <!-- Bag outline -->
+    <path d="M19 48 Q48 56 77 48 L71 84 Q70 89 63 89 L33 89 Q26 89 25 84 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+  </g>
+</svg>

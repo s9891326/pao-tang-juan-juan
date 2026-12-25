@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="station__cupstack-body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F7FCFF" stop-opacity="0.92"/>
+      <stop offset="28%" stop-color="#DCF1FC" stop-opacity="0.80"/>
+      <stop offset="68%" stop-color="#B0D8EE" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#87B9D6" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="station__cupstack-rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#D7EEF9" stop-opacity="0.88"/>
+      <stop offset="78%" stop-color="#9DCBE5" stop-opacity="0.90"/>
+      <stop offset="100%" stop-color="#7BAFC9" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="station__cupstack-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#BFE2F5" stop-opacity="0.86"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke="#3B2340" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cup 1 (bottom-most upside-down rim & wall) -->
+    <path d="M 16 64.5 L 17.5 56 L 62.5 56 L 64 64.5 Z" fill="url(#station__cupstack-body)" stroke-width="3"/>
+    <path d="M 14.5 64 A 25.5 5.4 0 0 0 65.5 64 L 65.5 67.2 A 25.5 5.4 0 0 1 14.5 67.2 Z" fill="url(#station__cupstack-rim)" stroke-width="3"/>
+    <path d="M 20 68.5 Q 31 70.6 42 70.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9"/>
+
+    <!-- Cup 2 -->
+    <path d="M 16 56 L 17.5 47.5 L 62.5 47.5 L 64 56 Z" fill="url(#station__cupstack-body)" stroke-width="3"/>
+    <path d="M 14.5 55.5 A 25.5 5.4 0 0 0 65.5 55.5 L 65.5 58.7 A 25.5 5.4 0 0 1 14.5 58.7 Z" fill="url(#station__cupstack-rim)" stroke-width="3"/>
+    <path d="M 20 60 Q 31 62.1 42 62" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9"/>
+
+    <!-- Cup 3 -->
+    <path d="M 16 47.5 L 17.5 39 L 62.5 39 L 64 47.5 Z" fill="url(#station__cupstack-body)" stroke-width="3"/>
+    <path d="M 14.5 47 A 25.5 5.4 0 0 0 65.5 47 L 65.5 50.2 A 25.5 5.4 0 0 1 14.5 50.2 Z" fill="url(#station__cupstack-rim)" stroke-width="3"/>
+    <path d="M 20 51.5 Q 31 53.6 42 53.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9"/>
+
+    <!-- Cup 4 -->
+    <path d="M 16 39 L 17.5 31 L 62.5 31 L 64 39 Z" fill="url(#station__cupstack-body)" stroke-width="3"/>
+    <path d="M 14.5 38.5 A 25.5 5.4 0 0 0 65.5 38.5 L 65.5 41.7 A 25.5 5.4 0 0 1 14.5 41.7 Z" fill="url(#station__cupstack-rim)" stroke-width="3"/>
+    <path d="M 20 43 Q 31 45.1 42 45" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9"/>
+
+    <!-- Cup 5 (topmost full upside-down cup) -->
+    <path d="M 16 30.5 L 23.5 11.5 L 56.5 11.5 L 64 30.5 Z" fill="url(#station__cupstack-body)" stroke-width="3.2"/>
+    <!-- Subtle molded shoulder ring -->
+    <path d="M 18.8 25.5 Q 40 28.5 61.2 25.5" fill="none" stroke="#FFFFFF" stroke-width="1.4" stroke-opacity="0.6"/>
+    <!-- Topmost rim -->
+    <path d="M 14.5 30 A 25.5 5.4 0 0 0 65.5 30 L 65.5 33.2 A 25.5 5.4 0 0 1 14.5 33.2 Z" fill="url(#station__cupstack-rim)" stroke-width="3"/>
+    <path d="M 20 34.5 Q 31 36.6 42 36.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.9"/>
+    <!-- Flat upside-down base on top -->
+    <ellipse cx="40" cy="11.5" rx="16.5" ry="4.2" fill="url(#station__cupstack-top)" stroke-width="3"/>
+    <ellipse cx="40" cy="11.5" rx="11.2" ry="2.4" fill="none" stroke="#85B9D6" stroke-width="1.4"/>
+    <path d="M 29.5 10.6 Q 35 9.2 42 9.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.92"/>
+
+    <!-- Glossy vertical highlight stripes on top cup -->
+    <path d="M 26.8 16.5 L 22.8 28.5" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-opacity="0.88"/>
+    <path d="M 31.5 17.5 L 28.8 26.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.62"/>
+    <path d="M 54.5 16.8 L 57.6 26.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.4"/>
+    <!-- Subtle vertical shine bars down side collars -->
+    <line x1="21.5" y1="35.5" x2="21" y2="38.5" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.72"/>
+    <line x1="21.5" y1="44" x2="21" y2="47" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.72"/>
+    <line x1="21.5" y1="52.5" x2="21" y2="55.5" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.72"/>
+    <line x1="21.5" y1="61" x2="21" y2="64" stroke="#FFFFFF" stroke-width="2.6" stroke-opacity="0.72"/>
+  </g>
+</svg>

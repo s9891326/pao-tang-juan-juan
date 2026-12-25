@@ -1,1 +1,215 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="130" viewBox="0 0 210 130" stroke-linejoin="round" stroke-linecap="round"><path d="M8 108l-2 18h14l4-18zM202 108l2 18h-14l-4-18zM101 108l-2 18h12l-2-18z" fill="#8A5229" stroke="#3B2340" stroke-width="3.5"/><rect x="4" y="99" width="202" height="12" rx="5" fill="#B9783F" stroke="#3B2340" stroke-width="4.5"/><path d="M12 103h186" fill="none" stroke="#DC9B5B" stroke-width="3"/><path d="M12 30q-3 32 2 58 2 10 13 10h56q11 0 13-10 5-26 2-58z" fill="#D8EFEA"/><path d="M11.5 38q21.5-4 43.5 0t43.5 0q2.5 28-2.5 50-2 10-13 10h-56q-11 0-13-10-5-22-2.5-50z" fill="#2F5B36"/><path d="M79 39h19.5q2.5 27-2.5 49-2 10-13 10h-12q16-18 8-59z" fill="#1E3F2B"/><path d="M12 38q21-4 43 0t43 0" fill="none" stroke="#6FA05A" stroke-width="3"/><path d="M12 30q-3 32 2 58 2 10 13 10h56q11 0 13-10 5-26 2-58z" fill="none" stroke="#3B2340" stroke-width="5"/><path d="M21 44q-3 20 1 41" fill="none" stroke="#fff" stroke-width="5.5" opacity="0.7"/><path d="M31 44v12" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.7"/><circle cx="55" cy="63" r="17" fill="#FFF4DC" stroke="#3B2340" stroke-width="3"/><g transform="translate(55 74)"><path d="M0 0c-14-1-15-14-12-19 10 1 15 9 12 19z" fill="#4FA34A" stroke="#3B2340" stroke-width="2.5"/><path d="M1 1c0-12 7-17 13-17 2 9-4 17-13 17z" fill="#8FD06B" stroke="#3B2340" stroke-width="2.5"/><path d="M0 0l-8-13M1 1l9-11" fill="none" stroke="#D4F2B0" stroke-width="1.6"/></g><path d="M9 30q0-10 14-13 32-8 64 0 14 3 14 13z" fill="#C9D2E0" stroke="#3B2340" stroke-width="4.5"/><path d="M18 24q13-7 35-8" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M46 14v-4q0-5 9-5 9 0 9 5v4z" fill="#E4574A" stroke="#3B2340" stroke-width="3.5"/><rect x="9" y="27" width="92" height="7" rx="3.5" fill="#9AA5BA" stroke="#3B2340" stroke-width="3"/><path d="M49 100v11q0 7 6 7 6 0 6-7v-11z" fill="#E4C062" stroke="#3B2340" stroke-width="3.5"/><rect x="43" y="96" width="24" height="11" rx="4" fill="#FFC93C" stroke="#3B2340" stroke-width="3.5"/><path d="M52 96v-5h-6v-5h18v5h-6v5z" fill="#E4574A" stroke="#3B2340" stroke-width="3"/><path d="M48 100h11" fill="none" stroke="#FFF0B0" stroke-width="2"/><path d="M112 30q-3 32 2 58 2 10 13 10h56q11 0 13-10 5-26 2-58z" fill="#D8EFEA"/><path d="M111.5 38q21.5-4 43.5 0t43.5 0q2.5 28-2.5 50-2 10-13 10h-56q-11 0-13-10-5-22-2.5-50z" fill="#D88A1E"/><path d="M179 39h19.5q2.5 27-2.5 49-2 10-13 10h-12q16-18 8-59z" fill="#A9601A"/><path d="M112 38q21-4 43 0t43 0" fill="none" stroke="#FFC65A" stroke-width="3"/><path d="M112 30q-3 32 2 58 2 10 13 10h56q11 0 13-10 5-26 2-58z" fill="none" stroke="#3B2340" stroke-width="5"/><path d="M121 44q-3 20 1 41" fill="none" stroke="#fff" stroke-width="5.5" opacity="0.7"/><path d="M131 44v12" fill="none" stroke="#fff" stroke-width="2.5" opacity="0.7"/><circle cx="155" cy="63" r="17" fill="#FFF4DC" stroke="#3B2340" stroke-width="3"/><g transform="translate(155 63) rotate(-28)"><rect x="-13" y="-8" width="26" height="17" rx="8.5" fill="#7FBF6A" stroke="#3B2340" stroke-width="2.5"/><path d="M-7-4h12M-9 1h5M2 3h6" fill="none" stroke="#CDE9B8" stroke-width="2"/><path d="M12-1q5-1 5-6" fill="none" stroke="#8A5229" stroke-width="2.5"/></g><path d="M109 30q0-10 14-13 32-8 64 0 14 3 14 13z" fill="#C9D2E0" stroke="#3B2340" stroke-width="4.5"/><path d="M118 24q13-7 35-8" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M146 14v-4q0-5 9-5 9 0 9 5v4z" fill="#E4574A" stroke="#3B2340" stroke-width="3.5"/><rect x="109" y="27" width="92" height="7" rx="3.5" fill="#9AA5BA" stroke="#3B2340" stroke-width="3"/><path d="M149 100v11q0 7 6 7 6 0 6-7v-11z" fill="#E4C062" stroke="#3B2340" stroke-width="3.5"/><rect x="143" y="96" width="24" height="11" rx="4" fill="#FFC93C" stroke="#3B2340" stroke-width="3.5"/><path d="M152 96v-5h-6v-5h18v5h-6v5z" fill="#E4574A" stroke="#3B2340" stroke-width="3"/><path d="M148 100h11" fill="none" stroke="#FFF0B0" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="210" height="130" viewBox="0 0 210 130">
+  <defs>
+    <linearGradient id="station__drink-machine-metal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F7FBFF"/>
+      <stop offset="28%" stop-color="#D6E4EE"/>
+      <stop offset="68%" stop-color="#9CB1C1"/>
+      <stop offset="100%" stop-color="#6F8496"/>
+    </linearGradient>
+    <linearGradient id="station__drink-machine-metal-v" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2F8FC"/>
+      <stop offset="45%" stop-color="#C6D6E2"/>
+      <stop offset="100%" stop-color="#7B90A1"/>
+    </linearGradient>
+    <linearGradient id="station__drink-machine-hoop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="22%" stop-color="#E7F0F6"/>
+      <stop offset="55%" stop-color="#B8CBD9"/>
+      <stop offset="85%" stop-color="#7E93A5"/>
+      <stop offset="100%" stop-color="#A7BAC8"/>
+    </linearGradient>
+    <linearGradient id="station__drink-machine-green" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8DA347"/>
+      <stop offset="26%" stop-color="#718534"/>
+      <stop offset="62%" stop-color="#5B6B2A"/>
+      <stop offset="88%" stop-color="#3E4B1B"/>
+      <stop offset="100%" stop-color="#556526"/>
+    </linearGradient>
+    <linearGradient id="station__drink-machine-green-lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9EB554"/>
+      <stop offset="55%" stop-color="#5B6B2A"/>
+      <stop offset="100%" stop-color="#3D491B"/>
+    </linearGradient>
+    <linearGradient id="station__drink-machine-amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F8CF73"/>
+      <stop offset="26%" stop-color="#E3A53B"/>
+      <stop offset="62%" stop-color="#C98322"/>
+      <stop offset="88%" stop-color="#8E520E"/>
+      <stop offset="100%" stop-color="#B9751C"/>
+    </linearGradient>
+    <linearGradient id="station__drink-machine-amber-lid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBE098"/>
+      <stop offset="55%" stop-color="#C98322"/>
+      <stop offset="100%" stop-color="#8B510E"/>
+    </linearGradient>
+    <linearGradient id="station__drink-machine-cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFBF0"/>
+      <stop offset="65%" stop-color="#FFF4DC"/>
+      <stop offset="100%" stop-color="#E8D4AE"/>
+    </linearGradient>
+    <linearGradient id="station__drink-machine-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F48A7F"/>
+      <stop offset="50%" stop-color="#E4574A"/>
+      <stop offset="100%" stop-color="#B8382E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Metal frame behind barrels -->
+  <g stroke="#3B2340" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="18" y="83" width="174" height="9" rx="4.5" fill="url(#station__drink-machine-metal-v)" stroke-width="4.5"/>
+    <rect x="21" y="96" width="168" height="6.5" rx="3.2" fill="#8FA3B3" stroke-width="4"/>
+    <rect x="16" y="82" width="10" height="39" rx="4" fill="url(#station__drink-machine-metal)" stroke-width="4.5"/>
+    <rect x="100" y="82" width="10" height="39" rx="4" fill="url(#station__drink-machine-metal)" stroke-width="4.5"/>
+    <rect x="184" y="82" width="10" height="39" rx="4" fill="url(#station__drink-machine-metal)" stroke-width="4.5"/>
+    <!-- Rubberized feet -->
+    <rect x="13" y="117" width="16" height="6" rx="3" fill="#5D4862" stroke-width="4"/>
+    <rect x="97" y="117" width="16" height="6" rx="3" fill="#5D4862" stroke-width="4"/>
+    <rect x="181" y="117" width="16" height="6" rx="3" fill="#5D4862" stroke-width="4"/>
+    <!-- Subtle inner highlights on frame -->
+    <line x1="24" y1="86" x2="186" y2="86" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.65"/>
+    <line x1="19.5" y1="87" x2="19.5" y2="112" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6"/>
+    <line x1="103.5" y1="87" x2="103.5" y2="112" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6"/>
+    <line x1="187.5" y1="87" x2="187.5" y2="112" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.6"/>
+  </g>
+
+  <!-- LEFT BARREL: Herbal Tea -->
+  <g stroke="#3B2340" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Lid knob -->
+    <ellipse cx="55" cy="10.5" rx="9" ry="4.5" fill="url(#station__drink-machine-hoop)" stroke-width="4.5"/>
+    <path d="M 50 9.5 Q 55 7.5 59.5 9.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"/>
+    <!-- Lid dome -->
+    <path d="M 19 25 C 19 12.5 91 12.5 91 25 Z" fill="url(#station__drink-machine-green-lid)" stroke-width="5"/>
+    <path d="M 27 20 C 31 16 40 14.5 47 15" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.6"/>
+    <!-- Barrel body -->
+    <path d="M 16 23 L 94 23 C 102 42 102 66 94 85 L 16 85 C 8 66 8 42 16 23 Z" fill="url(#station__drink-machine-green)" stroke-width="5"/>
+    <!-- Glossy vertical highlight -->
+    <path d="M 23.5 36 C 20.5 47 20.5 60 23.5 70" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-opacity="0.34"/>
+    <path d="M 29.5 38 C 27.5 46 27.5 56 29 63" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.38"/>
+    <path d="M 88 38 C 90.5 48 90.5 59 88 69" fill="none" stroke="#B7CE6E" stroke-width="2.5" stroke-opacity="0.28"/>
+    <!-- Top and bottom chrome hoops -->
+    <path d="M 14 26.5 Q 55 30.5 96 26.5 L 97 32.5 Q 55 36.5 13 32.5 Z" fill="url(#station__drink-machine-hoop)" stroke-width="2.5"/>
+    <path d="M 13 74 Q 55 78 97 74 L 96 80 Q 55 84 14 80 Z" fill="url(#station__drink-machine-hoop)" stroke-width="2.5"/>
+    <path d="M 20 28.8 Q 40 30.8 54 30.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.8"/>
+    <path d="M 20 76.2 Q 40 78.2 54 78.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.7"/>
+    <!-- Rivets -->
+    <circle cx="22" cy="30.5" r="2" fill="#FFD042" stroke-width="1.6"/>
+    <circle cx="88" cy="30.5" r="2" fill="#FFD042" stroke-width="1.6"/>
+    <circle cx="22" cy="78" r="2" fill="#FFD042" stroke-width="1.6"/>
+    <circle cx="88" cy="78" r="2" fill="#FFD042" stroke-width="1.6"/>
+    <!-- Top rim line -->
+    <path d="M 17 23 Q 55 27 93 23" fill="none" stroke="#3B2340" stroke-width="2.5"/>
+
+    <!-- Herbal leaf emblem medallion -->
+    <circle cx="55" cy="54" r="15.5" fill="url(#station__drink-machine-cream)" stroke-width="2.5"/>
+    <circle cx="55" cy="54" r="12.5" fill="none" stroke="#D9C69F" stroke-width="1.5"/>
+    <!-- Back right leaf -->
+    <path d="M 55 61 C 57 53 63 48 66 47 C 66 53 62 59 55 61 Z" fill="#5B6B2A" stroke-width="2"/>
+    <path d="M 56.5 59.5 C 59 55 62 52 64 50" fill="none" stroke="#8FD06B" stroke-width="1.3"/>
+    <!-- Front left leaf -->
+    <path d="M 54.5 62 C 46.5 58.5 43.5 51 45 44 C 52.5 45.5 56.5 52.5 54.5 62 Z" fill="#4FA34A" stroke-width="2"/>
+    <path d="M 46.5 46.5 C 50 47.5 52.5 51.5 52.5 56" fill="none" stroke="#8FD06B" stroke-width="2.2" stroke-opacity="0.85"/>
+    <path d="M 54 61 C 52.5 55.5 50 51.5 47 47.5" fill="none" stroke="#3B2340" stroke-width="1.5"/>
+    <circle cx="49" cy="48.5" r="1.2" fill="#FFFFFF" stroke="none"/>
+    <!-- Little center sprout leaf -->
+    <path d="M 54.5 56 C 53 50 54.5 44 57.5 42 C 59.5 45.5 58.5 51.5 54.5 56 Z" fill="#8FD06B" stroke-width="2"/>
+    <path d="M 55 54 C 55.8 50 56.5 47 57.2 44.5" fill="none" stroke="#3B2340" stroke-width="1.3"/>
+    <path d="M 53.5 63.5 Q 55 61 56 59" fill="none" stroke="#3B2340" stroke-width="2"/>
+  </g>
+
+  <!-- RIGHT BARREL: Winter Melon Tea -->
+  <g stroke="#3B2340" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Lid knob -->
+    <ellipse cx="155" cy="10.5" rx="9" ry="4.5" fill="url(#station__drink-machine-hoop)" stroke-width="4.5"/>
+    <path d="M 150 9.5 Q 155 7.5 159.5 9.2" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"/>
+    <!-- Lid dome -->
+    <path d="M 119 25 C 119 12.5 191 12.5 191 25 Z" fill="url(#station__drink-machine-amber-lid)" stroke-width="5"/>
+    <path d="M 127 20 C 131 16 140 14.5 147 15" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-opacity="0.65"/>
+    <!-- Barrel body -->
+    <path d="M 116 23 L 194 23 C 202 42 202 66 194 85 L 116 85 C 108 66 108 42 116 23 Z" fill="url(#station__drink-machine-amber)" stroke-width="5"/>
+    <!-- Glossy vertical highlight -->
+    <path d="M 123.5 36 C 120.5 47 120.5 60 123.5 70" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-opacity="0.38"/>
+    <path d="M 129.5 38 C 127.5 46 127.5 56 129 63" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.42"/>
+    <path d="M 188 38 C 190.5 48 190.5 59 188 69" fill="none" stroke="#FFE29B" stroke-width="2.5" stroke-opacity="0.28"/>
+    <!-- Top and bottom chrome hoops -->
+    <path d="M 114 26.5 Q 155 30.5 196 26.5 L 197 32.5 Q 155 36.5 113 32.5 Z" fill="url(#station__drink-machine-hoop)" stroke-width="2.5"/>
+    <path d="M 113 74 Q 155 78 197 74 L 196 80 Q 155 84 114 80 Z" fill="url(#station__drink-machine-hoop)" stroke-width="2.5"/>
+    <path d="M 120 28.8 Q 140 30.8 154 30.8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.8"/>
+    <path d="M 120 76.2 Q 140 78.2 154 78.2" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.7"/>
+    <!-- Rivets -->
+    <circle cx="122" cy="30.5" r="2" fill="#FFD042" stroke-width="1.6"/>
+    <circle cx="188" cy="30.5" r="2" fill="#FFD042" stroke-width="1.6"/>
+    <circle cx="122" cy="78" r="2" fill="#FFD042" stroke-width="1.6"/>
+    <circle cx="188" cy="78" r="2" fill="#FFD042" stroke-width="1.6"/>
+    <!-- Top rim line -->
+    <path d="M 117 23 Q 155 27 193 23" fill="none" stroke="#3B2340" stroke-width="2.5"/>
+
+    <!-- Winter melon emblem medallion -->
+    <circle cx="155" cy="54" r="15.5" fill="url(#station__drink-machine-cream)" stroke-width="2.5"/>
+    <circle cx="155" cy="54" r="12.5" fill="none" stroke="#E5C892" stroke-width="1.5"/>
+    <!-- Curly stem -->
+    <path d="M 145.5 47 Q 142 44.5 144.5 42.5" fill="none" stroke="#8A5229" stroke-width="2.2"/>
+    <!-- Plump winter melon body -->
+    <g transform="rotate(-18 155 54)">
+      <ellipse cx="155" cy="54" rx="10.2" ry="7.2" fill="#6DB59D" stroke-width="2"/>
+      <!-- Frosted pale mint upper highlight -->
+      <path d="M 146.5 52.5 C 148 48.2 157.5 47.2 162.5 50.5 C 159.5 52.5 151.5 53.2 146.5 52.5 Z" fill="#A9DCC8" stroke="none"/>
+      <!-- Soft shade belly -->
+      <path d="M 146.5 56 C 149.5 60 159.5 60.2 163.5 56 C 160 57.5 151 57.8 146.5 56 Z" fill="#4B8874" stroke="none"/>
+      <!-- Melon lengthwise ribs -->
+      <path d="M 146 53.8 Q 155 51.5 164 53.8" fill="none" stroke="#467C6A" stroke-width="1.2"/>
+      <path d="M 147 56.2 Q 155 57.8 163 56.2" fill="none" stroke="#467C6A" stroke-width="1.2"/>
+      <!-- Crisp white gloss -->
+      <path d="M 149.5 50 Q 153.5 48.6 157 49.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-opacity="0.85"/>
+    </g>
+    <!-- Small blossom end star -->
+    <circle cx="164" cy="50.8" r="1.4" fill="#8A5229" stroke="none"/>
+    <!-- Subtle winter melon slice wedge dot accent -->
+    <path d="M 153 64.2 Q 159 64.8 162.5 60.8" fill="none" stroke="#C98322" stroke-width="1.5" stroke-opacity="0.65"/>
+  </g>
+
+  <!-- LEFT CHROME TAP (spout ends exactly at 55,118) -->
+  <g stroke="#3B2340" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flange collar -->
+    <ellipse cx="55" cy="83.5" rx="9.5" ry="6.5" fill="url(#station__drink-machine-metal-v)" stroke-width="2.5"/>
+    <!-- Vertical lever stem -->
+    <rect x="52.5" y="75" width="5" height="9" rx="2" fill="url(#station__drink-machine-metal)" stroke-width="2"/>
+    <!-- Red knob lever -->
+    <g transform="rotate(-7 55 75)">
+      <rect x="44.5" y="71.5" width="21" height="7" rx="3.5" fill="url(#station__drink-machine-red)" stroke-width="2.2"/>
+      <line x1="48" y1="73.5" x2="56.5" y2="73.5" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.8"/>
+    </g>
+    <!-- Tap front body -->
+    <rect x="49" y="81.5" width="12" height="12.5" rx="4.5" fill="url(#station__drink-machine-metal)" stroke-width="2.5"/>
+    <!-- Descending spout ending exactly at (55,118) -->
+    <path d="M 50.5 92 L 59.5 92 L 58.5 112.5 L 60.5 115 L 58.5 118 L 51.5 118 L 49.5 115 L 51.5 112.5 Z" fill="url(#station__drink-machine-metal)" stroke-width="2.3"/>
+    <!-- Spout ring detail -->
+    <line x1="50.5" y1="114.5" x2="59.5" y2="114.5" stroke="#6F8496" stroke-width="1.3"/>
+    <line x1="52" y1="118" x2="58" y2="118" stroke="#3B2340" stroke-width="2.2"/>
+    <!-- Glossy tap highlights -->
+    <line x1="52" y1="84" x2="52" y2="91" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"/>
+    <line x1="53" y1="95" x2="53" y2="111.5" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"/>
+  </g>
+
+  <!-- RIGHT CHROME TAP (spout ends exactly at 155,118) -->
+  <g stroke="#3B2340" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Flange collar -->
+    <ellipse cx="155" cy="83.5" rx="9.5" ry="6.5" fill="url(#station__drink-machine-metal-v)" stroke-width="2.5"/>
+    <!-- Vertical lever stem -->
+    <rect x="152.5" y="75" width="5" height="9" rx="2" fill="url(#station__drink-machine-metal)" stroke-width="2"/>
+    <!-- Red knob lever -->
+    <g transform="rotate(7 155 75)">
+      <rect x="144.5" y="71.5" width="21" height="7" rx="3.5" fill="url(#station__drink-machine-red)" stroke-width="2.2"/>
+      <line x1="148" y1="73.5" x2="156.5" y2="73.5" stroke="#FFFFFF" stroke-width="1.6" stroke-opacity="0.8"/>
+    </g>
+    <!-- Tap front body -->
+    <rect x="149" y="81.5" width="12" height="12.5" rx="4.5" fill="url(#station__drink-machine-metal)" stroke-width="2.5"/>
+    <!-- Descending spout ending exactly at (155,118) -->
+    <path d="M 150.5 92 L 159.5 92 L 158.5 112.5 L 160.5 115 L 158.5 118 L 151.5 118 L 149.5 115 L 151.5 112.5 Z" fill="url(#station__drink-machine-metal)" stroke-width="2.3"/>
+    <!-- Spout ring detail -->
+    <line x1="150.5" y1="114.5" x2="159.5" y2="114.5" stroke="#6F8496" stroke-width="1.3"/>
+    <line x1="152" y1="118" x2="158" y2="118" stroke="#3B2340" stroke-width="2.2"/>
+    <!-- Glossy tap highlights -->
+    <line x1="152" y1="84" x2="152" y2="91" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"/>
+    <line x1="153" y1="95" x2="153" y2="111.5" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.85"/>
+  </g>
+</svg>

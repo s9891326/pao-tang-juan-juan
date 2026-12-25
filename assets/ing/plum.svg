@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="ing__plum_glass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7FCFF" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#DCECF4" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#B0CBD9" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="ing__plum_powder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDA4CB"/>
+      <stop offset="45%" stop-color="#C96499"/>
+      <stop offset="100%" stop-color="#8C396A"/>
+    </linearGradient>
+    <linearGradient id="ing__plum_cap" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F3FAFE"/>
+      <stop offset="35%" stop-color="#CBDDE8"/>
+      <stop offset="78%" stop-color="#96AFC0"/>
+      <stop offset="100%" stop-color="#7690A2"/>
+    </linearGradient>
+    <radialGradient id="ing__plum_fruit" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#F9AFD4"/>
+      <stop offset="38%" stop-color="#D45796"/>
+      <stop offset="85%" stop-color="#933268"/>
+      <stop offset="100%" stop-color="#6B204B"/>
+    </radialGradient>
+    <clipPath id="ing__plum_jarClip">
+      <path d="M-11 -16 L-16 -10 Q-17 -8 -17 -5 L-17 16 Q-17 24 -9 24 L9 24 Q17 24 17 16 L17 -5 Q17 -8 16 -10 L11 -16 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cute shake motion arcs near jar base -->
+    <path d="M12 20 Q11 13 16 9" fill="none" stroke="#3B2340" stroke-width="2.3" opacity="0.5"/>
+    <path d="M29 9 Q36 8 41 12" fill="none" stroke="#3B2340" stroke-width="2.3" opacity="0.5"/>
+
+    <!-- Shaking purple-pink plum powder cloud & falling stream (world coords) -->
+    <g>
+      <path d="M62 52 Q72 60 76 74 Q78 82 73 86 Q65 88 61 81 Q57 72 58 60 Z" fill="#F2B6D6" opacity="0.45"/>
+      <path d="M64 51 Q76 58 84 68 Q89 75 84 81 Q78 84 74 75 Q69 65 62 55 Z" fill="#E390BE" opacity="0.38"/>
+      <!-- Crisp powder grains and clusters -->
+      <circle cx="64" cy="59" r="2.2" fill="#D4659F" stroke="#3B2340" stroke-width="1.3"/>
+      <circle cx="71" cy="57" r="2.0" fill="#B54984" stroke="#3B2340" stroke-width="1.3"/>
+      <circle cx="68" cy="66" r="2.4" fill="#E891C0" stroke="#3B2340" stroke-width="1.3"/>
+      <circle cx="76" cy="65" r="1.9" fill="#C96098" stroke="#3B2340" stroke-width="1.3"/>
+      <circle cx="62" cy="72" r="2.0" fill="#C25690" stroke="#3B2340" stroke-width="1.3"/>
+      <circle cx="74" cy="74" r="2.6" fill="#DF7EB3" stroke="#3B2340" stroke-width="1.3"/>
+      <circle cx="82" cy="71" r="1.8" fill="#A9427B" stroke="#3B2340" stroke-width="1.2"/>
+      <circle cx="68" cy="80" r="2.2" fill="#B84B85" stroke="#3B2340" stroke-width="1.3"/>
+      <circle cx="78" cy="83" r="2.1" fill="#E692C0" stroke="#3B2340" stroke-width="1.2"/>
+      <circle cx="61" cy="84" r="1.7" fill="#D872AA"/>
+      <circle cx="85" cy="79" r="1.8" fill="#C96499"/>
+      <circle cx="73" cy="87" r="1.7" fill="#9E3B71"/>
+      <circle cx="66" cy="62" r="1.2" fill="#FFF4FA"/>
+      <circle cx="73" cy="69" r="1.3" fill="#FFF4FA"/>
+      <circle cx="78" cy="76" r="1.2" fill="#FFF4FA"/>
+      <circle cx="65" cy="76" r="1.1" fill="#FCE0EF"/>
+      <circle cx="80" cy="61" r="1.3" fill="#DF7EB3"/>
+      <circle cx="57" cy="66" r="1.4" fill="#D4659F"/>
+      <circle cx="86" cy="66" r="1.2" fill="#B84B85"/>
+    </g>
+
+    <!-- Tilted shaker jar -->
+    <g transform="translate(38 38) rotate(122)">
+      <!-- Glass jar body fill -->
+      <path d="M-11 -16 L-16 -10 Q-17 -8 -17 -5 L-17 16 Q-17 24 -9 24 L9 24 Q17 24 17 16 L17 -5 Q17 -8 16 -10 L11 -16 Z" fill="url(#ing__plum_glass)"/>
+
+      <!-- Clipped contents: powder sloped accurately to horizontal gravity -->
+      <g clip-path="url(#ing__plum_jarClip)">
+        <!-- Back shadow tone of powder -->
+        <polygon points="-20,-17 20,-17 20,32 -20,-18" fill="#8C396A"/>
+        <!-- Main plum powder fill -->
+        <polygon points="-20,-13 20,-13 20,40 -20,-14" fill="url(#ing__plum_powder)"/>
+        <!-- Brighter top surface rim of powder inside jar -->
+        <line x1="-18" y1="-11" x2="18" y2="39" stroke="#F8C6E0" stroke-width="3.2" opacity="0.82"/>
+        <!-- Powder texture specks inside jar -->
+        <circle cx="-2" cy="-2" r="1.6" fill="#FCE0EF" opacity="0.72"/>
+        <circle cx="6" cy="8" r="1.4" fill="#8C396A" opacity="0.55"/>
+        <circle cx="10" cy="18" r="1.5" fill="#FCE0EF" opacity="0.65"/>
+        <circle cx="11" cy="3" r="1.3" fill="#8C396A" opacity="0.5"/>
+        <circle cx="-7" cy="-9" r="1.4" fill="#8C396A" opacity="0.45"/>
+        <circle cx="2" cy="14" r="1.2" fill="#F8C6E0" opacity="0.7"/>
+        <!-- Cream glass side shine -->
+        <path d="M12 -7 L12 18" stroke="#FFFFFF" stroke-width="3.4" opacity="0.55"/>
+        <circle cx="12" cy="-11" r="1.5" fill="#FFFFFF" opacity="0.65"/>
+        <!-- Inner rim shadow at jar bottom -->
+        <path d="M-17 16 Q-17 24 -9 24 L9 24 Q17 24 17 16 L17 20 Q17 26 9 26 L-9 26 Q-17 26 -17 20 Z" fill="#3B2340" opacity="0.16"/>
+      </g>
+
+      <!-- Cream label with cute plum fruit illustration -->
+      <g>
+        <rect x="-13.5" y="-5.5" width="27" height="20" rx="6.5" fill="#FFF4DC" stroke="#3B2340" stroke-width="2.4"/>
+        <!-- Decorative soft pink stripe borders on label -->
+        <line x1="-10" y1="-2.2" x2="10" y2="-2.2" stroke="#E891C0" stroke-width="1.6"/>
+        <line x1="-10" y1="11.2" x2="10" y2="11.2" stroke="#E891C0" stroke-width="1.6"/>
+        <!-- Plum fruit icon counter-rotated slightly so upright-ish & adorable -->
+        <g transform="translate(0 4.6) rotate(-122)">
+          <!-- Tiny stem + leaf -->
+          <path d="M0 -4.8 Q0.5 -7.5 2 -8" fill="none" stroke="#3B2340" stroke-width="1.8"/>
+          <path d="M1.2 -5.5 Q5.5 -8 6.5 -4.2 Q3 -3.2 1.2 -5.5 Z" fill="#8FD06B" stroke="#3B2340" stroke-width="1.5"/>
+          <!-- Plump plum body -->
+          <path d="M0 -4.8 C3.5 -6.2 6.8 -3 6.2 1.8 C5.6 5.5 2.4 7 0 6.2 C-2.4 7 -5.6 5.5 -6.2 1.8 C-6.8 -3 -3.5 -6.2 0 -4.8 Z" fill="url(#ing__plum_fruit)" stroke="#3B2340" stroke-width="2"/>
+          <!-- Plum specular highlight -->
+          <path d="M-3 -2.2 Q-2 -3.4 -0.5 -3.4" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity="0.9"/>
+          <circle cx="-3.3" cy="0.2" r="0.9" fill="#FFFFFF" opacity="0.85"/>
+        </g>
+      </g>
+
+      <!-- Jar outline -->
+      <path d="M-11 -16 L-16 -10 Q-17 -8 -17 -5 L-17 16 Q-17 24 -9 24 L9 24 Q17 24 17 16 L17 -5 Q17 -8 16 -10 L11 -16 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+      <!-- Glass specular reflection on shoulder -->
+      <path d="M9.5 -12 L13.5 -7.5" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.8"/>
+
+      <!-- Shaker metal perforated cap -->
+      <path d="M-12.5 -15 L12.5 -15 L12.5 -24 Q12.5 -29 7 -29 L-7 -29 Q-12.5 -29 -12.5 -24 Z" fill="url(#ing__plum_cap)" stroke="#3B2340" stroke-width="3.5"/>
+      <!-- Cap rim collar groove -->
+      <path d="M-12 -19.5 Q0 -17.5 12 -19.5" fill="none" stroke="#3B2340" stroke-width="2" opacity="0.45"/>
+      <!-- Cap top specular highlight -->
+      <path d="M4 -26.5 L9.5 -26" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.9"/>
+      <!-- Shaker holes -->
+      <circle cx="-5.5" cy="-24.5" r="1.4" fill="#3B2340"/>
+      <circle cx="0" cy="-25.2" r="1.4" fill="#3B2340"/>
+      <circle cx="5.5" cy="-24.5" r="1.4" fill="#3B2340"/>
+    </g>
+  </g>
+</svg>

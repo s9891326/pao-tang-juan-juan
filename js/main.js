@@ -3,7 +3,7 @@ import { DAYS, UPGRADES, ACH, CUSTOMERS, CUST_NAME, ING, PK_UPGRADES, config, un
 import { Game } from './game.js';
 import { View, img, esc, face } from './view.js';
 import { save, store, unlock, bump, best, buy, track, setUnlockHandler } from './save.js';
-import { sfx, wakeAudio, applyMute, music, syncMusic, hurry, themeTime, seekTheme } from './audio.js';
+import { sfx, wakeAudio, applyMute, setVolume, music, syncMusic, hurry, themeTime, seekTheme } from './audio.js';
 import { Room, MAX_PLAYERS } from './room.js';
 import { makeCode, cleanCode } from './net.js';
 
@@ -14,7 +14,7 @@ const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart
 const secs = (s) => `${Math.floor(s / 60) ? `${Math.floor(s / 60)} 分 ` : ''}${(s % 60).toFixed(1)} 秒`;
 let run = null, room = null, actions = {}, screen = '';
 
-addEventListener('pointerdown', wakeAudio, true); addEventListener('keydown', wakeAudio, true);
+addEventListener('pointerdown', wakeAudio, true);
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-go]');
   if (!b || b.disabled) return;
@@ -28,6 +28,9 @@ const show = (name, html, acts = {}) => { screen = name; if (!run) music('theme'
 const popup = (html, acts = {}) => { modal.innerHTML = `<div class="card pop" role="dialog" aria-modal="true">${html}</div>`; modal.hidden = false; Object.assign(actions, acts); };
 const closePopup = () => { modal.hidden = true; modal.innerHTML = ''; };
 const head = (t, right = '') => `<header class="bar"><button class="round" data-go="home" aria-label="回首頁">${img('ui/home')}</button><h1>${t}</h1><div class="right">${right}</div></header>`;
+const volume = () => `<label class="vol">${img('ui/sound')}<input type="range" min="0" max="100" value="${save.mute ? 0 : Math.round(save.vol * 100)}" aria-label="音量"><output>${save.mute ? 0 : Math.round(save.vol * 100)}%</output></label>`;
+document.addEventListener('input', (e) => { const v = e.target.closest('.vol'); if (v) { setVolume(+e.target.value / 100); v.querySelector('output').textContent = `${e.target.value}%`; } });
+document.addEventListener('change', (e) => { if (e.target.closest('.vol')) { store(); sfx('ding'); } });
 const star = (n) => [1, 2, 3].map((i) => img(i <= n ? 'ui/star' : 'ui/star-off', 'ic')).join('');
 
 // ---- 首頁 ----
@@ -43,9 +46,9 @@ function home() {
         <button class="big end" data-go="endless">${img('ui/moon')}<b>無限模式</b><small>${save.stats.endlessBest ? `最高 ${save.stats.endlessBest} 位客人` : '氣走三位就收攤'}</small></button>
       </nav>
       <div class="sub"><button data-go="shop">${img('up/blade')}設備升級</button><button data-go="ach">${img('ui/trophy')}成就 ${got}/${ACH.length}</button><button data-go="how">${img('ing/cilantro')}怎麼玩</button><button data-go="song">${img('ui/star')}主題曲</button>
-        <button data-go="mute" aria-label="音效">${img(save.mute ? 'ui/mute' : 'ui/sound')}聲音${save.mute ? '關' : '開'}</button></div>
+        ${volume()}</div>
     </section><div class="hero">${img('scene/hero')}</div>`,
-  { days, pk: () => pkHome(), endless: () => solo({ endless: true }), shop, ach, how, song, mute: () => { save.mute = !save.mute; store(); applyMute(); home(); } });
+  { days, pk: () => pkHome(), endless: () => solo({ endless: true }), shop, ach, how, song });
 }
 
 function days() {
@@ -56,7 +59,7 @@ function days() {
 
 function shop() {
   show('shop', `${head('設備升級', `<span class="purse">${money(save.coins)}</span><button class="btn small" data-go="days">營業</button>`)}
-    <div class="ups">${Object.entries(UPGRADES).map(([id, u]) => { const lv = save.ups[id] || 0, c = u.cost[lv]; return `<article class="card up">${img(`up/${id}`)}<div><h2>${u.name}</h2><p>${u.desc}</p><div class="pips">${u.cost.map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>
+    <div class="ups">${Object.entries(UPGRADES).map(([id, u]) => { const lv = save.ups[id] || 0, c = u.cost[lv]; return `<article class="card up">${img(`up/${id}`)}<div><h2>${u.name} <small>${lv ? `Lv.${lv}` : ''}</small></h2><p>${u.desc}</p><div class="pips">${u.cost.map((_, i) => `<i class="${i < lv ? 'on' : ''}"></i>`).join('')}</div></div>
       ${c == null ? '<span class="maxed">已買齊</span>' : `<button class="btn" data-go="buy" data-v="${id}" ${c > save.coins ? 'disabled' : ''}>${money(c)}</button>`}</article>`; }).join('')}</div>
     <p class="foot">升級在營業和無限模式有效。連線對戰大家都用同一套設備。</p>`,
   { days, buy: (v) => { if (buy(v)) sfx('coin'); shop(); } });
@@ -69,21 +72,23 @@ function ach() {
 }
 
 function how() {
-  const k = (t) => `<kbd>${t}</kbd>`;
   show('how', `${head('怎麼玩')}<div class="card how"><ol>
     <li>${img('station/planer')}<p><b>刨糖</b>按住花生糖磚左右來回刨，刨出花生糖粉。沒客人的時候先備著。</p></li>
-    <li>${img('ing/skin')}<p><b>鋪料</b>拿一張餅皮，照客人泡泡裡的圖加料。看清楚香菜要不要加！</p></li>
-    <li>${img('station/roll')}<p><b>捲起來</b>點砧板捲好，再點一下送給有點的客人，也可以直接拖過去。</p></li>
-    <li>${img('ing/balls')}<p><b>地瓜球</b>按「下鍋」，炸到金黃時點油鍋撈起。太久會焦。</p></li>
-    <li>${img('ing/tea')}<p><b>飲料</b>點飲料桶裝一杯，裝滿後點杯子送出。</p></li>
+    <li>${img('ing/skin')}<p><b>鋪料</b>每樣料都要按住、拖到砧板上。照客人泡泡裡的圖加，看清楚香菜要不要！</p></li>
+    <li>${img('station/roll')}<p><b>捲起來</b>在餅皮上橫滑一下捲好，再拖給客人。</p></li>
+    <li>${img('ing/balls')}<p><b>地瓜球</b>生的拖進油鍋，金黃時拖到架上。要梅粉的，拿罐子在上面搖一搖。</p></li>
+    <li>${img('ing/tea')}<p><b>飲料</b>杯子拖到龍頭下，按住龍頭裝到綠色區再放開。太久會滿出來。</p></li>
+    <li>${img('ing/mix')}<p><b>冰塊、各半、杯蓋</b>有冰塊圖案才加冰。各半要換邊裝。最後蓋上杯蓋。</p></li>
+    <li>${img('ing/milk')}<p><b>煉乳</b>拿罐子在餅皮上方來回晃，淋滿為止。</p></li>
+    <li>${img('scene/cat')}<p><b>橘貓</b>牠會跳上砧板霸位，那塊就不能用。連點 3 下趕走有賞金，太慢會被吃掉。</p></li>
     <li>${img('ui/fire')}<p><b>連續滿意</b>客人都滿意，小費愈來愈多。送錯或氣走客人就重算。</p></li></ol>
-    <h2>電腦快捷鍵</h2><div class="keys">${k('Q')} 刨糖 ${Object.values(ING).map((x) => `${k(x.key)} ${x.name}`).join(' ')} ${k('空白')} 捲起／送出 ${k('T')} 撈起 ${k('1')}–${k('4')} 送給第幾位客人 ${k('Backspace')} 丟掉重做</div></div>`);
+    <p class="tip">新東西每天多一樣，第一次遇到時會有小手示範。</p></div>`);
 }
 
 // ---- 主題曲 ----
 async function song() {
   const btn = () => (save.music && !save.mute ? '暫停' : '播放');
-  show('song', `${head('主題曲')}<div class="card songbox">${img('station/roll')}<div><h2>刨糖捲捲</h2><p>原創詞曲。點歌詞可以跳到那一句。</p></div><button class="btn" data-go="tog">${btn()}</button></div><div class="lyr"></div>`, {
+  show('song', `${head('主題曲')}<div class="card songbox">${img('station/roll')}<div><h2>刨糖捲捲</h2><p>原創歌詞，AI 作曲演唱。點歌詞可以跳到那一句。</p></div><button class="btn" data-go="tog">${btn()}</button></div><div class="lyr"></div>`, {
     tog: (_, b) => { if (save.mute) { save.mute = false; save.music = true; applyMute(); } else save.music = !save.music; store(); syncMusic(); b.textContent = btn(); },
     seek: (v) => { seekTheme(+v); save.music = true; save.mute = false; store(); applyMute(); app.querySelector('.songbox .btn').textContent = btn(); },
   });
@@ -137,7 +142,7 @@ function pause() {
   if (!run || run.paused || run.game.pk || run.game.over) return;
   run.paused = true; run.view.locked = true; music(null);
   const again = run.again;
-  popup(`<h2>休息一下</h2><button class="btn" data-go="resume">繼續營業</button><button class="btn alt" data-go="retry">重新開始</button><button class="btn alt" data-go="music">音樂：${save.music ? '開' : '關'}</button><button class="btn alt" data-go="quit">收攤回首頁</button>`, {
+  popup(`<h2>休息一下</h2>${volume()}<button class="btn" data-go="resume">繼續營業</button><button class="btn alt" data-go="retry">重新開始</button><button class="btn alt" data-go="music">音樂：${save.music ? '開' : '關'}</button><button class="btn alt" data-go="quit">收攤回首頁</button>`, {
     resume: () => { closePopup(); run.paused = false; run.view.locked = false; run.last = performance.now(); music('shop'); },
     retry: () => again(), quit: () => { stop(); home(); },
     music: (_, b) => { save.music = !save.music; store(); b.textContent = `音樂：${save.music ? '開' : '關'}`; },
@@ -145,6 +150,7 @@ function pause() {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); syncMusic(); } else { syncMusic(); wakeAudio(); room?.net.wake(); } });
 
+const line3 = (g) => (g.queue.length ? `<span class="queue"><small>排隊</small>${g.queue.slice(0, 3).map((o) => face(o.who)).join('')}${g.queue.length > 3 ? `<small>+${g.queue.length - 3}</small>` : ''}</span>` : '');
 const comboTag = (g) => (g.combo > 1 ? `<span class="combo">${img('ui/fire', 'ic')}${g.combo}</span>` : '');
 function solo({ day = 0, endless = false }) {
   const again = () => solo({ day, endless }), D = DAYS[day];
@@ -152,9 +158,9 @@ function solo({ day = 0, endless = false }) {
     const menu = endless ? unlockedAt(Math.max(3, Math.min(save.day, 14))) : unlockedAt(day);
     const game = new Game({ mode: endless ? 'endless' : 'day', seed: (Math.random() * 2 ** 31) | 0, menu, cfg: config(save.ups), dur: D.dur, gap: endless ? 8 : D.gap, patience: endless ? 42 : D.patience, level: endless ? 4 : day, starRate: D.star ?? 0.1 });
     begin({
-      game, title: endless ? '無限模式' : `第 ${day + 1} 天`, tutorial: !endless && day === 0 && !save.stars[0], onPause: pause,
-      info: () => endless ? `<span class="hearts">${[1, 2, 3].map((i) => img('ui/heart', `ic ${i > game.hearts ? 'gone' : ''}`)).join('')}</span><span>${game.served} 位</span><span>${money(game.revenue)}</span>${comboTag(game)}`
-        : `<span class="${game.dur - game.t < 15 ? 'hot' : ''}">${img('ui/clock', 'ic')}${game.closing ? '打烊' : mmss(Math.max(0, Math.ceil(game.dur - game.t)))}</span><span class="goal ${game.revenue >= D.goal ? 'ok' : ''}"><i style="width:${Math.min(100, game.revenue / D.goal * 100)}%"></i><em>${money(game.revenue)} / ${D.goal}</em></span>${comboTag(game)}`,
+      game, title: endless ? '無限模式' : `第 ${day + 1} 天`, tutorial: !endless && !save.stars[day] && D.unlock.length > 0, onPause: pause,
+      info: () => endless ? `<span class="hearts">${[1, 2, 3].map((i) => img('ui/heart', `ic ${i > game.hearts ? 'gone' : ''}`)).join('')}</span><span>${game.served} 位</span><span>${money(game.revenue)}</span>${line3(game)}${comboTag(game)}`
+        : `<span class="${game.dur - game.t < 15 ? 'hot' : ''}">${img('ui/clock', 'ic')}${game.closing ? '打烊' : mmss(Math.max(0, Math.ceil(game.dur - game.t)))}</span><span class="goal ${game.revenue >= D.goal ? 'ok' : ''}"><i style="width:${Math.min(100, game.revenue / D.goal * 100)}%"></i><em>${money(game.revenue)} / ${D.goal}</em></span>${line3(game)}${comboTag(game)}`,
       onTick: () => { const h = !endless && game.dur - game.t < 15 && !game.closing; if (h !== run?.hurried && run) { run.hurried = h; hurry(h); } },
       onEnd: () => (endless ? endlessEnd(game, again) : dayEnd(game, day, again)),
     }).again = again;

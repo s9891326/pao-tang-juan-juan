@@ -1,1 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(2.511 1.028) scale(0.989)"><g transform="translate(43 45) scale(1.22)"><path d="M-28 9C-33 -13 -19 -31 0 -31C19 -31 33 -13 28 9C35 11 35 21 27 21C25 28 15 28 11 23C7 29 -5 29 -9 23C-14 29 -25 27 -27 21C-35 21 -35 11 -28 9Z" fill="#B9773A" stroke="#3B2340" stroke-width="2.87" /><path d="M27 -6C30 1 30 6 28 9C35 11 35 21 27 21C25 28 15 28 11 23C7 29 -5 29 -9 23C-14 29 -23 28 -26 23C-6 17 20 15 27 -6Z" fill="#8A5229" /><path d="M-28 9Q-18 17 -9 11Q0 18 10 11Q19 17 28 9" fill="none" stroke="#8A5229" stroke-width="2.46" /><ellipse cx="-11" cy="-18" rx="10" ry="6.5" fill="#E0A864" transform="rotate(-32 -11 -18)"/><circle cx="-19" cy="-7" r="2.6" fill="#E0A864" /><ellipse cx="4" cy="-17" rx="3.6" ry="2.8" fill="#F3C982" transform="rotate(0 4 -17)"/><ellipse cx="15" cy="-4" rx="3.6" ry="2.8" fill="#F3C982" transform="rotate(37 15 -4)"/><ellipse cx="-8" cy="-2" rx="3.6" ry="2.8" fill="#F3C982" transform="rotate(74 -8 -2)"/><ellipse cx="3" cy="8" rx="3.6" ry="2.8" fill="#F3C982" transform="rotate(111 3 8)"/><ellipse cx="-19" cy="5" rx="3.6" ry="2.8" fill="#F3C982" transform="rotate(148 -19 5)"/><ellipse cx="19" cy="9" rx="3.6" ry="2.8" fill="#F3C982" transform="rotate(185 19 9)"/></g><g transform="translate(70 66) rotate(40) scale(1.15)"><path d="M0 -19C9 -19 13 -12 11 -6C10 -2 9 0 12 4C17 12 10 20 0 20C-10 20 -17 12 -12 4C-9 0 -10 -2 -11 -6C-13 -12 -9 -19 0 -19Z" fill="#F3C982" stroke="#3B2340" stroke-width="3.04" /><path d="M-5 -12L4 -3M3 -13L-5 -4M-6 6L5 15M5 5L-5 15" fill="none" stroke="#D9984A" stroke-width="1.91" /><ellipse cx="-5" cy="-11" rx="2.5" ry="4" fill="#fff" opacity=".75"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <radialGradient id="ing__peanut__domeGrad" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FAE0A8"/>
+      <stop offset="32%" stop-color="#F3C982"/>
+      <stop offset="68%" stop-color="#D9984A"/>
+      <stop offset="100%" stop-color="#A9652A"/>
+    </radialGradient>
+    <linearGradient id="ing__peanut__skirtGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#F1C275"/>
+      <stop offset="48%" stop-color="#D9984A"/>
+      <stop offset="86%" stop-color="#A9652A"/>
+      <stop offset="100%" stop-color="#844A1B"/>
+    </linearGradient>
+    <linearGradient id="ing__peanut__shellGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FAEAAC"/>
+      <stop offset="38%" stop-color="#E7BA73"/>
+      <stop offset="78%" stop-color="#C98A42"/>
+      <stop offset="100%" stop-color="#9E6226"/>
+    </linearGradient>
+    <clipPath id="ing__peanut__scoopClip">
+      <path d="M 48 14 C 28 14 15.5 29.5 16.5 50.5 C 11 53.5 9.5 62.5 15 68 C 17 74 24.5 77.5 30.5 74 C 34.5 80 44.5 82.5 50.5 76.5 C 55.5 82.5 66 80.5 70 73.5 C 76 76.5 83.5 71.5 82.5 65.5 C 88 60.5 86 52 80 49.5 C 81 29.5 68 14 48 14 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 48 14 C 28 14 15.5 29.5 16.5 50.5 C 11 53.5 9.5 62.5 15 68 C 17 74 24.5 77.5 30.5 74 C 34.5 80 44.5 82.5 50.5 76.5 C 55.5 82.5 66 80.5 70 73.5 C 76 76.5 83.5 71.5 82.5 65.5 C 88 60.5 86 52 80 49.5 C 81 29.5 68 14 48 14 Z" fill="url(#ing__peanut__domeGrad)" stroke="#3B2340" stroke-width="7"/>
+
+    <path d="M 48 14 C 28 14 15.5 29.5 16.5 50.5 C 11 53.5 9.5 62.5 15 68 C 17 74 24.5 77.5 30.5 74 C 34.5 80 44.5 82.5 50.5 76.5 C 55.5 82.5 66 80.5 70 73.5 C 76 76.5 83.5 71.5 82.5 65.5 C 88 60.5 86 52 80 49.5 C 81 29.5 68 14 48 14 Z" fill="url(#ing__peanut__domeGrad)"/>
+
+    <g clip-path="url(#ing__peanut__scoopClip)">
+      <path d="M 10 51 C 18 59 31 62 47 61.5 C 64 61 77 57 86 49 L 89 85 L 8 85 Z" fill="url(#ing__peanut__skirtGrad)"/>
+      <path d="M 55 14 C 69 24 72 44 64 62 C 58 73 48 80 39 83 L 88 83 L 88 12 Z" fill="#8A4E1E" opacity="0.28"/>
+      <path d="M 17 48 C 24 56 36 59 50 58.5 C 64 58 75 54 81 47 C 81 53.5 72 60 51 62 C 33 63.8 20 59.5 15.5 52.5 Z" fill="#9A5820" opacity="0.42"/>
+
+      <path d="M 16 51.5 C 21 57.5 29 61 36 62" fill="none" stroke="#FBE5B8" stroke-width="2.4" opacity="0.65"/>
+      <path d="M 38 64 C 44 65 51 64.5 57 63.2" fill="none" stroke="#FBE5B8" stroke-width="2.2" opacity="0.5"/>
+      <path d="M 29.5 63.5 C 31.5 67 31.5 71 30.5 74.5" fill="none" stroke="#804519" stroke-width="2.6" opacity="0.55"/>
+      <path d="M 49.5 64 C 51 68.5 51 72.5 50.5 77" fill="none" stroke="#804519" stroke-width="2.6" opacity="0.6"/>
+      <path d="M 67.5 61 C 69.5 65.5 70.5 69.5 70 73.5" fill="none" stroke="#804519" stroke-width="2.6" opacity="0.55"/>
+
+      <path d="M 20 69 C 22 72 25.5 73.5 28 72.8" fill="none" stroke="#FCECC8" stroke-width="2" opacity="0.65"/>
+      <path d="M 37.5 75.5 C 40.5 78 44.5 78 47.5 76" fill="none" stroke="#FCECC8" stroke-width="2.2" opacity="0.55"/>
+      <path d="M 23 36 C 28 45 43 49 60 46" fill="none" stroke="#FBE8BE" stroke-width="2.5" opacity="0.34"/>
+
+      <g>
+        <path d="M 43 24 C 45.5 22 49 23.2 49 26 C 49 28.5 46.5 30 43.8 29 C 41.8 28.2 41.2 25.5 43 24 Z" fill="#FBE5B0" stroke="#8A4E1E" stroke-width="1.5"/>
+        <path d="M 57 31.5 C 59.5 30.2 62.2 31.8 61.8 34.5 C 61.5 36.8 58.8 37.8 56.5 36.5 C 54.8 35.5 55 32.5 57 31.5 Z" fill="#9A5320"/>
+        <path d="M 31 41 C 33.8 39.5 36.5 40.8 36.8 43.2 C 37 45.5 34.5 47 32 46 C 29.8 45 29.2 42 31 41 Z" fill="#9A5320"/>
+        <path d="M 47.5 45 C 50.2 43.5 53.5 44.8 53.5 47.8 C 53.5 50 50.8 51.5 48.2 50.5 C 46 49.5 45.8 46.2 47.5 45 Z" fill="#FBE5B0" stroke="#8A4E1E" stroke-width="1.5"/>
+        <path d="M 65.5 44.5 C 67.8 43.5 70 45 69.8 47.2 C 69.5 49 67.2 50 65.2 49 C 63.5 48 63.8 45.2 65.5 44.5 Z" fill="#7E3F16"/>
+        <path d="M 21 61.5 C 23.2 60.2 25.8 61.5 25.5 63.8 C 25.2 65.8 22.8 66.8 20.8 65.5 C 19.2 64.5 19.5 62.5 21 61.5 Z" fill="#8E4B1C"/>
+        <path d="M 39.5 66.5 C 42 65.2 44.8 66.5 44.5 69 C 44.2 70.8 41.8 71.8 39.5 70.5 C 37.8 69.5 38 67.5 39.5 66.5 Z" fill="#FBE5B0" stroke="#8A4E1E" stroke-width="1.4"/>
+        <circle cx="53.5" cy="22.5" r="1.8" fill="#8E4B1C"/>
+        <circle cx="38" cy="34" r="1.6" fill="#FFF4DC"/>
+        <circle cx="67.5" cy="30" r="1.7" fill="#7E3F16"/>
+        <circle cx="24" cy="49" r="1.6" fill="#FFF4DC"/>
+        <circle cx="35.5" cy="57" r="1.5" fill="#8E4B1C"/>
+        <circle cx="55.5" cy="56" r="1.5" fill="#FFF4DC"/>
+      </g>
+    </g>
+
+    <path d="M 16.5 50.5 C 22 57.5 35 61.5 51 60.5 C 65 59.6 74.5 56 80 49.5" fill="none" stroke="#3B2340" stroke-width="2.1"/>
+
+    <path d="M 24 31 C 26 23.5 33 19 41 17.5" fill="none" stroke="#FFFFFF" stroke-width="4.2" opacity="0.92"/>
+    <circle cx="22.5" cy="37.5" r="2.2" fill="#FFFFFF" opacity="0.92"/>
+    <path d="M 14.8 59.5 C 14.5 57.2 15.8 55 18 54" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity="0.82"/>
+    <path d="M 35 72.8 C 36.2 70 38 68 40.5 67.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" opacity="0.7"/>
+
+    <g transform="translate(71, 71.5) rotate(-26)">
+      <path d="M -14.5 -0.5 C -14.5 -5.8 -9.5 -8.5 -4.8 -7 C -2.2 -6 -1.5 -5.2 0 -5.2 C 1.5 -5.2 2.2 -6 4.8 -7 C 9.5 -8.5 14.5 -5.8 14.5 -0.5 C 14.5 5.2 9.5 8.5 4.8 7 C 2.2 6 1.5 5.2 0 5.2 C -1.5 5.2 -2.2 6 -4.8 7 C -9.5 8.5 -14.5 5.2 -14.5 -0.5 Z" fill="url(#ing__peanut__shellGrad)" stroke="#3B2340" stroke-width="3.2"/>
+      <path d="M -11.5 -2.5 C -7.5 -3.5 -3.5 -1.8 0 -1.8 C 3.5 -1.8 7.5 -3.5 11.5 -2.5" fill="none" stroke="#A9652A" stroke-width="1.5" opacity="0.7"/>
+      <path d="M -10.5 2.5 C -6.5 1.8 -3 2.5 0 2.5 C 3 2.5 6.5 1.8 10.5 2.5" fill="none" stroke="#9A5922" stroke-width="1.4" opacity="0.65"/>
+      <path d="M -7 -5.5 L -6.5 5.5 M -1.5 -4.3 L -1.5 4.3 M 4.5 -5 L 4.5 5.2 M 9.5 -4.8 L 9 4.5" fill="none" stroke="#9A5922" stroke-width="1.3" opacity="0.5"/>
+      <path d="M -10.5 -3.8 C -8.2 -5.5 -5.8 -5.8 -3.5 -5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.88"/>
+      <path d="M 4.5 -4.8 C 6.8 -5.6 9.2 -5.2 10.8 -3.8" fill="none" stroke="#FFFFFF" stroke-width="1.7" opacity="0.78"/>
+    </g>
+  </g>
+</svg>

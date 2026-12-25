@@ -1,1 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(49 51) scale(0.95)"><path d="M6 -26L15 -44L23 -41L14 -24Z" fill="#E4574A" stroke="#3B2340" stroke-width="3.68" /><path d="M-25 -24H25L18 36Q17 41 12 41H-12Q-17 41 -18 36Z" fill="#E4F4F2" stroke="#3B2340" stroke-width="3.68" /><path d="M-22 -14H22L16 36Q15 38 12 38H-12Q-15 38 -16 36Z" fill="#D98A2B" /><path d="M9 -14H22L16 36Q15 38 9 38Z" fill="#B0641A" /><ellipse cx="0" cy="-14" rx="22" ry="3.5" fill="#F4B453" /><g transform="translate(-6 -6) rotate(15) scale(1.2)"><rect x="-8" y="-8" width="16" height="16" rx="4" fill="#FFF3C9" opacity=".8"/><path d="M-4 2V-4H2" fill="none" stroke="#fff" stroke-width="2.08" /></g><g transform="translate(8 6) rotate(-20) scale(1.1)"><rect x="-8" y="-8" width="16" height="16" rx="4" fill="#FFF3C9" opacity=".8"/><path d="M-4 2V-4H2" fill="none" stroke="#fff" stroke-width="2.27" /></g><g transform="translate(-4 21) rotate(40) scale(0.9)"><rect x="-8" y="-8" width="16" height="16" rx="4" fill="#FFF3C9" opacity=".8"/><path d="M-4 2V-4H2" fill="none" stroke="#fff" stroke-width="2.78" /></g><path d="M-17 -7L-12 30" fill="none" stroke="#fff" stroke-width="4.74" opacity=".8"/><path d="M-25 -24H25L18 36Q17 41 12 41H-12Q-17 41 -18 36Z" fill="none" stroke="#3B2340" stroke-width="3.68" /><rect x="-29" y="-30" width="58" height="8" rx="4" fill="#F1F5FA" stroke="#3B2340" stroke-width="3.68" /><g transform="translate(-14 -33) rotate(-18)"><rect x="-10" y="-10" width="20" height="20" rx="4" fill="#FFE9A8" /><path d="M-5 2V-5H2" fill="none" stroke="#fff" stroke-width="3" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="ing__melon_liquid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EBA93B"/>
+      <stop offset="30%" stop-color="#C98322"/>
+      <stop offset="72%" stop-color="#B06D16"/>
+      <stop offset="100%" stop-color="#8A4E0D"/>
+    </linearGradient>
+    <linearGradient id="ing__melon_liquidV" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE094" stop-opacity="0.22"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#5C2D04" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="ing__melon_dome" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#DDF0F7" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#A6C8D8" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="ing__melon_straw" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F6887C"/>
+      <stop offset="35%" stop-color="#E4574A"/>
+      <stop offset="100%" stop-color="#AE332A"/>
+    </linearGradient>
+    <linearGradient id="ing__melon_rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F7FCFE"/>
+      <stop offset="40%" stop-color="#D5E8F2"/>
+      <stop offset="100%" stop-color="#9EBAC9"/>
+    </linearGradient>
+    <clipPath id="ing__melon_cupClip">
+      <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z"/>
+    </clipPath>
+    <clipPath id="ing__melon_domeClip">
+      <path d="M23 39 A25 22 0 0 1 73 39 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Back of dome lid -->
+    <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="#CFE4EE" opacity="0.45"/>
+
+    <!-- Clear cup body background -->
+    <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z" fill="#EAF5FA"/>
+
+    <!-- Amber winter melon tea liquid -->
+    <g clip-path="url(#ing__melon_cupClip)">
+      <rect x="20" y="42" width="56" height="48" fill="url(#ing__melon_liquid)"/>
+      <rect x="20" y="42" width="56" height="48" fill="url(#ing__melon_liquidV)"/>
+      <!-- Submerged faint red straw inside amber tea -->
+      <path d="M49 41 L44.2 83" stroke="#E4574A" stroke-width="7.2" opacity="0.45"/>
+      <path d="M47.8 41 L43 83" stroke="#FFF4DC" stroke-width="1.6" opacity="0.34"/>
+      <!-- Subtle warm translucent ice cube glints -->
+      <rect x="33" y="47" width="12" height="10" rx="2.5" transform="rotate(-14 39 52)" fill="#FFF2CA" opacity="0.3" stroke="#FFFFFF" stroke-width="1.3"/>
+      <rect x="52" y="51" width="11" height="9" rx="2.2" transform="rotate(12 57.5 55.5)" fill="#FFF2CA" opacity="0.24" stroke="#FFFFFF" stroke-width="1.2"/>
+      <!-- Glossy meniscus surface -->
+      <ellipse cx="48" cy="44" rx="24" ry="4.5" fill="#F2BA54" opacity="0.92"/>
+      <path d="M26 44 Q48 48.5 70 44" fill="none" stroke="#FFE6A8" stroke-width="2" opacity="0.88"/>
+      <!-- Clear left glass specular highlight strip -->
+      <path d="M30 49 L35 81" stroke="#FFFFFF" stroke-width="4.2" opacity="0.58"/>
+      <path d="M37.5 51 L41 79" stroke="#FFFFFF" stroke-width="1.8" opacity="0.32"/>
+      <!-- Right side inner depth shadow -->
+      <path d="M68.5 45 L62 84" stroke="#5C2D04" stroke-width="5" opacity="0.24"/>
+      <!-- Bottom curved clear plastic base sheen -->
+      <path d="M34 83.5 Q48 87.5 62 83.5" fill="none" stroke="#FFF4DC" stroke-width="2.6" opacity="0.48"/>
+    </g>
+
+    <!-- Cup body outline -->
+    <path d="M24 43 L72 43 L65 83 Q64 87 58 87 L38 87 Q32 87 31 83 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Translucent red straw passing inside the dome -->
+    <g transform="rotate(9 51 22)">
+      <rect x="47.2" y="21" width="7.6" height="20" fill="#E4574A" opacity="0.72"/>
+      <rect x="48.5" y="21" width="2" height="19" fill="#FFFFFF" opacity="0.5"/>
+    </g>
+
+    <!-- Clear dome lid front shell & highlights -->
+    <g clip-path="url(#ing__melon_domeClip)">
+      <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="url(#ing__melon_dome)"/>
+      <path d="M29.5 35.5 Q32 24.5 43.5 21.5" fill="none" stroke="#FFFFFF" stroke-width="4.2" opacity="0.88"/>
+      <circle cx="46" cy="21" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+      <path d="M62 21 Q70 27 71 39" fill="none" stroke="#7AA1B5" stroke-width="4" opacity="0.35"/>
+    </g>
+    <path d="M23 39 A25 22 0 0 1 73 39 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Flared clear snap-rim -->
+    <rect x="20" y="36.5" width="56" height="7" rx="3.5" fill="url(#ing__melon_rim)" stroke="#3B2340" stroke-width="3.5"/>
+    <line x1="25" y1="39.2" x2="39" y2="39.2" stroke="#FFFFFF" stroke-width="2" opacity="0.88"/>
+
+    <!-- Straw hole collar on dome top -->
+    <ellipse cx="51" cy="19.5" rx="6.2" ry="2.6" fill="#D5E8F2" stroke="#3B2340" stroke-width="2.2"/>
+
+    <!-- Bright red straw protruding out the top -->
+    <g transform="rotate(10 51 19.5)">
+      <path d="M47 6 L47 20 Q51 21.6 55 20 L55 6 Z" fill="url(#ing__melon_straw)" stroke="#3B2340" stroke-width="3.2"/>
+      <line x1="49.3" y1="9" x2="49.3" y2="18.2" stroke="#FFF4DC" stroke-width="1.8" opacity="0.82"/>
+      <ellipse cx="51" cy="6" rx="4" ry="1.8" fill="#9E2A22" stroke="#3B2340" stroke-width="2.4"/>
+    </g>
+
+    <!-- Chilled condensation droplets -->
+    <circle cx="67.5" cy="56" r="1.8" fill="#FFFFFF" opacity="0.85" stroke="#3B2340" stroke-width="1.2"/>
+    <circle cx="64.8" cy="63" r="1.3" fill="#FFFFFF" opacity="0.8"/>
+    <circle cx="29.5" cy="66" r="1.5" fill="#FFFFFF" opacity="0.82"/>
+  </g>
+</svg>

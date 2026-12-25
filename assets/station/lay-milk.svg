@@ -1,1 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="220" height="124" viewBox="0 0 220 124" stroke-linejoin="round" stroke-linecap="round"><path d="M46 51c18-22 30-17 28 1-2 22-8 40 8 39 15-2 10-43 19-57 9-11 17-1 13 18-4 22-5 41 10 39 15-3 6-42 16-53 10-9 18 1 14 16-4 18 4 28 18 16" fill="none" stroke="#D2AA6A" stroke-width="8.5"/><path d="M46 51c18-22 30-17 28 1-2 22-8 40 8 39 15-2 10-43 19-57 9-11 17-1 13 18-4 22-5 41 10 39 15-3 6-42 16-53 10-9 18 1 14 16-4 18 4 28 18 16" fill="none" stroke="#FFF9E8" stroke-width="5.5"/><path d="M46 51c18-22 30-17 28 1-2 22-8 40 8 39 15-2 10-43 19-57 9-11 17-1 13 18-4 22-5 41 10 39 15-3 6-42 16-53 10-9 18 1 14 16-4 18 4 28 18 16" fill="none" stroke="#fff" stroke-width="1.8" transform="translate(-1 -1.2)"/><g fill="#FFF9E8" stroke="#D2AA6A" stroke-width="1.6"><circle cx="172" cy="70" r="4.6"/><circle cx="46" cy="51" r="3.6"/></g><g fill="#FFF9E8" stroke="#D2AA6A" stroke-width="1.4"><circle cx="63" cy="74" r="2.6"/><circle cx="166" cy="46" r="2.2"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 124" width="220" height="124">
+  <defs>
+    <linearGradient id="station__lay-milk-cream" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="55%" stop-color="#FFF4DC"/>
+      <stop offset="100%" stop-color="#F2DEB4"/>
+    </linearGradient>
+    <linearGradient id="station__lay-milk-shade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0D8AC"/>
+      <stop offset="100%" stop-color="#E2C38E"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cute detached glossy milk droplets near ends (plum outline + shade + highlight) -->
+    <g>
+      <circle cx="43" cy="69" r="3.9" fill="url(#station__lay-milk-shade)" stroke="#3B2340" stroke-width="2.4"/>
+      <circle cx="42.2" cy="68.2" r="2.5" fill="#FFF4DC"/>
+      <circle cx="41.4" cy="67.2" r="1.1" fill="#FFFFFF"/>
+    </g>
+    <g>
+      <circle cx="177" cy="46" r="3.5" fill="url(#station__lay-milk-shade)" stroke="#3B2340" stroke-width="2.3"/>
+      <circle cx="176.3" cy="45.3" r="2.2" fill="#FFF4DC"/>
+      <circle cx="175.6" cy="44.4" r="1" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Plump zigzag condensed milk ribbon -->
+    <path d="M47 55 C57 42, 69 32, 74 37 C79 42, 57 74, 65 81 C73 88, 97 30, 107 34 C117 38, 86 83, 96 87 C106 91, 130 31, 140 35 C150 39, 121 81, 131 85 C141 89, 159 42, 166 47 C172 52, 159 71, 165 73 C169 74, 173 65, 175 60"
+          fill="none" stroke="#3B2340" stroke-width="14.2"/>
+
+    <!-- Shade layer filling inside plum outline -->
+    <path d="M47 55 C57 42, 69 32, 74 37 C79 42, 57 74, 65 81 C73 88, 97 30, 107 34 C117 38, 86 83, 96 87 C106 91, 130 31, 140 35 C150 39, 121 81, 131 85 C141 89, 159 42, 166 47 C172 52, 159 71, 165 73 C169 74, 173 65, 175 60"
+          fill="none" stroke="url(#station__lay-milk-shade)" stroke-width="9.4"/>
+
+    <!-- Cream base ribbon nudged upper-left for plump 3D shading -->
+    <path transform="translate(-0.7 -1.1)"
+          d="M47 55 C57 42, 69 32, 74 37 C79 42, 57 74, 65 81 C73 88, 97 30, 107 34 C117 38, 86 83, 96 87 C106 91, 130 31, 140 35 C150 39, 121 81, 131 85 C141 89, 159 42, 166 47 C172 52, 159 71, 165 73 C169 74, 173 65, 175 60"
+          fill="none" stroke="url(#station__lay-milk-cream)" stroke-width="7.8"/>
+
+    <!-- Crisp broken liquid-gloss white specular highlights along upper-left bends -->
+    <path d="M47 53 C53 45, 61 38, 67 35" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+    <path d="M68 48 C65 55, 61 65, 61 73" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+    <path d="M77 68 C85 55, 95 39, 103 33" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+    <path d="M101 51 C97 60, 92 72, 92 79" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+    <path d="M110 71 C118 57, 128 40, 136 34" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+    <path d="M135 51 C131 60, 127 71, 127 78" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>
+    <path d="M144 70 C150 59, 157 48, 162 46" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M164 60 C163 64, 163 67, 164 69" fill="none" stroke="#FFFFFF" stroke-width="2.1"/>
+
+    <!-- Tiny glossy sparkle dots on pooled curves -->
+    <circle cx="71" cy="34.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="107" cy="32.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="140" cy="33.5" r="1.2" fill="#FFFFFF"/>
+    <circle cx="174" cy="59" r="1.2" fill="#FFFFFF"/>
+  </g>
+</svg>

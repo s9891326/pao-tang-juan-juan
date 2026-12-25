@@ -1,6 +1,7 @@
-// 音效即時合成；音樂是 tools/song 算好的 MP3。
+// 音效即時合成；音樂是 tools/song 用 ACE-Step 生成的 MP3。
 import { save } from './save.js';
 let ctx, master, noiseBuf;
+const level = () => (save.mute ? 0 : save.vol);   // save.vol：總音量 0–1，預設 0.05
 export function wakeAudio() {
   try {
     if (!ctx) {
@@ -8,13 +9,14 @@ export function wakeAudio() {
       master = ctx.createGain(); master.connect(ctx.destination);
       noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
       const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      master.gain.value = save.mute ? 0 : 0.7;
+      master.gain.value = level();
     }
     if (ctx.state === 'suspended') ctx.resume();
   } catch { ctx = null; }
   syncMusic();
 }
-export function applyMute() { if (ctx) master.gain.value = save.mute ? 0 : 0.7; syncMusic(); }
+export const setVolume = (v) => { save.vol = v; save.mute = false; applyMute(); };
+export function applyMute() { if (ctx) master.gain.value = level(); syncMusic(); }
 function tone(f, len, { type = 'triangle', vol = 0.18, at = 0, to = f, out = master } = {}) {
   const t = ctx.currentTime + at, o = ctx.createOscillator(), g = ctx.createGain();
   o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + len);
@@ -30,6 +32,12 @@ function noise(len, freq, vol, { q = 1, at = 0, type = 'bandpass', out = master 
 const SFX = {
   scrape: () => noise(0.09, 2600 + Math.random() * 1200, 0.22, { q: 0.8 }),
   shaved: () => { noise(0.12, 5200, 0.12); tone(760, 0.07, { vol: 0.07 }); },
+  poke: () => { tone(880, 0.12, { to: 1250, vol: 0.16 }); noise(0.05, 1500, 0.2); },
+  shoo: () => { tone(1100, 0.3, { to: 420, vol: 0.15 }); SFX.coin(); },
+  pick: () => tone(330, 0.06, { to: 440, vol: 0.12, type: 'sine' }),
+  shake: () => noise(0.07, 4200, 0.16, { q: 0.7 }),
+  spill: () => { noise(0.5, 900, 0.25, { q: 0.5 }); tone(300, 0.3, { to: 120, vol: 0.12 }); },
+  rush: () => [784, 988, 784, 988, 1175].forEach((f, i) => tone(f, 0.16, { at: i * 0.1, vol: 0.14 })),
   add: () => tone(420, 0.1, { to: 260, vol: 0.2, type: 'sine' }),
   roll: () => { noise(0.2, 900, 0.16, { q: 0.6 }); tone(300, 0.2, { to: 620, vol: 0.14 }); },
   no: () => tone(170, 0.14, { to: 130, type: 'square', vol: 0.06 }),
@@ -53,17 +61,24 @@ export const sfx = (n) => { if (ctx && !save.mute) SFX[n]?.(); };
 
 // 主題曲：theme 有人聲（選單），shop 是器樂版（營業中）。瀏覽器要等第一次點擊才准播放，所以 wakeAudio 會再試一次。
 const tracks = {}; let want = null;
-const track = (n) => (tracks[n] ||= Object.assign(new Audio(`assets/music/${n}.mp3`), { loop: true, preload: 'none', volume: n === 'theme' ? 0.55 : 0.32 }));
+const track = (n) => (tracks[n] ||= Object.assign(new Audio(`assets/music/${n}.mp3`), { loop: true, preload: 'none' }));
+// 音樂也接進同一個總音量。iPhone 不理會 audio.volume，只有這樣才調得動
+function route(n) {
+  const a = track(n);
+  if (ctx && !a.routed) { const g = ctx.createGain(); g.gain.value = n === 'theme' ? 1 : 0.7; ctx.createMediaElementSource(a).connect(g).connect(master); a.routed = true; a.volume = 1; }
+  if (!a.routed) a.volume = save.vol;
+  return a;
+}
 export function music(name, { restart = false } = {}) {
   want = name;
   for (const [n, a] of Object.entries(tracks)) if (n !== name) a.pause();
   if (!name) return;
-  const a = track(name);
+  const a = route(name);
   if (restart) a.currentTime = 0;
   a.playbackRate = 1; a.muted = save.mute;
   if (save.music && !document.hidden) a.play().catch(() => {});
 }
-export const syncMusic = () => { for (const a of Object.values(tracks)) { a.muted = save.mute; if (!save.music || document.hidden) a.pause(); } if (want && save.music && !document.hidden && track(want).paused) music(want); };
+export const syncMusic = () => { if (want) route(want); for (const a of Object.values(tracks)) { a.muted = save.mute; if (!save.music || document.hidden) a.pause(); } if (want && save.music && !document.hidden && track(want).paused) music(want); };
 export const hurry = (on) => { if (want && tracks[want]) tracks[want].playbackRate = on ? 1.12 : 1; };
 export const themeTime = () => tracks.theme?.currentTime || 0;
 export const seekTheme = (t) => { track('theme').currentTime = t; };

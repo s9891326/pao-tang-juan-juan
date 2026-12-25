@@ -1,7 +1,7 @@
 // 進度存在瀏覽器。讀不到或寫不進去（無痕模式）時照樣能玩。
 import { ACH, CUSTOMERS, UPGRADES } from './data.js';
 const KEY = 'pao-tang-juan-juan';
-const fresh = () => ({ name: '', face: CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)], mute: false, music: true, coins: 0, day: 0, stars: {}, ups: {}, ach: {}, stats: {} });
+const fresh = () => ({ name: '', face: CUSTOMERS[Math.floor(Math.random() * CUSTOMERS.length)], mute: false, vol: 0.05, music: true, coins: 0, day: 0, stars: {}, ups: {}, ach: {}, stats: {} });
 export const save = fresh();
 try { Object.assign(save, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { /* 壞掉的存檔就重新開始 */ }
 export const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* 忽略 */ } };

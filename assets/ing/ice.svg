@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="ing__ice_top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#E1F5FD"/>
+      <stop offset="100%" stop-color="#BDE6F8"/>
+    </linearGradient>
+    <linearGradient id="ing__ice_left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7F1FC"/>
+      <stop offset="55%" stop-color="#A5DBF3"/>
+      <stop offset="100%" stop-color="#7EC2E5"/>
+    </linearGradient>
+    <linearGradient id="ing__ice_right" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9BD3EE"/>
+      <stop offset="60%" stop-color="#71B1D7"/>
+      <stop offset="100%" stop-color="#5592BB"/>
+    </linearGradient>
+  </defs>
+
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top back ice cube -->
+    <g transform="translate(48 30) rotate(5)">
+      <!-- Base rounded cube silhouette -->
+      <path d="M-2 -18 Q0 -19 2 -18 L17 -11 Q20 -9.5 20 -6.5 L20 10 Q20 13 17 14.5 L2 21.5 Q0 22.5 -2 21.5 L-17 14.5 Q-20 13 -20 10 L-20 -6.5 Q-20 -9.5 -17 -11 Z" fill="url(#ing__ice_left)"/>
+      <!-- Top face -->
+      <path d="M-2 -18 Q0 -19 2 -18 L17 -11 Q19 -10 17 -8.5 L2 -1.2 Q0 -0.2 -2 -1.2 L-17 -8.5 Q-19 -10 -17 -11 Z" fill="url(#ing__ice_top)"/>
+      <!-- Right shaded face -->
+      <path d="M0 0 L19.5 -9.2 L20 10 Q20 13 17 14.5 L2 21.5 Q0 22.5 0 21 Z" fill="url(#ing__ice_right)"/>
+      <!-- Glossy inner crystal bevel ridges -->
+      <path d="M-16.5 -8.5 L0 -0.5 L16.5 -8.5" fill="none" stroke="#FFFFFF" stroke-width="2.4" opacity="0.9"/>
+      <line x1="0" y1="0" x2="0" y2="19.5" stroke="#FFFFFF" stroke-width="2.2" opacity="0.78"/>
+      <!-- Soft refraction ribbon on left face -->
+      <polygon points="-14,-1 -7,2 -11,13 -16,9" fill="#FFFFFF" opacity="0.42"/>
+      <!-- Specular dots -->
+      <path d="M-9 -12 Q-4 -14.5 1 -14" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity="0.95"/>
+      <circle cx="5.5" cy="-12.5" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+      <!-- Subtle inner bevel line -->
+      <path d="M-16 10 Q-16 12 -14 13 L-2 18.5" fill="none" stroke="#4D89B2" stroke-width="1.6" opacity="0.35"/>
+      <!-- Main plum outline -->
+      <path d="M-2 -18 Q0 -19 2 -18 L17 -11 Q20 -9.5 20 -6.5 L20 10 Q20 13 17 14.5 L2 21.5 Q0 22.5 -2 21.5 L-17 14.5 Q-20 13 -20 10 L-20 -6.5 Q-20 -9.5 -17 -11 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+    </g>
+
+    <!-- Front-left ice cube -->
+    <g transform="translate(29 63) rotate(-11)">
+      <path d="M-2 -19 Q0 -20 2 -19 L18 -11 Q21 -9.5 21 -6.5 L21 10.5 Q21 13.5 18 15 L2 22 Q0 23 -2 22 L-18 15 Q-21 13.5 -21 10.5 L-21 -6.5 Q-21 -9.5 -18 -11 Z" fill="url(#ing__ice_left)"/>
+      <path d="M-2 -19 Q0 -20 2 -19 L18 -11 Q20 -10 18 -8.5 L2 -1 Q0 0 -2 -1 L-18 -8.5 Q-20 -10 -18 -11 Z" fill="url(#ing__ice_top)"/>
+      <path d="M0 0.2 L20.5 -9.4 L21 10.5 Q21 13.5 18 15 L2 22 Q0 23 0 21.5 Z" fill="url(#ing__ice_right)"/>
+      <!-- Inner crystal bevel ridges -->
+      <path d="M-17.5 -8.5 L0 -0.2 L17.5 -8.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity="0.92"/>
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#FFFFFF" stroke-width="2.3" opacity="0.82"/>
+      <!-- Refraction gleam -->
+      <polygon points="-15,-2 -7,2 -12,14 -17,10" fill="#FFFFFF" opacity="0.48"/>
+      <path d="M6 12 L15 7" fill="none" stroke="#B7E4F7" stroke-width="2.2" opacity="0.65"/>
+      <!-- Top glossy highlights -->
+      <path d="M-9.5 -12.5 Q-4 -15.5 2 -15" fill="none" stroke="#FFFFFF" stroke-width="2.8" opacity="0.96"/>
+      <circle cx="7" cy="-13" r="1.6" fill="#FFFFFF" opacity="0.92"/>
+      <path d="M-2 -19 Q0 -20 2 -19 L18 -11 Q21 -9.5 21 -6.5 L21 10.5 Q21 13.5 18 15 L2 22 Q0 23 -2 22 L-18 15 Q-21 13.5 -21 10.5 L-21 -6.5 Q-21 -9.5 -18 -11 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+    </g>
+
+    <!-- Front-right ice cube -->
+    <g transform="translate(67 64) rotate(9)">
+      <path d="M-2 -19 Q0 -20 2 -19 L18 -11 Q21 -9.5 21 -6.5 L21 10.5 Q21 13.5 18 15 L2 22 Q0 23 -2 22 L-18 15 Q-21 13.5 -21 10.5 L-21 -6.5 Q-21 -9.5 -18 -11 Z" fill="url(#ing__ice_left)"/>
+      <path d="M-2 -19 Q0 -20 2 -19 L18 -11 Q20 -10 18 -8.5 L2 -1 Q0 0 -2 -1 L-18 -8.5 Q-20 -10 -18 -11 Z" fill="url(#ing__ice_top)"/>
+      <path d="M0 0.2 L20.5 -9.4 L21 10.5 Q21 13.5 18 15 L2 22 Q0 23 0 21.5 Z" fill="url(#ing__ice_right)"/>
+      <!-- Inner crystal bevel ridges -->
+      <path d="M-17.5 -8.5 L0 -0.2 L17.5 -8.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity="0.92"/>
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#FFFFFF" stroke-width="2.3" opacity="0.82"/>
+      <!-- Refraction gleam -->
+      <polygon points="-14,-1.5 -6.5,2.5 -10.5,14 -16,9.5" fill="#FFFFFF" opacity="0.46"/>
+      <path d="M6 12 L15 7" fill="none" stroke="#B7E4F7" stroke-width="2.2" opacity="0.65"/>
+      <!-- Top glossy highlights -->
+      <path d="M-9 -12.5 Q-3.5 -15.5 2 -15" fill="none" stroke="#FFFFFF" stroke-width="2.8" opacity="0.96"/>
+      <circle cx="7" cy="-12.5" r="1.5" fill="#FFFFFF" opacity="0.9"/>
+      <path d="M-2 -19 Q0 -20 2 -19 L18 -11 Q21 -9.5 21 -6.5 L21 10.5 Q21 13.5 18 15 L2 22 Q0 23 -2 22 L-18 15 Q-21 13.5 -21 10.5 L-21 -6.5 Q-21 -9.5 -18 -11 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+    </g>
+
+    <!-- Cute crisp icy sparkles -->
+    <path d="M18 22 L19.8 27 L24.5 28.5 L19.8 30 L18 35 L16.2 30 L11.5 28.5 L16.2 27 Z" fill="#FFFFFF" stroke="#3B2340" stroke-width="1.8"/>
+    <path d="M80 26 L81.4 30 L85 31.2 L81.4 32.4 L80 36.2 L78.6 32.4 L75 31.2 L78.6 30 Z" fill="#FFFFFF" stroke="#3B2340" stroke-width="1.8"/>
+  </g>
+</svg>

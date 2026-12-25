@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round"><path d="M32 57C14 45 5 35 5 23C5 13 12 7 20 7C26 7 30 10 32 15C34 10 38 7 44 7C52 7 59 13 59 23C59 35 50 45 32 57Z" fill="#E4574A" stroke="#3B2340" stroke-width="3.5" /><path d="M56 23C56 36 44 47 32 55C28 52 24 50 21 47C38 47 52 36 53 16Q56 19 56 23Z" fill="#B23A35" /><ellipse cx="17" cy="18" rx="7" ry="5" fill="#F6897B" transform="rotate(-40 17 18)"/><circle cx="13.5" cy="27" r="2.3" fill="#F6897B" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ui__heart-base" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#FF8C7E"/>
+      <stop offset="45%" stop-color="#E4574A"/>
+      <stop offset="100%" stop-color="#B52E2B"/>
+    </linearGradient>
+    <radialGradient id="ui__heart-puff" cx="0.3" cy="0.28" r="0.45">
+      <stop offset="0%" stop-color="#FFB8AD" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#E4574A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M32 54.5 C27 50.5 7.5 38.2 7.5 22.8 C7.5 14.2 14.2 8.5 21.8 8.5 C26.8 8.5 30.2 11 32 14.8 C33.8 11 37.2 8.5 42.2 8.5 C49.8 8.5 56.5 14.2 56.5 22.8 C56.5 38.2 37 50.5 32 54.5 Z" fill="url(#ui__heart-base)"/>
+  <ellipse cx="21" cy="20" rx="10" ry="8" fill="url(#ui__heart-puff)"/>
+  <path d="M51 17.5 C55.2 24.5 51.5 37.5 32 52.8 C39.5 45.5 49.5 33 48.2 22.5 C47.7 19.2 49 17 51 17.5 Z" fill="#9E2224" opacity="0.42"/>
+  <path d="M32 54.5 C27 50.5 7.5 38.2 7.5 22.8 C7.5 14.2 14.2 8.5 21.8 8.5 C26.8 8.5 30.2 11 32 14.8 C33.8 11 37.2 8.5 42.2 8.5 C49.8 8.5 56.5 14.2 56.5 22.8 C56.5 38.2 37 50.5 32 54.5 Z" fill="none" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M14.5 23.2 C14.5 17.5 18 14.2 22.6 14.2" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" opacity="0.95"/>
+  <circle cx="15.8" cy="29.5" r="2.2" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M40.8 13.8 C44 13.5 47 15.2 48.4 17.8" fill="none" stroke="#FFC4BB" stroke-width="2.3" stroke-linecap="round" opacity="0.75"/>
+</svg>

@@ -1,1 +1,117 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="210" height="130" viewBox="0 0 210 130" stroke-linejoin="round" stroke-linecap="round"><defs><linearGradient id="station-pot-b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E869C"/><stop offset="0.3" stop-color="#A9B1C4"/><stop offset="0.75" stop-color="#666E86"/><stop offset="1" stop-color="#50566E"/></linearGradient><radialGradient id="station-pot-oil" cx="0.42" cy="0.45" r="0.6"><stop offset="0" stop-color="#FFD34A"/><stop offset="0.65" stop-color="#F7B52C"/><stop offset="1" stop-color="#D98A16"/></radialGradient></defs><g fill="#8B93A8" stroke="#3B2340" stroke-width="4.5"><path d="M20 50c-16-2-17 20-8 24l14 0 2-10-13 0c-2-4 0-6 7-5z"/><path d="M190 50c16-2 17 20 8 24l-14 0-2-10 13 0c2-4 0-6-7-5z"/></g><path d="M10 58c2 38 30 68 95 68 65 0 93-30 95-68z" fill="url(#station-pot-b)" stroke="#3B2340" stroke-width="5"/><path d="M24 86c12 20 34 30 58 33" fill="none" stroke="#C3CAD9" stroke-width="5"/><path d="M180 92q-6 8-14 13" fill="none" stroke="#8F98AF" stroke-width="3"/><ellipse cx="105" cy="58" rx="96" ry="48" fill="#AEB6C8" stroke="#3B2340" stroke-width="5"/><path d="M16 52c8-26 48-39 89-39 35 0 67 9 83 24" fill="none" stroke="#EEF2FA" stroke-width="4"/><ellipse cx="105" cy="58" rx="87" ry="41" fill="#4A455C" stroke="#3B2340" stroke-width="3"/><ellipse cx="105" cy="58" rx="84" ry="38" fill="url(#station-pot-oil)"/><path d="M24 50c12-20 44-28 81-28 33 0 63 7 78 21-23-9-48-12-78-12-35 0-63 6-81 19z" fill="#C9801A" opacity="0.6"/><ellipse cx="68" cy="45" rx="24" ry="7" fill="#FFF3B0" opacity="0.8" transform="rotate(-13 68 45)"/><path d="M118 86q28-3 46-14" fill="none" stroke="#FFF0A0" stroke-width="3.5"/><circle cx="42.4" cy="49.5" r="3.7" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="41.3" cy="48.2" r="1.1" fill="#FFF8D0"/><circle cx="99.6" cy="38.3" r="1.8" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="99" cy="37.7" r="0.6" fill="#FFF8D0"/><circle cx="54" cy="47.1" r="2.4" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="53.3" cy="46.2" r="0.7" fill="#FFF8D0"/><circle cx="37.5" cy="54.4" r="3" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="36.6" cy="53.4" r="0.9" fill="#FFF8D0"/><circle cx="98.8" cy="33.6" r="3.3" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="97.9" cy="32.4" r="1" fill="#FFF8D0"/><circle cx="43.5" cy="72.5" r="2.6" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="42.7" cy="71.5" r="0.8" fill="#FFF8D0"/><circle cx="35.5" cy="60" r="3.8" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="34.3" cy="58.7" r="1.1" fill="#FFF8D0"/><circle cx="50.3" cy="36.6" r="1.8" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="49.8" cy="35.9" r="0.6" fill="#FFF8D0"/><circle cx="153.1" cy="59.7" r="3.9" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="152" cy="58.3" r="1.2" fill="#FFF8D0"/><circle cx="122.7" cy="30.9" r="1.9" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="122.1" cy="30.2" r="0.6" fill="#FFF8D0"/><circle cx="91.7" cy="27.8" r="1.8" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="91.1" cy="27.1" r="0.6" fill="#FFF8D0"/><circle cx="144.5" cy="82.9" r="2.6" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="143.7" cy="82" r="0.8" fill="#FFF8D0"/><circle cx="59.6" cy="40.3" r="2.6" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="58.8" cy="39.3" r="0.8" fill="#FFF8D0"/><circle cx="144.9" cy="71.6" r="3.4" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="143.9" cy="70.4" r="1" fill="#FFF8D0"/><circle cx="63.6" cy="49.5" r="3.4" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="62.6" cy="48.3" r="1" fill="#FFF8D0"/><circle cx="102.7" cy="84.7" r="3.5" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="101.6" cy="83.5" r="1.1" fill="#FFF8D0"/><circle cx="169.3" cy="64.4" r="1.6" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="168.8" cy="63.8" r="0.5" fill="#FFF8D0"/><circle cx="149" cy="34" r="4" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="147.8" cy="32.6" r="1.2" fill="#FFF8D0"/><circle cx="69.4" cy="74.5" r="3.3" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="68.4" cy="73.3" r="1" fill="#FFF8D0"/><circle cx="145.1" cy="45.6" r="3.5" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="144.1" cy="44.4" r="1" fill="#FFF8D0"/><circle cx="101.6" cy="33.9" r="2.1" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="100.9" cy="33.2" r="0.6" fill="#FFF8D0"/><circle cx="96.6" cy="26.5" r="2.5" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="95.9" cy="25.6" r="0.7" fill="#FFF8D0"/><circle cx="164.7" cy="58.5" r="3.9" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="163.5" cy="57.1" r="1.2" fill="#FFF8D0"/><circle cx="141.5" cy="44.2" r="3.4" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="140.5" cy="43.1" r="1" fill="#FFF8D0"/><circle cx="111" cy="31.5" r="2.5" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="110.3" cy="30.7" r="0.8" fill="#FFF8D0"/><circle cx="122.2" cy="86.6" r="1.9" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="121.6" cy="85.9" r="0.6" fill="#FFF8D0"/><circle cx="70.1" cy="74.6" r="2.9" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="69.2" cy="73.6" r="0.9" fill="#FFF8D0"/><circle cx="128.4" cy="37.4" r="2.3" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="127.8" cy="36.6" r="0.7" fill="#FFF8D0"/><circle cx="76.7" cy="86.3" r="2.2" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="76" cy="85.5" r="0.7" fill="#FFF8D0"/><circle cx="94.9" cy="27.5" r="1.6" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="94.4" cy="26.9" r="0.5" fill="#FFF8D0"/><circle cx="129.6" cy="85.6" r="1.7" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="129.1" cy="85" r="0.5" fill="#FFF8D0"/><circle cx="131.6" cy="39.2" r="1.9" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="131" cy="38.5" r="0.6" fill="#FFF8D0"/><circle cx="117.2" cy="39.2" r="2.5" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="116.4" cy="38.3" r="0.8" fill="#FFF8D0"/><circle cx="90.2" cy="82.7" r="3.1" fill="#FFD65C" stroke="#C9801A" stroke-width="1.2"/><circle cx="89.2" cy="81.6" r="0.9" fill="#FFF8D0"/><g fill="#E3E8F2" stroke="#3B2340" stroke-width="1.5"><circle cx="34" cy="100" r="3"/><circle cx="176" cy="100" r="3"/></g><path d="M30 28q1.3 4.7 6 6-4.7 1.3-6 6-1.3-4.7-6-6 4.7-1.3 6-6z" fill="#fff"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 130" width="210" height="130">
+  <defs>
+    <linearGradient id="station__pot-body-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#BEE8D8"/>
+      <stop offset="32%" stop-color="#8FD0B8"/>
+      <stop offset="68%" stop-color="#6DB59D"/>
+      <stop offset="100%" stop-color="#4A8976"/>
+    </linearGradient>
+    <linearGradient id="station__pot-rim-grad" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#D7F2E7"/>
+      <stop offset="45%" stop-color="#A9DCC8"/>
+      <stop offset="100%" stop-color="#62A690"/>
+    </linearGradient>
+    <linearGradient id="station__pot-inner-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E6E61"/>
+      <stop offset="55%" stop-color="#588E7E"/>
+      <stop offset="100%" stop-color="#76AD9A"/>
+    </linearGradient>
+    <radialGradient id="station__pot-oil-grad" cx="35%" cy="34%" r="72%" fx="30%" fy="30%">
+      <stop offset="0%" stop-color="#FFEA85"/>
+      <stop offset="36%" stop-color="#FFD042"/>
+      <stop offset="76%" stop-color="#E5A229"/>
+      <stop offset="100%" stop-color="#C98322"/>
+    </radialGradient>
+    <linearGradient id="station__pot-wood-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9984A"/>
+      <stop offset="50%" stop-color="#B9783F"/>
+      <stop offset="100%" stop-color="#8A5229"/>
+    </linearGradient>
+    <clipPath id="station__pot-oil-clip">
+      <ellipse cx="105" cy="58" rx="84" ry="38"/>
+    </clipPath>
+    <clipPath id="station__pot-body-clip">
+      <path d="M 14.5 55.5 C 14.5 91, 34 121.5, 105 121.5 C 176 121.5, 195.5 91, 195.5 55.5 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 22 45 C 13 42, 7.5 47, 7.5 56 C 7.5 65, 13 70, 22 67" fill="url(#station__pot-wood-grad)" stroke="#3B2340" stroke-width="5"/>
+    <path d="M 17 48 C 12 48, 11 52, 11 56" fill="none" stroke="#F3C982" stroke-width="2.5"/>
+    <path d="M 18 44 L 22 44 L 22 68 L 18 68 C 15.5 63, 15.5 49, 18 44 Z" fill="#6DB59D" stroke="#3B2340" stroke-width="3.5"/>
+
+    <path d="M 188 45 C 197 42, 202.5 47, 202.5 56 C 202.5 65, 197 70, 188 67" fill="url(#station__pot-wood-grad)" stroke="#3B2340" stroke-width="5"/>
+    <path d="M 193 48 C 197 48, 199 52, 199 56" fill="none" stroke="#E0A55A" stroke-width="2.2"/>
+    <path d="M 192 44 L 188 44 L 188 68 L 192 68 C 194.5 63, 194.5 49, 192 44 Z" fill="#52917D" stroke="#3B2340" stroke-width="3.5"/>
+
+    <path d="M 14.5 55.5 C 14.5 91, 34 121.5, 105 121.5 C 176 121.5, 195.5 91, 195.5 55.5 Z" fill="url(#station__pot-body-grad)"/>
+    <g clip-path="url(#station__pot-body-clip)">
+      <path d="M 14 91 Q 105 121 196 91 L 196 104 Q 105 133 14 104 Z" fill="#FFF4DC" opacity="0.92"/>
+      <path d="M 14 91 Q 105 121 196 91" fill="none" stroke="#3B2340" stroke-width="2.2" opacity="0.45"/>
+      <path d="M 14 102 Q 105 131 196 102" fill="none" stroke="#3B2340" stroke-width="2.2" opacity="0.45"/>
+      <path d="M 136 62 C 154 88, 146 116, 110 123 L 198 123 L 198 55 Z" fill="#3B2340" opacity="0.16"/>
+      <path d="M 16 74 Q 105 110 194 74" fill="none" stroke="#457B6A" stroke-width="6" opacity="0.45"/>
+      <path d="M 28 84 C 31 99, 43 108, 60 113" fill="none" stroke="#FFFFFF" stroke-width="5.5" opacity="0.65"/>
+      <circle cx="48" cy="109" r="3" fill="#FFFFFF" opacity="0.7"/>
+      <ellipse cx="32" cy="83" rx="3.2" ry="4.5" fill="#FFF4DC" opacity="0.7"/>
+      <circle cx="152" cy="96" r="2.2" fill="#FFF4DC" opacity="0.6"/>
+    </g>
+    <path d="M 14.5 55.5 C 14.5 91, 34 121.5, 105 121.5 C 176 121.5, 195.5 91, 195.5 55.5" fill="none" stroke="#3B2340" stroke-width="5"/>
+
+    <ellipse cx="105" cy="55.5" rx="90.5" ry="44.5" fill="url(#station__pot-rim-grad)" stroke="#3B2340" stroke-width="5"/>
+    <path d="M 28 38 C 46 21, 76 14, 105 14" fill="none" stroke="#FFFFFF" stroke-width="3.5" opacity="0.75"/>
+    <path d="M 163 26 C 176 32, 185 40, 189 49" fill="none" stroke="#4D8A77" stroke-width="2.5" opacity="0.6"/>
+    <path d="M 48 93 C 68 98, 102 100, 126 98" fill="none" stroke="#FFF4DC" stroke-width="2.5" opacity="0.7"/>
+
+    <ellipse cx="105" cy="55.5" rx="84.5" ry="40.5" fill="url(#station__pot-inner-grad)" stroke="#3B2340" stroke-width="2.5"/>
+
+    <ellipse cx="105" cy="58" rx="84" ry="38" fill="url(#station__pot-oil-grad)"/>
+    <g clip-path="url(#station__pot-oil-clip)">
+      <path d="M 20 56 C 24 27, 65 18, 105 18 C 145 18, 186 27, 190 56 C 180 34, 146 25, 105 25 C 64 25, 30 34, 20 56 Z" fill="#A9652A" opacity="0.45"/>
+      <ellipse cx="105" cy="60" rx="68" ry="27" fill="none" stroke="#FFE98A" stroke-width="2.5" opacity="0.45"/>
+      <ellipse cx="104" cy="59" rx="48" ry="18" fill="none" stroke="#C98322" stroke-width="2" opacity="0.28"/>
+      <ellipse cx="102" cy="56" rx="26" ry="9" fill="none" stroke="#FFF4DC" stroke-width="2" opacity="0.4"/>
+
+      <path d="M 40 50 C 48 37, 70 30, 96 29 C 80 34, 62 40, 52 52 C 47 56, 36 56, 40 50 Z" fill="#FFF4DC" opacity="0.72"/>
+      <path d="M 46 47 C 53 39, 65 34, 78 33" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
+      <ellipse cx="122" cy="34" rx="10" ry="3" fill="#FFF4DC" opacity="0.55" transform="rotate(6 122 34)"/>
+      <path d="M 140 72 C 156 67, 168 60, 173 52" fill="none" stroke="#FFE98A" stroke-width="3" opacity="0.6"/>
+
+      <circle cx="67" cy="49" r="5" fill="#FFE680" stroke="#C98322" stroke-width="1.6"/>
+      <circle cx="65.5" cy="47.3" r="1.7" fill="#FFFFFF"/>
+      <circle cx="77" cy="44" r="3" fill="#FFF4DC" stroke="#C98322" stroke-width="1.4"/>
+      <circle cx="76" cy="43" r="1" fill="#FFFFFF"/>
+
+      <circle cx="131" cy="45" r="4.2" fill="#FFE680" stroke="#C98322" stroke-width="1.6"/>
+      <circle cx="129.6" cy="43.5" r="1.4" fill="#FFFFFF"/>
+      <circle cx="141" cy="49" r="2.8" fill="#FFF4DC" stroke="#C98322" stroke-width="1.3"/>
+      <circle cx="140" cy="48" r="0.9" fill="#FFFFFF"/>
+
+      <circle cx="96" cy="69" r="5.5" fill="#FFE98A" stroke="#C98322" stroke-width="1.8"/>
+      <circle cx="94.2" cy="67" r="1.9" fill="#FFFFFF"/>
+      <circle cx="107" cy="65" r="2.8" fill="#FFF4DC" stroke="#C98322" stroke-width="1.3"/>
+      <circle cx="106.1" cy="64" r="0.9" fill="#FFFFFF"/>
+
+      <circle cx="151" cy="61" r="4.6" fill="#FFE680" stroke="#C98322" stroke-width="1.6"/>
+      <circle cx="149.4" cy="59.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="158" cy="56" r="2.3" fill="#FFF4DC" stroke="#C98322" stroke-width="1.2"/>
+
+      <circle cx="54" cy="67" r="3.4" fill="#FFE98A" stroke="#C98322" stroke-width="1.4"/>
+      <circle cx="53" cy="66" r="1.1" fill="#FFFFFF"/>
+      <circle cx="62" cy="74" r="2.2" fill="#FFF4DC" stroke="#C98322" stroke-width="1.2"/>
+
+      <circle cx="118" cy="76" r="3.2" fill="#FFE680" stroke="#C98322" stroke-width="1.4"/>
+      <circle cx="117" cy="75" r="1" fill="#FFFFFF"/>
+      <circle cx="84" cy="58" r="2.1" fill="#FFF4DC" stroke="#C98322" stroke-width="1.2"/>
+      <circle cx="111" cy="39" r="2.2" fill="#FFF4DC" stroke="#C98322" stroke-width="1.2"/>
+      <circle cx="164" cy="49" r="2.4" fill="#FFE98A" stroke="#C98322" stroke-width="1.2"/>
+      <circle cx="43" cy="59" r="2.3" fill="#FFE98A" stroke="#C98322" stroke-width="1.2"/>
+
+      <circle cx="88" cy="77" r="1.7" fill="#A9652A" opacity="0.65"/>
+      <circle cx="129" cy="63" r="1.8" fill="#A9652A" opacity="0.6"/>
+      <circle cx="98" cy="49" r="1.5" fill="#D9984A" opacity="0.7"/>
+      <circle cx="145" cy="39" r="1.6" fill="#A9652A" opacity="0.55"/>
+    </g>
+    <ellipse cx="105" cy="58" rx="84" ry="38" fill="none" stroke="#3B2340" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,1 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(2.522 0.077) scale(0.978)"><g transform="translate(43 48) scale(1.22)"><path d="M-28 9C-33 -13 -19 -31 0 -31C19 -31 33 -13 28 9C35 11 35 21 27 21C25 28 15 28 11 23C7 29 -5 29 -9 23C-14 29 -25 27 -27 21C-35 21 -35 11 -28 9Z" fill="#FFD042" stroke="#3B2340" stroke-width="2.87" /><path d="M27 -6C30 1 30 6 28 9C35 11 35 21 27 21C25 28 15 28 11 23C7 29 -5 29 -9 23C-14 29 -23 28 -26 23C-6 17 20 15 27 -6Z" fill="#E5A51E" /><path d="M-28 9Q-18 17 -9 11Q0 18 10 11Q19 17 28 9" fill="none" stroke="#E5A51E" stroke-width="2.46" /><ellipse cx="-11" cy="-18" rx="10" ry="6.5" fill="#FFE88F" transform="rotate(-32 -11 -18)"/><circle cx="-19" cy="-7" r="2.6" fill="#FFE88F" /><circle cx="-4" cy="2" r="2.4" fill="#FFE88F" /><circle cx="9" cy="-8" r="2" fill="#E5A51E" /></g><g transform="translate(69 68) rotate(-24)"><path d="M-24 -10H24C24 9 13 20 0 20C-13 20 -24 9 -24 -10Z" fill="#C98A1B" stroke="#3B2340" stroke-width="3.5" /><path d="M-18 -10H18C18 5 10 13 0 13C-10 13 -18 5 -18 -10Z" fill="#FFE88F" stroke="#3B2340" stroke-width="2.5" /><path d="M0 -9V12M-2 -9L-13 5M2 -9L13 5" fill="none" stroke="#E5A51E" stroke-width="2.5" /><path d="M-6 -10Q0 -2 6 -10Z" fill="#FFF4DC" stroke="#3B2340" stroke-width="2" /><path d="M-19 8l4 -3M-8 16l2 -4M8 16l-2 -4M19 8l-4 -3" fill="none" stroke="#8A5229" stroke-width="2" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <defs>
+    <radialGradient id="ing__pineapple__domeGrad" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFF4B0"/>
+      <stop offset="30%" stop-color="#FFE168"/>
+      <stop offset="68%" stop-color="#FFD042"/>
+      <stop offset="100%" stop-color="#E59B1E"/>
+    </radialGradient>
+    <linearGradient id="ing__pineapple__skirtGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFDE5E"/>
+      <stop offset="48%" stop-color="#FFC62E"/>
+      <stop offset="86%" stop-color="#E29618"/>
+      <stop offset="100%" stop-color="#C4770E"/>
+    </linearGradient>
+    <linearGradient id="ing__pineapple__wedgeFlesh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF6B8"/>
+      <stop offset="45%" stop-color="#FFD84A"/>
+      <stop offset="100%" stop-color="#EEA21F"/>
+    </linearGradient>
+    <linearGradient id="ing__pineapple__rind" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D9984A"/>
+      <stop offset="55%" stop-color="#B9783F"/>
+      <stop offset="100%" stop-color="#8A5229"/>
+    </linearGradient>
+    <linearGradient id="ing__pineapple__leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A6E076"/>
+      <stop offset="48%" stop-color="#60B353"/>
+      <stop offset="100%" stop-color="#3B8437"/>
+    </linearGradient>
+    <clipPath id="ing__pineapple__scoopClip">
+      <path d="M 48 14 C 28 14 15.5 29.5 16.5 50.5 C 11 53.5 9.5 62.5 15 68 C 17 74 24.5 77.5 30.5 74 C 34.5 80 44.5 82.5 50.5 76.5 C 55.5 82.5 66 80.5 70 73.5 C 76 76.5 83.5 71.5 82.5 65.5 C 88 60.5 86 52 80 49.5 C 81 29.5 68 14 48 14 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 48 14 C 28 14 15.5 29.5 16.5 50.5 C 11 53.5 9.5 62.5 15 68 C 17 74 24.5 77.5 30.5 74 C 34.5 80 44.5 82.5 50.5 76.5 C 55.5 82.5 66 80.5 70 73.5 C 76 76.5 83.5 71.5 82.5 65.5 C 88 60.5 86 52 80 49.5 C 81 29.5 68 14 48 14 Z" fill="url(#ing__pineapple__domeGrad)" stroke="#3B2340" stroke-width="7"/>
+
+    <path d="M 48 14 C 28 14 15.5 29.5 16.5 50.5 C 11 53.5 9.5 62.5 15 68 C 17 74 24.5 77.5 30.5 74 C 34.5 80 44.5 82.5 50.5 76.5 C 55.5 82.5 66 80.5 70 73.5 C 76 76.5 83.5 71.5 82.5 65.5 C 88 60.5 86 52 80 49.5 C 81 29.5 68 14 48 14 Z" fill="url(#ing__pineapple__domeGrad)"/>
+
+    <g clip-path="url(#ing__pineapple__scoopClip)">
+      <path d="M 10 51 C 18 59 31 62 47 61.5 C 64 61 77 57 86 49 L 89 85 L 8 85 Z" fill="url(#ing__pineapple__skirtGrad)"/>
+      <path d="M 55 14 C 69 24 72 44 64 62 C 58 73 48 80 39 83 L 88 83 L 88 12 Z" fill="#C97E0F" opacity="0.24"/>
+      <path d="M 17 48 C 24 56 36 59 50 58.5 C 64 58 75 54 81 47 C 81 53.5 72 60 51 62 C 33 63.8 20 59.5 15.5 52.5 Z" fill="#D48412" opacity="0.38"/>
+
+      <path d="M 16 51.5 C 21 57.5 29 61 36 62" fill="none" stroke="#FFF7C4" stroke-width="2.4" opacity="0.72"/>
+      <path d="M 38 64 C 44 65 51 64.5 57 63.2" fill="none" stroke="#FFF7C4" stroke-width="2.2" opacity="0.58"/>
+      <path d="M 29.5 63.5 C 31.5 67 31.5 71 30.5 74.5" fill="none" stroke="#C2740D" stroke-width="2.6" opacity="0.5"/>
+      <path d="M 49.5 64 C 51 68.5 51 72.5 50.5 77" fill="none" stroke="#C2740D" stroke-width="2.6" opacity="0.55"/>
+      <path d="M 67.5 61 C 69.5 65.5 70.5 69.5 70 73.5" fill="none" stroke="#C2740D" stroke-width="2.6" opacity="0.55"/>
+
+      <path d="M 20 69 C 22 72 25.5 73.5 28 72.8" fill="none" stroke="#FFF8CA" stroke-width="2" opacity="0.7"/>
+      <path d="M 37.5 75.5 C 40.5 78 44.5 78 47.5 76" fill="none" stroke="#FFF8CA" stroke-width="2.2" opacity="0.62"/>
+      <path d="M 23 36 C 28 45 43 49 60 46" fill="none" stroke="#FFF4B0" stroke-width="2.5" opacity="0.4"/>
+
+      <g>
+        <path d="M 40 26 C 42.5 24.5 45.8 25.5 45.5 28 C 45 30 42.5 31 40.2 29.8 C 38.8 29 38.5 27 40 26 Z" fill="#FFF7C4" stroke="#E09A19" stroke-width="1.2"/>
+        <path d="M 30 42 C 32.5 40.5 35.5 41.5 35.2 44 C 34.8 46 32.2 47 30 45.8 C 28.5 44.8 28.5 43 30 42 Z" fill="#E89E1B"/>
+        <path d="M 47 46 C 49.8 44.5 53 45.8 52.8 48.2 C 52.5 50.5 49.8 51.5 47.5 50.2 C 45.8 49.2 45.5 47 47 46 Z" fill="#FFF7C4" stroke="#E09A19" stroke-width="1.2"/>
+        <path d="M 22 61.5 C 24 60.5 26.2 61.8 25.8 63.8 C 25.5 65.5 23.2 66.2 21.5 65 C 20 64 20.2 62.2 22 61.5 Z" fill="#E89E1B"/>
+        <path d="M 40 67 C 42.5 65.8 45 67 44.8 69.2 C 44.5 71 42 71.8 39.8 70.5 C 38.2 69.5 38.2 67.8 40 67 Z" fill="#FFF7C4" stroke="#E09A19" stroke-width="1.2"/>
+        <path d="M 60.5 65.5 C 62.8 64.5 65 65.8 64.8 67.8 C 64.5 69.5 62.2 70.2 60.2 69 C 58.8 68 58.8 66.2 60.5 65.5 Z" fill="#E29216"/>
+        <path d="M 44 37 L 48.5 38.5 M 24 49 L 28.5 47.5 M 53.5 56 L 57.5 54.5 M 33 56.5 L 36.5 57.5" fill="none" stroke="#E69E18" stroke-width="1.8" opacity="0.55"/>
+        <circle cx="37" cy="34.5" r="1.5" fill="#FFFAD6"/>
+        <circle cx="71.5" cy="67" r="1.5" fill="#FFFAD6"/>
+      </g>
+    </g>
+
+    <path d="M 16.5 50.5 C 22 57.5 35 61.5 51 60.5 C 65 59.6 74.5 56 80 49.5" fill="none" stroke="#3B2340" stroke-width="2.1"/>
+
+    <path d="M 24 31 C 26 23.5 33 19 41 17.5" fill="none" stroke="#FFFFFF" stroke-width="4.2" opacity="0.94"/>
+    <circle cx="22.5" cy="37.5" r="2.2" fill="#FFFFFF" opacity="0.94"/>
+    <path d="M 14.8 59.5 C 14.5 57.2 15.8 55 18 54" fill="none" stroke="#FFFFFF" stroke-width="2.6" opacity="0.85"/>
+    <path d="M 35 72.8 C 36.2 70 38 68 40.5 67.5" fill="none" stroke="#FFFFFF" stroke-width="2.1" opacity="0.72"/>
+
+    <g transform="translate(69, 27) rotate(24)">
+      <path d="M -5 -7 C -10 -15 -14 -19 -17 -20 C -11 -21 -6 -17 -2 -10 Z" fill="#4FA34A" stroke="#3B2340" stroke-width="2.6"/>
+      <path d="M -1 -8 C -2 -17 0 -24 2 -27 C 5 -22 6 -15 4 -8 Z" fill="url(#ing__pineapple__leafGrad)" stroke="#3B2340" stroke-width="2.6"/>
+      <path d="M 3 -7 C 7 -15 12 -20 17 -21 C 14 -15 11 -10 7 -5 Z" fill="#4FA34A" stroke="#3B2340" stroke-width="2.6"/>
+      <path d="M 1 -10 L 1.5 -21" fill="none" stroke="#B6EC89" stroke-width="1.4" opacity="0.8"/>
+
+      <path d="M -11 10 L 11 10 C 12 4 8 -5 0 -8 C -8 -5 -12 4 -11 10 Z" fill="url(#ing__pineapple__wedgeFlesh)" stroke="#3B2340" stroke-width="3.2"/>
+      <path d="M -11.8 9.2 C -12.5 12 -11 14 -8 14.5 C -2 15.5 2 15.5 8 14.5 C 11 14 12.5 12 11.8 9.2 C 5 11 -5 11 -11.8 9.2 Z" fill="url(#ing__pineapple__rind)" stroke="#3B2340" stroke-width="2.8"/>
+      <path d="M -6.5 11.5 L -4.5 14 M 0 11.8 L 0 14.8 M 6.5 11.5 L 4.5 14" fill="none" stroke="#6E3E1C" stroke-width="1.4" opacity="0.7"/>
+      <path d="M -4 -1 L -1 6 M 1.5 -3 L 3 6.5 M 5.5 1 L 6.5 6.5" fill="none" stroke="#E59B1E" stroke-width="1.3" opacity="0.55"/>
+      <path d="M -6.5 3.5 C -5 -0.5 -2.5 -3.5 0 -4.8" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.9"/>
+    </g>
+  </g>
+</svg>

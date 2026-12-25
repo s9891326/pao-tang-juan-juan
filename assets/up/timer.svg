@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96"><svg x="4" y="46" width="88" height="48" viewBox="0 0 210 130">
+  <defs>
+    <linearGradient id="station__pot-body-grad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#BEE8D8"/>
+      <stop offset="32%" stop-color="#8FD0B8"/>
+      <stop offset="68%" stop-color="#6DB59D"/>
+      <stop offset="100%" stop-color="#4A8976"/>
+    </linearGradient>
+    <linearGradient id="station__pot-rim-grad" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#D7F2E7"/>
+      <stop offset="45%" stop-color="#A9DCC8"/>
+      <stop offset="100%" stop-color="#62A690"/>
+    </linearGradient>
+    <linearGradient id="station__pot-inner-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3E6E61"/>
+      <stop offset="55%" stop-color="#588E7E"/>
+      <stop offset="100%" stop-color="#76AD9A"/>
+    </linearGradient>
+    <radialGradient id="station__pot-oil-grad" cx="35%" cy="34%" r="72%" fx="30%" fy="30%">
+      <stop offset="0%" stop-color="#FFEA85"/>
+      <stop offset="36%" stop-color="#FFD042"/>
+      <stop offset="76%" stop-color="#E5A229"/>
+      <stop offset="100%" stop-color="#C98322"/>
+    </radialGradient>
+    <linearGradient id="station__pot-wood-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D9984A"/>
+      <stop offset="50%" stop-color="#B9783F"/>
+      <stop offset="100%" stop-color="#8A5229"/>
+    </linearGradient>
+    <clipPath id="station__pot-oil-clip">
+      <ellipse cx="105" cy="58" rx="84" ry="38"/>
+    </clipPath>
+    <clipPath id="station__pot-body-clip">
+      <path d="M 14.5 55.5 C 14.5 91, 34 121.5, 105 121.5 C 176 121.5, 195.5 91, 195.5 55.5 Z"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 22 45 C 13 42, 7.5 47, 7.5 56 C 7.5 65, 13 70, 22 67" fill="url(#station__pot-wood-grad)" stroke="#3B2340" stroke-width="5"/>
+    <path d="M 17 48 C 12 48, 11 52, 11 56" fill="none" stroke="#F3C982" stroke-width="2.5"/>
+    <path d="M 18 44 L 22 44 L 22 68 L 18 68 C 15.5 63, 15.5 49, 18 44 Z" fill="#6DB59D" stroke="#3B2340" stroke-width="3.5"/>
+
+    <path d="M 188 45 C 197 42, 202.5 47, 202.5 56 C 202.5 65, 197 70, 188 67" fill="url(#station__pot-wood-grad)" stroke="#3B2340" stroke-width="5"/>
+    <path d="M 193 48 C 197 48, 199 52, 199 56" fill="none" stroke="#E0A55A" stroke-width="2.2"/>
+    <path d="M 192 44 L 188 44 L 188 68 L 192 68 C 194.5 63, 194.5 49, 192 44 Z" fill="#52917D" stroke="#3B2340" stroke-width="3.5"/>
+
+    <path d="M 14.5 55.5 C 14.5 91, 34 121.5, 105 121.5 C 176 121.5, 195.5 91, 195.5 55.5 Z" fill="url(#station__pot-body-grad)"/>
+    <g clip-path="url(#station__pot-body-clip)">
+      <path d="M 14 91 Q 105 121 196 91 L 196 104 Q 105 133 14 104 Z" fill="#FFF4DC" opacity="0.92"/>
+      <path d="M 14 91 Q 105 121 196 91" fill="none" stroke="#3B2340" stroke-width="2.2" opacity="0.45"/>
+      <path d="M 14 102 Q 105 131 196 102" fill="none" stroke="#3B2340" stroke-width="2.2" opacity="0.45"/>
+      <path d="M 136 62 C 154 88, 146 116, 110 123 L 198 123 L 198 55 Z" fill="#3B2340" opacity="0.16"/>
+      <path d="M 16 74 Q 105 110 194 74" fill="none" stroke="#457B6A" stroke-width="6" opacity="0.45"/>
+      <path d="M 28 84 C 31 99, 43 108, 60 113" fill="none" stroke="#FFFFFF" stroke-width="5.5" opacity="0.65"/>
+      <circle cx="48" cy="109" r="3" fill="#FFFFFF" opacity="0.7"/>
+      <ellipse cx="32" cy="83" rx="3.2" ry="4.5" fill="#FFF4DC" opacity="0.7"/>
+      <circle cx="152" cy="96" r="2.2" fill="#FFF4DC" opacity="0.6"/>
+    </g>
+    <path d="M 14.5 55.5 C 14.5 91, 34 121.5, 105 121.5 C 176 121.5, 195.5 91, 195.5 55.5" fill="none" stroke="#3B2340" stroke-width="5"/>
+
+    <ellipse cx="105" cy="55.5" rx="90.5" ry="44.5" fill="url(#station__pot-rim-grad)" stroke="#3B2340" stroke-width="5"/>
+    <path d="M 28 38 C 46 21, 76 14, 105 14" fill="none" stroke="#FFFFFF" stroke-width="3.5" opacity="0.75"/>
+    <path d="M 163 26 C 176 32, 185 40, 189 49" fill="none" stroke="#4D8A77" stroke-width="2.5" opacity="0.6"/>
+    <path d="M 48 93 C 68 98, 102 100, 126 98" fill="none" stroke="#FFF4DC" stroke-width="2.5" opacity="0.7"/>
+
+    <ellipse cx="105" cy="55.5" rx="84.5" ry="40.5" fill="url(#station__pot-inner-grad)" stroke="#3B2340" stroke-width="2.5"/>
+
+    <ellipse cx="105" cy="58" rx="84" ry="38" fill="url(#station__pot-oil-grad)"/>
+    <g clip-path="url(#station__pot-oil-clip)">
+      <path d="M 20 56 C 24 27, 65 18, 105 18 C 145 18, 186 27, 190 56 C 180 34, 146 25, 105 25 C 64 25, 30 34, 20 56 Z" fill="#A9652A" opacity="0.45"/>
+      <ellipse cx="105" cy="60" rx="68" ry="27" fill="none" stroke="#FFE98A" stroke-width="2.5" opacity="0.45"/>
+      <ellipse cx="104" cy="59" rx="48" ry="18" fill="none" stroke="#C98322" stroke-width="2" opacity="0.28"/>
+      <ellipse cx="102" cy="56" rx="26" ry="9" fill="none" stroke="#FFF4DC" stroke-width="2" opacity="0.4"/>
+
+      <path d="M 40 50 C 48 37, 70 30, 96 29 C 80 34, 62 40, 52 52 C 47 56, 36 56, 40 50 Z" fill="#FFF4DC" opacity="0.72"/>
+      <path d="M 46 47 C 53 39, 65 34, 78 33" fill="none" stroke="#FFFFFF" stroke-width="4" opacity="0.9"/>
+      <ellipse cx="122" cy="34" rx="10" ry="3" fill="#FFF4DC" opacity="0.55" transform="rotate(6 122 34)"/>
+      <path d="M 140 72 C 156 67, 168 60, 173 52" fill="none" stroke="#FFE98A" stroke-width="3" opacity="0.6"/>
+
+      <circle cx="67" cy="49" r="5" fill="#FFE680" stroke="#C98322" stroke-width="1.6"/>
+      <circle cx="65.5" cy="47.3" r="1.7" fill="#FFFFFF"/>
+      <circle cx="77" cy="44" r="3" fill="#FFF4DC" stroke="#C98322" stroke-width="1.4"/>
+      <circle cx="76" cy="43" r="1" fill="#FFFFFF"/>
+
+      <circle cx="131" cy="45" r="4.2" fill="#FFE680" stroke="#C98322" stroke-width="1.6"/>
+      <circle cx="129.6" cy="43.5" r="1.4" fill="#FFFFFF"/>
+      <circle cx="141" cy="49" r="2.8" fill="#FFF4DC" stroke="#C98322" stroke-width="1.3"/>
+      <circle cx="140" cy="48" r="0.9" fill="#FFFFFF"/>
+
+      <circle cx="96" cy="69" r="5.5" fill="#FFE98A" stroke="#C98322" stroke-width="1.8"/>
+      <circle cx="94.2" cy="67" r="1.9" fill="#FFFFFF"/>
+      <circle cx="107" cy="65" r="2.8" fill="#FFF4DC" stroke="#C98322" stroke-width="1.3"/>
+      <circle cx="106.1" cy="64" r="0.9" fill="#FFFFFF"/>
+
+      <circle cx="151" cy="61" r="4.6" fill="#FFE680" stroke="#C98322" stroke-width="1.6"/>
+      <circle cx="149.4" cy="59.4" r="1.5" fill="#FFFFFF"/>
+      <circle cx="158" cy="56" r="2.3" fill="#FFF4DC" stroke="#C98322" stroke-width="1.2"/>
+
+      <circle cx="54" cy="67" r="3.4" fill="#FFE98A" stroke="#C98322" stroke-width="1.4"/>
+      <circle cx="53" cy="66" r="1.1" fill="#FFFFFF"/>
+      <circle cx="62" cy="74" r="2.2" fill="#FFF4DC" stroke="#C98322" stroke-width="1.2"/>
+
+      <circle cx="118" cy="76" r="3.2" fill="#FFE680" stroke="#C98322" stroke-width="1.4"/>
+      <circle cx="117" cy="75" r="1" fill="#FFFFFF"/>
+      <circle cx="84" cy="58" r="2.1" fill="#FFF4DC" stroke="#C98322" stroke-width="1.2"/>
+      <circle cx="111" cy="39" r="2.2" fill="#FFF4DC" stroke="#C98322" stroke-width="1.2"/>
+      <circle cx="164" cy="49" r="2.4" fill="#FFE98A" stroke="#C98322" stroke-width="1.2"/>
+      <circle cx="43" cy="59" r="2.3" fill="#FFE98A" stroke="#C98322" stroke-width="1.2"/>
+
+      <circle cx="88" cy="77" r="1.7" fill="#A9652A" opacity="0.65"/>
+      <circle cx="129" cy="63" r="1.8" fill="#A9652A" opacity="0.6"/>
+      <circle cx="98" cy="49" r="1.5" fill="#D9984A" opacity="0.7"/>
+      <circle cx="145" cy="39" r="1.6" fill="#A9652A" opacity="0.55"/>
+    </g>
+    <ellipse cx="105" cy="58" rx="84" ry="38" fill="none" stroke="#3B2340" stroke-width="2.5"/>
+  </g>
+</svg><svg x="22" y="2" width="54" height="54" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="ui__clock-rim" x1="0.18" y1="0.12" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#D7F4E8"/>
+      <stop offset="48%" stop-color="#A9DCC8"/>
+      <stop offset="100%" stop-color="#6DB59D"/>
+    </linearGradient>
+    <linearGradient id="ui__clock-face" x1="0.2" y1="0.15" x2="0.85" y2="0.85">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#FFF4DC"/>
+      <stop offset="100%" stop-color="#EED7AC"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="25" fill="url(#ui__clock-rim)" stroke="#3B2340" stroke-width="3.5"/>
+  <circle cx="32" cy="32" r="19" fill="url(#ui__clock-face)" stroke="#3B2340" stroke-width="2.5"/>
+  <path d="M15 29 A17 17 0 0 1 45 20.5 A19 19 0 0 0 15 29 Z" fill="#E3BE86" opacity="0.38"/>
+  <line x1="32" y1="16.5" x2="32" y2="19.5" stroke="#3B2340" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="47.5" y1="32" x2="44.5" y2="32" stroke="#3B2340" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="32" y1="47.5" x2="32" y2="44.5" stroke="#3B2340" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="16.5" y1="32" x2="19.5" y2="32" stroke="#3B2340" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="32" y1="32" x2="32" y2="21.5" stroke="#3B2340" stroke-width="3.4" stroke-linecap="round"/>
+  <line x1="32" y1="32" x2="41.5" y2="35.8" stroke="#E4574A" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="3.4" fill="#FFD042" stroke="#3B2340" stroke-width="2.2"/>
+  <path d="M14.5 20.5 A21 21 0 0 1 28 11.4" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.92"/>
+  <circle cx="11.5" cy="25.5" r="1.8" fill="#FFFFFF" opacity="0.85"/>
+</svg></svg>

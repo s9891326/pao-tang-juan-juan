@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round"><path d="M37 4L11 36H27L21 60L54 24H36L47 4Z" fill="#FFD042" stroke="#3B2340" stroke-width="3.5" /><path d="M45 6L33 27H47L26 50L31 32H36L30 30Z" fill="#E5A51E" opacity=".7"/><path d="M37 4L11 36H27L21 60L54 24H36L47 4Z" fill="none" stroke="#3B2340" stroke-width="3.5" /><path d="M36 10L22 28" fill="none" stroke="#fff" stroke-width="3.5" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ui__bolt-gold" x1="0.2" y1="0.06" x2="0.85" y2="0.94">
+      <stop offset="0%" stop-color="#FFF8C4"/>
+      <stop offset="46%" stop-color="#FFD042"/>
+      <stop offset="100%" stop-color="#D98B26"/>
+    </linearGradient>
+  </defs>
+  <path d="M35.5 7.5 C38 7.5 39.6 10.1 38.5 12.3 L32.2 25.2 L46.2 25.2 C49.1 25.2 50.6 28.6 48.6 30.7 L26.8 55.2 C24.8 57.4 21.1 55.6 21.8 52.7 L26.4 36.2 L16.8 36.2 C14 36.2 12.5 32.9 14.3 30.8 L32.8 8.8 C33.5 8 34.5 7.5 35.5 7.5 Z" fill="url(#ui__bolt-gold)"/>
+  <path d="M48.6 30.7 L26.8 55.2 C24.8 57.4 21.1 55.6 21.8 52.7 L23.5 48.5 L41.5 29 L48.2 27.6 C49.3 28.4 49.5 29.7 48.6 30.7 Z" fill="#A9652A" opacity="0.34"/>
+  <path d="M35.5 7.5 C38 7.5 39.6 10.1 38.5 12.3 L32.2 25.2 L46.2 25.2 C49.1 25.2 50.6 28.6 48.6 30.7 L26.8 55.2 C24.8 57.4 21.1 55.6 21.8 52.7 L26.4 36.2 L16.8 36.2 C14 36.2 12.5 32.9 14.3 30.8 L32.8 8.8 C33.5 8 34.5 7.5 35.5 7.5 Z" fill="none" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M20.2 31.2 L32.2 16.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.95"/>
+  <circle cx="30" cy="41.8" r="1.8" fill="#FFFFFF" opacity="0.88"/>
+</svg>

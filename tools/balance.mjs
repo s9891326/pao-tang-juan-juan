@@ -9,8 +9,8 @@ export function simulate(day, ups, delay, seed) {
   while (!g.over && g.t < 300) { g.tick(0.05); if (g.t >= next) { const s = suggest(g); perform(g, s); next = g.t + delay * (s?.act === 'shave' ? 1.4 : 1); } }
   return g;
 }
-const ORDER = ['blade', 'board', 'fan', 'recipe', 'drink', 'stool', 'fryer', 'sign'];
-if (process.argv[1].endsWith('balance.mjs')) for (const delay of [0.45, 0.7, 1.0, 1.3]) {
+const ORDER = ['blade', 'board', 'recipe', 'tray', 'sign', 'fan', 'drink', 'radio', 'fryer', 'stool', 'flyer', 'glove', 'timer', 'charm'];
+if (process.argv[1].endsWith('balance.mjs')) for (const delay of [0.7, 0.95, 1.2, 1.5]) {
   const ups = {}; let coins = 0; const row = [];
   for (let d = 0; d < DAYS.length; d++) {
     const runs = Array.from({ length: 20 }, (_, s) => simulate(d, ups, delay, s * 77 + d));

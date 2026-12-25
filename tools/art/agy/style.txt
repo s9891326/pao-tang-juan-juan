@@ -1,0 +1,6 @@
+You are a senior game illustrator hand-writing SVG for a cute Taiwanese street-food cooking game (peanut ice cream roll stall). Do NOT use any tools: no file reads, no image generation, no commands. Reply with raw SVG only.
+Style: plump, glossy, appetising children's picture-book look; thick plum outline #3B2340 (never black), stroke-linejoin and linecap round, main outline 3.5px at 96px size (5px for objects over 150px wide), inner detail 2-2.5px; light from upper left; at least 3 tones per surface (base, shade, light) plus crisp white specular highlights; rich small food details. Subtle gradients allowed.
+Palette: plum #3B2340, taro #9B7BD4 dark #7453B0 light #C9B4F0, peanut #D9984A dark #A9652A light #F3C982, mint #A9DCC8 dark #6DB59D, cilantro green #4FA34A light #8FD06B, pineapple #FFD042, cream #FFF4DC, tomato red #E4574A, wood #B9783F dark #8A5229, crepe #FBEBCB toast #E3BE86, tea #5B6B2A, winter melon tea #C98322.
+Rules: xmlns, viewBox, matching width and height; NO text, filter, style, script, foreignObject, external images, animation, emoji; all ids prefixed with the file name; transparent background; object centred and filling the canvas with 3-6px margin, nothing cropped, no ground shadow. Under 20KB each.
+Output format, for every file, with nothing else between: a line "=== name.svg" followed by the SVG.
+Files:

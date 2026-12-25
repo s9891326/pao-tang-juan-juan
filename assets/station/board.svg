@@ -1,1 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="250" height="140" viewBox="0 0 250 140" stroke-linejoin="round" stroke-linecap="round"><defs><clipPath id="station-board-c"><rect x="6" y="6" width="238" height="116" rx="24" fill="#EBC187"/></clipPath></defs><rect x="5" y="14" width="240" height="121" rx="25" fill="#B9783F" stroke="#3B2340" stroke-width="5"/><path d="M24 128h202" fill="none" stroke="#8A5229" stroke-width="4"/><rect x="6" y="6" width="238" height="116" rx="24" fill="#EBC187"/><g clip-path="url(#station-board-c)"><rect x="6" y="44" width="238" height="38" fill="#F2CD97"/><path d="M17.7 17.9c40-1.3 115.1 4.8 175.1 0" fill="none" stroke="#D9A86A" stroke-width="1.9" opacity="0.8"/><path d="M23.1 28.9c40-3.2 95.9 2 155.9 0" fill="none" stroke="#D9A86A" stroke-width="1.5" opacity="0.8"/><path d="M37 41.9c40-4.6 120.1 2.6 180.1 0" fill="none" stroke="#D9A86A" stroke-width="2.1" opacity="0.8"/><path d="M45.6 52.1c40-4.3 92.3 3.7 152.3 0" fill="none" stroke="#D9A86A" stroke-width="1.4" opacity="0.8"/><path d="M29.7 66.5c40-4.1 137.8 3.1 197.8 0" fill="none" stroke="#D9A86A" stroke-width="2.1" opacity="0.8"/><path d="M32.2 75.6c40-1 119.8 1.1 179.8 0" fill="none" stroke="#D9A86A" stroke-width="1.9" opacity="0.8"/><path d="M42.5 90.5c40-4.2 106.6 3.9 166.6 0" fill="none" stroke="#D9A86A" stroke-width="2" opacity="0.8"/><path d="M32.4 99.3c40-4.4 105.8 3 165.8 0" fill="none" stroke="#D9A86A" stroke-width="1.9" opacity="0.8"/><path d="M41.1 113c40-4.4 114.8 4.3 174.8 0" fill="none" stroke="#D9A86A" stroke-width="1.8" opacity="0.8"/><ellipse cx="52" cy="96" rx="9" ry="3.4" fill="#D9A86A" stroke="#C28D50" stroke-width="2"/><path d="M150 40l26-5M162 100l30 4M92 55l18 2" fill="none" stroke="#FBE3B6" stroke-width="2"/></g><rect x="6" y="6" width="238" height="116" rx="24" fill="none" stroke="#3B2340" stroke-width="5"/><path d="M13 98v-68q1-17 19-17h178" fill="none" stroke="#FDEAC4" stroke-width="4"/><circle cx="224" cy="64" r="8" fill="#8A5229" stroke="#3B2340" stroke-width="3"/><path d="M218 63q6-7 12 0" fill="none" stroke="#5C3418" stroke-width="2"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 140" width="250" height="140">
+  <defs>
+    <linearGradient id="station__board-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D6A7"/>
+      <stop offset="48%" stop-color="#DFB67E"/>
+      <stop offset="100%" stop-color="#C99459"/>
+    </linearGradient>
+    <linearGradient id="station__board-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C28448"/>
+      <stop offset="55%" stop-color="#A86932"/>
+      <stop offset="100%" stop-color="#8A5229"/>
+    </linearGradient>
+    <linearGradient id="station__board-bevel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFF4DC" stop-opacity="0.78"/>
+      <stop offset="40%" stop-color="#FBEBCB" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#E3BE86" stop-opacity="0.22"/>
+    </linearGradient>
+    <clipPath id="station__board-clip">
+      <rect x="6" y="6" width="238" height="128" rx="18" ry="18"/>
+    </clipPath>
+    <clipPath id="station__board-face-clip">
+      <rect x="6" y="6" width="238" height="113" rx="17" ry="17"/>
+    </clipPath>
+  </defs>
+
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Base body -->
+    <rect x="6" y="6" width="238" height="128" rx="18" ry="18" fill="url(#station__board-side)"/>
+
+    <!-- Clipped wood surface and quiet front thickness -->
+    <g clip-path="url(#station__board-clip)">
+      <!-- Subtle vertical end-grain ticks on lower front rim -->
+      <path d="M26 118 L26 134 M52 118 L52 134 M88 119 L88 134 M124 118 L124 134 M160 119 L160 134 M192 118 L192 134 M222 118 L222 134"
+            fill="none" stroke="#7A4520" stroke-width="2" stroke-opacity="0.28"/>
+
+      <!-- Main top face -->
+      <rect x="6" y="6" width="238" height="113" rx="17" ry="17" fill="url(#station__board-top)"/>
+
+      <!-- Quiet wood plank tone bands -->
+      <g clip-path="url(#station__board-face-clip)">
+        <rect x="6" y="6" width="238" height="36" fill="#FFF4DC" fill-opacity="0.16"/>
+        <rect x="6" y="84" width="238" height="36" fill="#B9783F" fill-opacity="0.12"/>
+        <line x1="8" y1="42" x2="242" y2="42" stroke="#B9783F" stroke-width="2" stroke-opacity="0.14"/>
+        <line x1="8" y1="84" x2="242" y2="84" stroke="#8A5229" stroke-width="2" stroke-opacity="0.13"/>
+
+        <!-- Quiet sweeping grain lines -->
+        <path d="M4 22 C44 17, 74 25, 118 20 C162 15, 200 24, 246 19"
+              fill="none" stroke="#B9783F" stroke-width="2" stroke-opacity="0.22"/>
+        <path d="M4 33 C52 37, 94 29, 146 34 C188 38, 214 31, 246 33"
+              fill="none" stroke="#8A5229" stroke-width="1.8" stroke-opacity="0.15"/>
+        <path d="M4 54 C48 49, 98 57, 152 52 C192 48, 216 55, 246 52"
+              fill="none" stroke="#B9783F" stroke-width="2" stroke-opacity="0.18"/>
+        <path d="M4 69 C58 74, 110 65, 166 71 C202 74, 222 68, 246 70"
+              fill="none" stroke="#B9783F" stroke-width="1.8" stroke-opacity="0.16"/>
+        <path d="M4 96 C46 92, 92 100, 144 95 C186 91, 218 98, 246 95"
+              fill="none" stroke="#8A5229" stroke-width="2" stroke-opacity="0.18"/>
+        <path d="M4 109 C56 112, 108 106, 158 110 C196 113, 220 107, 246 109"
+              fill="none" stroke="#8A5229" stroke-width="1.8" stroke-opacity="0.16"/>
+
+        <!-- Quiet pale light-grain streaks -->
+        <path d="M20 26 C64 22, 104 28, 154 24" fill="none" stroke="#FFF4DC" stroke-width="2" stroke-opacity="0.28"/>
+        <path d="M12 61 C66 57, 128 64, 186 59" fill="none" stroke="#FFF4DC" stroke-width="2" stroke-opacity="0.2"/>
+        <path d="M36 102 C82 99, 134 104, 198 100" fill="none" stroke="#FFF4DC" stroke-width="1.8" stroke-opacity="0.18"/>
+
+        <!-- Two small quiet wood knots tucked near corners -->
+        <ellipse cx="32" cy="27" rx="7.5" ry="2.8" fill="#B9783F" fill-opacity="0.18"/>
+        <ellipse cx="32" cy="27" rx="3.8" ry="1.4" fill="#8A5229" fill-opacity="0.2"/>
+        <ellipse cx="220" cy="96" rx="8" ry="2.8" fill="#8A5229" fill-opacity="0.18"/>
+        <ellipse cx="220" cy="96" rx="4" ry="1.3" fill="#8A5229" fill-opacity="0.22"/>
+
+        <!-- Soft upper-left face sheen -->
+        <path d="M14 26 Q14 13 28 13 L118 13 C86 24, 52 38, 14 58 Z" fill="#FFF4DC" fill-opacity="0.2"/>
+      </g>
+
+      <!-- Warm chamfer highlight along front lip -->
+      <path d="M11 106 Q11 116.5 23 116.5 L227 116.5 Q239 116.5 239 106"
+            fill="none" stroke="url(#station__board-bevel)" stroke-width="3.2"/>
+
+      <!-- Inner bevel divider separating top face from thick front edge -->
+      <path d="M7.5 104 Q7.5 119 23 119 L227 119 Q242.5 119 242.5 104"
+            fill="none" stroke="#3B2340" stroke-width="2.5" stroke-opacity="0.58"/>
+
+      <!-- Upper-left glossy specular highlights -->
+      <path d="M24 12 L74 12" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-opacity="0.72"/>
+      <circle cx="84" cy="12" r="1.9" fill="#FFFFFF" fill-opacity="0.72"/>
+      <path d="M12 24 L12 40" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-opacity="0.55"/>
+
+      <!-- Soft inner shade along bottom edge of thickness -->
+      <path d="M16 129.5 L234 129.5" fill="none" stroke="#6E3D1C" stroke-width="2.5" stroke-opacity="0.35"/>
+    </g>
+
+    <!-- Main thick plum outline -->
+    <rect x="6" y="6" width="238" height="128" rx="18" ry="18"
+          fill="none" stroke="#3B2340" stroke-width="5"/>
+  </g>
+</svg>

@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linejoin="round" stroke-linecap="round"><path d="M18 13H8C6 27 13 34 23 34M46 13H56C58 27 51 34 41 34" fill="none" stroke="#3B2340" stroke-width="10" /><path d="M18 13H8C6 27 13 34 23 34M46 13H56C58 27 51 34 41 34" fill="none" stroke="#FFD042" stroke-width="4" /><rect x="27" y="36" width="10" height="14" rx="2" fill="#E5A51E" stroke="#3B2340" stroke-width="3.5" /><path d="M15 6H49V20C49 34 41 42 32 42C23 42 15 34 15 20Z" fill="#FFD042" stroke="#3B2340" stroke-width="3.5" /><path d="M40 8H47V20C47 31 41 39 34 40C40 32 41 22 40 8Z" fill="#E5A51E" /><rect x="17" y="48" width="30" height="12" rx="3" fill="#B9783F" stroke="#3B2340" stroke-width="3.5" /><rect x="25" y="51" width="14" height="5" rx="2" fill="#FFE88F" /><path d="M30 12.5L32.6 17.42L38.08 18.37L34.2 22.37L35 27.88L30 25.42L25 27.88L25.8 22.37L21.92 18.37L27.4 17.42Z" fill="#FFF4DC" stroke="#3B2340" stroke-width="2" /><path d="M20 11V20" fill="none" stroke="#fff" stroke-width="3" /></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="ui__trophy-gold" x1="0.18" y1="0.08" x2="0.88" y2="0.9">
+      <stop offset="0%" stop-color="#FFF2A8"/>
+      <stop offset="48%" stop-color="#FFD042"/>
+      <stop offset="100%" stop-color="#C98322"/>
+    </linearGradient>
+    <linearGradient id="ui__trophy-base" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#D9984A"/>
+      <stop offset="55%" stop-color="#B9783F"/>
+      <stop offset="100%" stop-color="#8A5229"/>
+    </linearGradient>
+  </defs>
+  <path d="M19 16 C10.5 16 8.5 21 9 25.5 C9.6 31 14 34 20.5 34.5" fill="none" stroke="#3B2340" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M19 16 C10.5 16 8.5 21 9 25.5 C9.6 31 14 34 20.5 34.5" fill="none" stroke="#FFD042" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 16 C53.5 16 55.5 21 55 25.5 C54.4 31 50 34 43.5 34.5" fill="none" stroke="#3B2340" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M45 16 C53.5 16 55.5 21 55 25.5 C54.4 31 50 34 43.5 34.5" fill="none" stroke="#E5A931" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.5 36.5 L36.5 36.5 L36 47 L28 47 Z" fill="url(#ui__trophy-gold)" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round"/>
+  <rect x="20" y="46.5" width="24" height="9" rx="4" fill="url(#ui__trophy-base)" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round"/>
+  <line x1="25" y1="49.8" x2="33" y2="49.8" stroke="#F3C982" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  <path d="M16 11 C16 9.5 17.2 8.5 18.8 8.5 L45.2 8.5 C46.8 8.5 48 9.5 48 11 L47.2 22 C46.4 32 40.5 39 32 39 C23.5 39 17.6 32 16.8 22 Z" fill="url(#ui__trophy-gold)"/>
+  <path d="M47.2 22 C46.4 32 40.5 39 32 39 C37.2 38 41.2 31.2 42 21.5 L42.5 8.5 L45.2 8.5 C46.8 8.5 48 9.5 48 11 Z" fill="#B56C1E" opacity="0.35"/>
+  <path d="M16 11 C16 9.5 17.2 8.5 18.8 8.5 L45.2 8.5 C46.8 8.5 48 9.5 48 11 L47.2 22 C46.4 32 40.5 39 32 39 C23.5 39 17.6 32 16.8 22 Z" fill="none" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M21.8 14.5 L22.2 22 C22.5 26 23.8 29.2 25.8 31.4" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>
+  <path d="M32 16.8 L33.7 20.5 L37.7 21 L34.7 23.8 L35.5 27.8 L32 25.8 L28.5 27.8 L29.3 23.8 L26.3 21 L30.3 20.5 Z" fill="#FFF8DC" stroke="#A9652A" stroke-width="1.4" stroke-linejoin="round"/>
+</svg>
