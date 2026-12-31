@@ -35,8 +35,8 @@ export const DAYS = [
   { name: '廟會之夜', unlock: [], note: '撐過今晚，你就是老街第一捲。' },
 ].map((d, i) => ({
   ...d, dur: 100,
-  gap: Math.max(3.6, 5.6 - i * 0.16),
-  patience: Math.max(46, 62 - i * 1.1),
+  gap: Math.max(3.6, 8.5 - i * 0.45),
+  patience: Math.max(58, 74 - i * 1.6),
   goal: GOALS[i],
 }));
 export const unlockedAt = (day) => new Set(DAYS.slice(0, day + 1).flatMap((d) => d.unlock));
@@ -63,7 +63,7 @@ export const config = (u = {}) => {
     stroke: [230, 180, 145, 115, 92, 72][l('blade')], powderCap: 8 + 2 * l('tray'), boards: 1 + l('board'), fastAt: 0.72 - 0.07 * l('glove'), fastPay: 10 + 5 * l('glove'),
     fry: [2, 3, 4, 4][l('fryer')], fryTime: [6, 5, 4, 3][l('fryer')], burn: 7 + 3 * l('timer'),
     pour: [2.2, 1.8, 1.5, 1.2, 0.9][l('drink')],
-    patience: 1 + 0.1 * l('fan') + 0.06 * l('stool'), queue: 4 + l('stool'), flow: 1 - 0.1 * l('flyer'), seats: 4,
+    patience: 1 + 0.1 * l('fan') + 0.06 * l('stool'), queue: 4 + l('stool'), flow: 1 - 0.1 * l('flyer'), seats: 5,
     price: 6 * l('recipe'), tip: 1 + 0.3 * l('sign'), combo: 2 + l('radio'), catGap: 1 + 0.35 * l('charm'), catPay: 15 + 10 * l('charm'),
   };
 };

@@ -82,19 +82,19 @@ kbd{font:700 12px/1 ui-monospace,Consolas,monospace;border:2px solid var(--ink);
 .hot{color:#FFB3A8}.combo{color:var(--pine);font-size:30px}.hearts .gone{filter:grayscale(1) opacity(.35)}
 .rivals{display:flex;gap:8px;flex:1;min-width:0;justify-content:flex-end}.rv{display:flex;align-items:center;gap:6px;background:#ffffff22;border-radius:12px;padding:2px 10px 2px 3px;min-width:0}.rv .face{width:46px;height:46px}.rv div{min-width:0}.rv em{display:block;font-style:normal;font-size:16px;overflow:hidden;text-overflow:ellipsis;max-width:92px;line-height:1.15}.rv b{font-size:23px;line-height:1;font-weight:400}.rv.me{background:var(--taro-d)}.rv.fin{box-shadow:0 0 0 3px var(--pine)}
 .seats{position:absolute;left:10px;right:10px;top:62px;height:344px;display:flex;justify-content:space-around}
-.seat{position:relative;width:310px;height:100%;cursor:pointer}.seat[data-s=none] .bubble,.seat[data-s=none] .pat,.seat[data-s=in] .bubble,.seat[data-s=in] .pat,.seat[data-s=happy] .bubble,.seat[data-s=happy] .pat,.seat[data-s=mad] .bubble,.seat[data-s=mad] .pat,.seat[data-s=flee] .pat{display:none}
-.who{position:absolute;left:0;bottom:0;width:190px;height:247px;overflow:hidden}.who .in{height:100%}.who img{width:100%}
+.seat{position:relative;width:250px;height:100%;cursor:pointer}.seat[data-s=none] .bubble,.seat[data-s=none] .pat,.seat[data-s=in] .bubble,.seat[data-s=in] .pat,.seat[data-s=happy] .bubble,.seat[data-s=happy] .pat,.seat[data-s=mad] .bubble,.seat[data-s=mad] .pat,.seat[data-s=flee] .pat{display:none}
+.who{position:absolute;left:0;bottom:0;width:150px;height:195px;overflow:hidden}.who .in{height:100%}.who img{width:100%}
 .seat[data-s=in] .in{animation:arrive .42s ease-out}.seat[data-s=happy] .in{animation:hop .4s 2}.seat[data-s=mad] .in{animation:shake .3s 2}.seat[data-s=flee] .in{animation:flee 2.4s linear}
 @keyframes arrive{from{transform:translateY(100%)}}@keyframes hop{50%{transform:translateY(-16px)}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}@keyframes flee{0%,20%{transform:none}40%{transform:translateX(14px)}100%{transform:translateX(120%)}}
-.bubble{position:absolute;right:0;top:12px;width:158px;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:7px;animation:pop .2s}
+.bubble{position:absolute;right:0;top:12px;width:136px;background:#fff;border:4px solid var(--ink);border-radius:20px;padding:7px;animation:pop .2s}
 .bubble::after{content:"";position:absolute;left:-12px;bottom:26px;width:18px;height:18px;background:#fff;border:solid var(--ink);border-width:0 0 4px 4px;transform:rotate(45deg)}
 .rec{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.oi{position:relative;display:block}.oi img{width:100%}.oi b{position:absolute;right:-3px;bottom:-3px;font-size:19px;font-weight:400;background:var(--ink);color:#fff;border-radius:8px;padding:0 5px;line-height:1.2}
 .sides{display:flex;gap:8px;justify-content:center;border-top:3px dashed #3b234055;margin-top:5px;padding-top:5px}.side{width:58px}
 .done{position:relative}.rec.done,.oi.done img{opacity:.22}.oi.done::after{content:"";position:absolute;left:34%;top:12%;width:26%;height:52%;border:solid var(--green);border-width:0 8px 8px 0;transform:rotate(42deg)}
 .run{background:var(--red);color:#fff;border-radius:12px;padding:12px 4px;text-align:center;font-size:25px}
-.pat{position:absolute;right:0;bottom:16px;width:116px;height:20px;border:4px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}.pat i{display:block;height:100%;background:var(--green);transform-origin:0 0}.pat i[data-l=b]{background:#F5A623}.pat i[data-l=c]{background:var(--red)}
+.pat{position:absolute;right:0;bottom:16px;width:100px;height:20px;border:4px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}.pat i{display:block;height:100%;background:var(--green);transform-origin:0 0}.pat i[data-l=b]{background:#F5A623}.pat i[data-l=c]{background:var(--red)}
 .seat.over .who{filter:drop-shadow(0 0 10px #fff) drop-shadow(0 0 5px var(--pine))}
-.fx{position:absolute;left:0;top:70px;width:190px;pointer-events:none;z-index:4}.float{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:36px;color:var(--pine);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-align:center;animation:up 1.2s forwards}.float small{display:block;font-size:22px}.float.bad{color:#FF9E92}.float.name{color:#fff;font-size:28px}
+.fx{position:absolute;left:0;top:120px;width:150px;pointer-events:none;z-index:4}.float{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:36px;color:var(--pine);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-align:center;animation:up 1.2s forwards}.float small{display:block;font-size:22px}.float.bad{color:#FF9E92}.float.name{color:#fff;font-size:28px}
 @keyframes up{to{transform:translate(-50%,-60px);opacity:0}70%{opacity:1}}
 .cat{position:absolute;width:0;height:0;z-index:8;visibility:hidden}.cat.on{visibility:visible}.catpic{position:absolute;left:-125px;top:-92px;width:250px;cursor:pointer;animation:catin .45s ease-out}.cat:not(.on) .catpic{animation:none}.catpic img,.catrun img{width:100%}.catpic.hit{animation:cathit .22s}
 @keyframes catin{from{transform:translate(500px,-160px) rotate(25deg)}60%{transform:translate(0,-60px)}}@keyframes cathit{30%{transform:translate(16px,-26px) rotate(9deg) scale(1.08)}65%{transform:translate(-12px,0) rotate(-6deg)}}
@@ -141,8 +141,8 @@ kbd{font:700 12px/1 ui-monospace,Consolas,monospace;border:2px solid var(--ink);
 .oi .plus{position:absolute;width:56%!important;right:-9px;top:-5px}
 
 /* 直式 */
-.tall .seats{left:0;right:0;height:424px;top:62px}.tall .seat{width:178px}.pk.tall .seat,.tall .seats:not(:has(.seat:nth-child(4))) .seat{width:234px}
-.tall .who{left:50%;margin-left:-84px;width:168px;height:218px}.tall .bubble{left:3px;right:3px;top:6px;width:auto}.tall .bubble::after{left:calc(50% - 9px);bottom:-12px;border-width:0 4px 4px 0}
+.tall .seats{left:0;right:0;height:424px;top:62px}.tall .seat{width:142px}.pk.tall .seat,.tall .seats:not(:has(.seat:nth-child(4))) .seat{width:234px}
+.tall .who{left:50%;margin-left:-70px;width:140px;height:182px}.tall .bubble{left:3px;right:3px;top:6px;width:auto}.tall .bubble::after{left:calc(50% - 9px);bottom:-12px;border-width:0 4px 4px 0}
 .tall .seats:not(:has(.seat:nth-child(4))) .bubble{left:32px;right:32px}
 .tall .pat{left:16%;right:16%;width:auto;bottom:4px}.tall .fx{width:100%;top:170px}
 .tall .prep{left:9px;top:498px;transform:scale(1.35);transform-origin:0 0}.tall .block{left:4px;top:938px}.tall .fry{left:288px;top:938px}.tall .drk{left:504px;top:938px}

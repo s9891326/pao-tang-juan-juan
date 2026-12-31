@@ -78,7 +78,7 @@ test('每一級升級都有差別，舊存檔的等級也能用', () => {
   for (const [k, u] of Object.entries(UPGRADES)) for (let i = 1; i <= u.cost.length; i++) assert.notDeepEqual(config({ [k]: i }), config({ [k]: i - 1 }), `${k} ${i}`);
   assert.deepEqual(config({ blade: 99 }), config({ blade: 5 }));
 });
-test('四個座位坐滿後，其他人會排隊', () => {
+test('五個座位坐滿後，其他人會排隊', () => {
   const g = mk({ gap: 2, patience: 999 }); while (g.t < 40) g.tick(0.05);
   assert.ok(g.seats.every(Boolean)); assert.equal(g.queue.length, g.cfg.queue);
 });

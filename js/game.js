@@ -103,6 +103,9 @@ export class Game {
     }
   }
   fryState(f) { return f.t < this.cfg.fryTime ? 'raw' : f.t < this.cfg.fryTime + this.cfg.burn ? 'done' : 'burnt'; }
+  // 前幾天開店和人潮都緩一點，天數愈後面愈急
+  get openGap() { return this.mode === 'day' ? Math.max(1.6, this.gap - 3.5) : 1.6; }
+  get rushGap() { return this.mode === 'day' ? Math.max(0.35, 0.7 - this.level * 0.035) : 0.35; }
   get ramp() { return this.mode === 'endless' ? Math.min(1, this.t / 300) : 0; }
 
   tickCustomer(c, i, dt) {
@@ -130,7 +133,7 @@ export class Game {
     const more = !this.closing && !(this.mode === 'race' && this.nextN >= this.target);
     if (more && this.spawnIn <= 0 && (this.pk ? free >= 0 && !this.queue.length : this.queue.length < this.cfg.queue)) {
       this.queue.push(makeOrder(this.seed, this.nextN++, { menu: this.menu, level: this.level + this.ramp * 8, starRate: this.starRate }));
-      this.spawnIn = this.pk ? 0.25 : this.nextN < 3 ? 1.6 : this.gap * this.cfg.flow * (this.rushLeft > 0 ? 0.35 : 1) * (1 - this.ramp * 0.45) * (0.75 + this.rand() * 0.5);
+      this.spawnIn = this.pk ? 0.25 : this.nextN < 3 ? this.openGap : this.gap * this.cfg.flow * (this.rushLeft > 0 ? this.rushGap : 1) * (1 - this.ramp * 0.45) * (0.75 + this.rand() * 0.5);
     }
     if (free < 0 || !this.queue.length || this.seatIn > 0) return;
     const o = this.queue.shift();
