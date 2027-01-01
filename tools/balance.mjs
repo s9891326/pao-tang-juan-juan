@@ -1,10 +1,12 @@
 // 用機器人跑每一天，看目標訂得合不合理。node tools/balance.mjs
-import { DAYS, UPGRADES, config, unlockedAt } from '../js/data.js';
+import { CHALLENGES, DAYS, UPGRADES, challengeOptions, dayOptions } from '../js/data.js';
 import { Game, suggest, perform } from '../js/game.js';
 
 export function simulate(day, ups, delay, seed) {
-  const D = DAYS[day];
-  const g = new Game({ mode: 'day', seed, menu: unlockedAt(day), cfg: config(ups), dur: D.dur, gap: D.gap, patience: D.patience, level: day, starRate: D.star ?? 0.1 });
+  return play(new Game({ ...dayOptions(day, ups), seed }), delay);
+}
+export const challenge = (c, delay, seed) => play(new Game({ ...challengeOptions(c), seed }), delay);
+function play(g, delay) {
   let next = 0.5;
   while (!g.over && g.t < 300) { g.tick(0.05); if (g.t >= next) { const s = suggest(g); perform(g, s); next = g.t + delay * (s?.act === 'shave' ? 1.4 : 1); } }
   return g;
@@ -22,3 +24,4 @@ if (process.argv[1].endsWith('balance.mjs')) for (const delay of [0.7, 0.95, 1.2
   }
   console.log(`動作間隔 ${delay}s:`, row.join(' '));
 }
+if (process.argv[1].endsWith('balance.mjs')) for (const c of CHALLENGES) console.log(c.name, [0.7, 0.95, 1.2, 1.5].map((d) => `${d}s 過關 ${Array.from({ length: 20 }, (_, s) => challenge(c, d, s * 91 + 3).won).filter(Boolean).length}/20`).join('  '));

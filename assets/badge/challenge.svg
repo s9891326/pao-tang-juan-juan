@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" stroke-linejoin="round" stroke-linecap="round"><path d="M56.17 9.56Q64 0.5 71.83 9.56Q81.89 3.07 86.85 13.97Q98.33 10.58 100.02 22.43Q111.99 22.42 110.27 34.26Q121.76 37.62 116.77 48.5Q126.85 54.96 119 64Q126.85 73.04 116.77 79.5Q121.76 90.38 110.27 93.74Q111.99 105.58 100.02 105.57Q98.33 117.42 86.85 114.03Q81.89 124.93 71.83 118.44Q64 127.5 56.17 118.44Q46.11 124.93 41.15 114.03Q29.67 117.42 27.98 105.57Q16.01 105.58 17.73 93.74Q6.24 90.38 11.23 79.5Q1.15 73.04 9 64Q1.15 54.96 11.23 48.5Q6.24 37.62 17.73 34.26Q16.01 22.42 27.98 22.43Q29.67 10.58 41.15 13.97Q46.11 3.07 56.17 9.56Z" fill="#D08A52" stroke="#3B2340" stroke-width="4.5" /><circle cx="64" cy="64" r="50" fill="#A5643A" /><circle cx="64" cy="64" r="46" fill="#EDB98A" stroke="#3B2340" stroke-width="2.5" /><path d="M24 56A41 41 0 0 1 56 24" fill="none" stroke="#fff" stroke-width="4" opacity=".75"/><path d="M16 44A52 52 0 0 1 30 27" fill="none" stroke="#fff" stroke-width="3" opacity=".6"/><g transform="translate(64 62) rotate(-28) scale(0.662) translate(-65 -40)">
+  <defs>
+    <linearGradient id="x2-station__planer-wood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D99B5E"/>
+      <stop offset="35%" stop-color="#B9783F"/>
+      <stop offset="100%" stop-color="#8A5229"/>
+    </linearGradient>
+    <linearGradient id="x2-station__planer-blade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F3F8FC"/>
+      <stop offset="48%" stop-color="#C2D5E0"/>
+      <stop offset="100%" stop-color="#839BA9"/>
+    </linearGradient>
+    <linearGradient id="x2-station__planer-wedge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E3AC72"/>
+      <stop offset="55%" stop-color="#C28144"/>
+      <stop offset="100%" stop-color="#8A5229"/>
+    </linearGradient>
+    <clipPath id="x2-station__planer-bodyClip">
+      <path d="M12 41 C12 37.5 14.5 35 18 35 L112 35 C115.5 35 118 37.5 118 41 L118 61 C118 64.5 115.5 67 112 67 L18 67 C14.5 67 12 64.5 12 61 Z"/>
+    </clipPath>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Steel blade sticking up (upper right) and protruding down to touch y=76 -->
+    <path d="M84 7.5 L98.5 13 L61 74.25 L52 74.25 L50 67 Z" fill="url(#x2-station__planer-blade)"/>
+    <path d="M86 11 L93 13.5 L61 66 L54 66 Z" fill="#FFFFFF" opacity="0.45"/>
+    <path d="M53 69.5 L59 69.5 L56.5 73.5 L52.2 73.5 Z" fill="#FFFFFF" opacity="0.72"/>
+    <path d="M84 7.5 L98.5 13 L61 74.25 L52 74.25 L50 67 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Wooden wedge in front of blade -->
+    <path d="M64 17.5 L83 19 L71 42 L53 40 Z" fill="url(#x2-station__planer-wedge)" stroke="#3B2340" stroke-width="3.5"/>
+    <path d="M67 21 L76 21.5 L68 36" fill="none" stroke="#F8D8B0" stroke-width="2" opacity="0.7"/>
+
+    <!-- Rear small wooden grip handle horn on right -->
+    <path d="M100 35 C100 28 106 25 112 28 C116 30 117 34 117 37 Z" fill="#B9783F" stroke="#3B2340" stroke-width="3.5"/>
+    <path d="M104 31 C106 29 109 29 111 30.5" fill="none" stroke="#F3C982" stroke-width="1.8" opacity="0.7"/>
+
+    <!-- Wooden plane body (side view) -->
+    <path d="M12 41 C12 37.5 14.5 35 18 35 L112 35 C115.5 35 118 37.5 118 41 L118 61 C118 64.5 115.5 67 112 67 L18 67 C14.5 67 12 64.5 12 61 Z" fill="url(#x2-station__planer-wood)"/>
+    <g clip-path="url(#x2-station__planer-bodyClip)">
+      <!-- Top chamfer light strip -->
+      <rect x="11" y="34" width="108" height="7" fill="#EBB67C" opacity="0.7"/>
+      <!-- Bottom sole dark strip -->
+      <rect x="11" y="61" width="108" height="7" fill="#703F1C" opacity="0.6"/>
+      <!-- Curved wood grain lines -->
+      <path d="M14 48 C30 45 48 51 64 47 C82 43 98 49 116 46" fill="none" stroke="#8A5229" stroke-width="2.1" opacity="0.65"/>
+      <path d="M16 56 C36 59 54 53 74 57 C90 60 104 55 116 57" fill="none" stroke="#7A451F" stroke-width="1.9" opacity="0.55"/>
+      <path d="M22 44 C38 42 54 45 68 43" fill="none" stroke="#F8D8B0" stroke-width="1.8" opacity="0.5"/>
+      <!-- Crisp upper-left specular highlight -->
+      <path d="M18 39 L48 39" fill="none" stroke="#FFFFFF" stroke-width="2.8" opacity="0.78"/>
+      <circle cx="55" cy="39" r="1.5" fill="#FFFFFF" opacity="0.78"/>
+    </g>
+    <!-- Body outer outline -->
+    <path d="M12 41 C12 37.5 14.5 35 18 35 L112 35 C115.5 35 118 37.5 118 41 L118 61 C118 64.5 115.5 67 112 67 L18 67 C14.5 67 12 64.5 12 61 Z" fill="none" stroke="#3B2340" stroke-width="3.5"/>
+
+    <!-- Side throat / blade-lock peg detail -->
+    <line x1="60" y1="35" x2="54" y2="54" stroke="#3B2340" stroke-width="2.4" opacity="0.65"/>
+    <circle cx="67" cy="49" r="4.2" fill="#8A5229" stroke="#3B2340" stroke-width="2.2"/>
+    <circle cx="66" cy="48" r="1.4" fill="#F3C982" opacity="0.8"/>
+
+    <!-- Brass front button knob accent -->
+    <circle cx="29" cy="51" r="2.8" fill="#F3C982" stroke="#3B2340" stroke-width="2"/>
+  </g>
+</g><g transform="translate(90 88) rotate(0) scale(0.531) translate(-32 -32)">
+  <defs>
+    <linearGradient id="x3-ui__star-gold" x1="0.2" y1="0.08" x2="0.82" y2="0.92">
+      <stop offset="0%" stop-color="#FFF4B0"/>
+      <stop offset="48%" stop-color="#FFD042"/>
+      <stop offset="100%" stop-color="#D98B26"/>
+    </linearGradient>
+    <linearGradient id="x3-ui__star-shade" x1="0.2" y1="0.2" x2="0.9" y2="0.9">
+      <stop offset="0%" stop-color="#D9984A" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#A9652A" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <path d="M29.4 10.6 C30.5 8.1 33.5 8.1 34.6 10.6 L39.2 20.9 C39.7 21.9 40.6 22.6 41.7 22.8 L52.9 24.1 C55.6 24.4 56.7 27.7 54.6 29.5 L46.2 37.1 C45.4 37.8 45 38.9 45.2 40 L47.5 51.1 C48 53.7 45.2 55.8 42.9 54.5 L33.3 48.9 C32.5 48.4 31.5 48.4 30.7 48.9 L21.1 54.5 C18.8 55.8 16 53.7 16.5 51.1 L18.8 40 C19 38.9 18.6 37.8 17.8 37.1 L9.4 29.5 C7.3 27.7 8.4 24.4 11.1 24.1 L22.3 22.8 C23.4 22.6 24.3 21.9 24.8 20.9 Z" fill="url(#x3-ui__star-gold)"/>
+  <path d="M32 33 L54.6 29.5 L46.2 37.1 C45.4 37.8 45 38.9 45.2 40 L47.5 51.1 C48 53.7 45.2 55.8 42.9 54.5 L33.3 48.9 C32.5 48.4 31.5 48.4 30.7 48.9 L21.1 54.5 Z" fill="url(#x3-ui__star-shade)"/>
+  <path d="M29.4 10.6 C30.5 8.1 33.5 8.1 34.6 10.6 L27 25.5 C26.2 27 24.8 28 23.1 28.2 L10.2 29.5 C8.1 27.6 8.8 24.4 11.1 24.1 L22.3 22.8 C23.4 22.6 24.3 21.9 24.8 20.9 Z" fill="#FFF8DC" opacity="0.55"/>
+  <path d="M29.4 10.6 C30.5 8.1 33.5 8.1 34.6 10.6 L39.2 20.9 C39.7 21.9 40.6 22.6 41.7 22.8 L52.9 24.1 C55.6 24.4 56.7 27.7 54.6 29.5 L46.2 37.1 C45.4 37.8 45 38.9 45.2 40 L47.5 51.1 C48 53.7 45.2 55.8 42.9 54.5 L33.3 48.9 C32.5 48.4 31.5 48.4 30.7 48.9 L21.1 54.5 C18.8 55.8 16 53.7 16.5 51.1 L18.8 40 C19 38.9 18.6 37.8 17.8 37.1 L9.4 29.5 C7.3 27.7 8.4 24.4 11.1 24.1 L22.3 22.8 C23.4 22.6 24.3 21.9 24.8 20.9 Z" fill="none" stroke="#3B2340" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M27.8 19.8 L31.2 12.8" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.95"/>
+  <path d="M14.2 27.8 L20.8 27" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="24.5" cy="24.8" r="1.7" fill="#FFFFFF" opacity="0.9"/>
+</g></svg>

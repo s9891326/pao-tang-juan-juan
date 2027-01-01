@@ -11,7 +11,7 @@ const emptyBoard = () => ({ skin: false, powder: 0, scoops: [], cilantro: false,
 export const recipeKey = (r) => [r.powder, [...r.scoops].sort().join('+'), +!!r.cilantro, +!!r.mochi, +!!r.milk].join('|');
 
 /** 第 n 位客人與他的餐點。只由種子和編號決定，所以對戰時每個人拿到同一串。 */
-export function makeOrder(seed, n, { menu, level = 0, starRate = 0.1, thiefRate = 0.08 }) {
+export function makeOrder(seed, n, { menu, level = 0, starRate = 0.1, thiefRate = 0.08, manyRate = null }) {
   const r = rng((seed ^ Math.imul(n + 1, 0x9E3779B1)) | 0);
   const pick = (a) => a[Math.floor(r() * a.length)];
   const flavours = SCOOPS.filter((s) => menu.has(s));
@@ -20,7 +20,7 @@ export function makeOrder(seed, n, { menu, level = 0, starRate = 0.1, thiefRate 
   if (menu.has('mochi') && r() < 0.35) roll.mochi = true;
   if (menu.has('milk') && r() < 0.35 && !(count === 3 && roll.mochi)) roll.milk = true;
   // 一次買好幾捲一樣的：第 6 天起兩捲，第 12 天起偶爾三捲
-  const many = level >= 5 && r() < 0.16 + level * 0.012 ? (level >= 11 && r() < 0.3 ? 3 : 2) : 1;
+  const many = level >= 5 && r() < (manyRate ?? 0.16 + level * 0.012) ? (level >= 11 && r() < 0.3 ? 3 : 2) : 1;
   const items = Array.from({ length: many }, () => ({ ...roll, scoops: [...roll.scoops] }));
   if (menu.has('balls') && r() < 0.42) items.push({ type: 'balls', plum: menu.has('plum') && r() < 0.5 });
   const drinks = [...DRINKS, 'mix'].filter((d) => menu.has(d));
@@ -58,13 +58,15 @@ export function rollQuality(it, b) {
 
 export class Game {
   /** mode: day | endless | race（先做完 target 份）| timed（dur 秒內賺最多） */
-  constructor({ mode = 'day', seed = 1, menu, cfg, dur = 90, gap = 8, patience = 40, level = 0, target = 0, starRate = 0.1, emit = () => {} }) {
-    Object.assign(this, { mode, seed, menu, cfg, dur, gap, basePatience: patience, level, target, starRate, emit });
+  constructor({ mode = 'day', seed = 1, menu, cfg, dur = 90, gap = 8, patience = 40, level = 0, target = 0, starRate = 0.1, thiefRate = 0.08, manyRate = null, rushes = 1, challenge = null, emit = () => {} }) {
+    Object.assign(this, { mode, seed, menu, cfg, dur, gap, basePatience: patience, level, target, starRate, thiefRate, manyRate, challenge, emit });
+    this.shooed = 0; this.caughtN = 0; this.fastN = 0; this.won = false;
     this.pk = mode === 'race' || mode === 'timed';
     this.rand = rng(seed ^ 0x5bd1e995);
     this.t = 0; this.over = false; this.closing = false;
     this.seats = Array(cfg.seats).fill(null);
-    this.queue = []; this.seatIn = 0; this.rushLeft = 0; this.rushAt = mode === 'endless' ? 45 : dur * 0.38;
+    this.queue = []; this.seatIn = 0; this.rushLeft = 0; this.rushEvery = mode === 'endless' ? 60 : rushes > 1 ? dur * 0.8 / rushes : 1e9;
+    this.rushAt = mode === 'endless' ? 45 : rushes > 1 ? dur * 0.12 : dur * 0.38;
     this.nextN = 0; this.spawnIn = this.pk ? 0 : 0.6;
     this.powder = this.pk ? 3 : 0; this.acc = 0; this.block = 1; this.reload = 0;
     this.boards = Array.from({ length: cfg.boards }, emptyBoard); this.active = 0;
@@ -94,6 +96,11 @@ export class Game {
     });
     this.seats.forEach((c, i) => c && this.tickCustomer(c, i, dt));
     if (this.over) return;
+    if (this.challenge) {
+      if (this.challenge.breaks?.(this)) return this.end();
+      if (this.challenge.count(this) >= this.challenge.need) { this.won = true; return this.end(); }
+      if (this.t >= this.dur) return this.end();
+    }
     this.spawn(dt);
     this.tickCat(dt);
     if (this.mode === 'timed' && this.t >= this.dur) return this.end();
@@ -125,14 +132,14 @@ export class Game {
     // 人潮：第二天起每天一波，無限模式每分鐘一波
     if (!this.pk && (this.level > 0 || this.mode === 'endless')) {
       if (this.rushLeft > 0) this.rushLeft -= dt;
-      else if (!this.closing && this.t >= this.rushAt) { this.rushLeft = 14; this.rushAt += this.mode === 'endless' ? 60 : 1e9; this.spawnIn = 0; this.emit('rush'); }
+      else if (!this.closing && this.t >= this.rushAt) { this.rushLeft = 14; this.rushAt += this.rushEvery; this.spawnIn = 0; this.emit('rush'); }
     }
     this.spawnIn -= dt; this.seatIn -= dt;
     const free = this.seats.indexOf(null);
     if (!this.pk && !this.queue.length && this.seats.every((c) => !c)) this.spawnIn = Math.min(this.spawnIn, 0.8);
     const more = !this.closing && !(this.mode === 'race' && this.nextN >= this.target);
     if (more && this.spawnIn <= 0 && (this.pk ? free >= 0 && !this.queue.length : this.queue.length < this.cfg.queue)) {
-      this.queue.push(makeOrder(this.seed, this.nextN++, { menu: this.menu, level: this.level + this.ramp * 8, starRate: this.starRate }));
+      this.queue.push(makeOrder(this.seed, this.nextN++, { menu: this.menu, level: this.level + this.ramp * 8, starRate: this.starRate, thiefRate: this.thiefRate, manyRate: this.manyRate }));
       this.spawnIn = this.pk ? 0.25 : this.nextN < 3 ? this.openGap : this.gap * this.cfg.flow * (this.rushLeft > 0 ? this.rushGap : 1) * (1 - this.ramp * 0.45) * (0.75 + this.rand() * 0.5);
     }
     if (free < 0 || !this.queue.length || this.seatIn > 0) return;
@@ -161,7 +168,7 @@ export class Game {
     if (this.over || !this.cat) return false;
     const { b } = this.cat;
     if (--this.cat.hp > 0) { this.emit('poke', { b }); return true; }
-    this.catGone(); this.earn(this.cfg.catPay); this.emit('shoo', { b, pay: this.cfg.catPay }); return true;
+    this.catGone(); this.shooed++; this.earn(this.cfg.catPay); this.emit('shoo', { b, pay: this.cfg.catPay }); return true;
   }
   blocked(b) { return this.cat?.b === b && !this.no('貓咪霸佔砧板，先點牠趕走'); }
   end() { if (!this.over) { this.over = true; this.emit('end'); } }
@@ -349,7 +356,7 @@ export class Game {
     let pay = c.items.reduce((s, it) => s + Math.round(priceOf(it, this.cfg.price) * (it.q ?? 1)), 0);
     let tip = !clean ? 0 : Math.round(pay * 0.3 * ratio * this.cfg.tip) + Math.min(this.combo - 1, 10) * this.cfg.combo;
     const fast = clean && ratio >= this.cfg.fastAt;   // 手腳快的獎勵
-    if (fast) tip += this.cfg.fastPay;
+    if (fast) { tip += this.cfg.fastPay; this.fastN++; }
     if (c.who === 'star') { pay *= 2; tip *= 2; }
     c.age = 0;
     if (c.who === 'thief' && !this.pk) { c.state = 'flee'; c.owed = pay * 2; this.emit('flee', { i, c, secs }); }
@@ -362,7 +369,7 @@ export class Game {
   catchThief(i) {
     const c = this.seats[i];
     if (c?.state !== 'flee') return false;
-    c.state = 'mad'; c.age = 0; this.earn(c.owed); this.emit('caught', { i, c, pay: c.owed }); return true;
+    c.state = 'mad'; c.age = 0; this.caughtN++; this.earn(c.owed); this.emit('caught', { i, c, pay: c.owed }); return true;
   }
 }
 

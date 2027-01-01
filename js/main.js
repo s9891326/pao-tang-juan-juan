@@ -1,5 +1,5 @@
 // 進入點：選單、單人流程、對戰流程。
-import { DAYS, UPGRADES, ACH, CUSTOMERS, CUST_NAME, ING, PK_UPGRADES, config, unlockedAt } from './data.js';
+import { DAYS, UPGRADES, ACH, CUSTOMERS, CUST_NAME, ING, PK_UPGRADES, CHAPTERS, CHALLENGES, challengeOptions, dayOptions, config, unlockedAt } from './data.js';
 import { Game } from './game.js';
 import { View, img, esc, face } from './view.js';
 import { save, store, unlock, bump, best, buy, track, setUnlockHandler } from './save.js';
@@ -41,20 +41,43 @@ function home() {
   show('home', `<div class="awning"></div>
     <section class="title"><h1 aria-label="刨糖捲捲"><span>刨</span><span>糖</span><span>捲</span><span>捲</span></h1><p>老街花生捲冰淇淋，現刨現捲</p>
       <nav class="menu">
-        <button class="big solo" data-go="days">${img('ui/shop')}<b>開店營業</b><small>${save.day >= DAYS.length ? '15 天全部完成' : `第 ${next} 天：${DAYS[next - 1].name}`}</small></button>
+        <button class="big solo" data-go="days">${img('ui/shop')}<b>開店營業</b><small>${save.day >= DAYS.length ? `${DAYS.length} 天全部完成` : `第 ${next} 天：${DAYS[next - 1].name}`}</small></button>
         <button class="big pk" data-go="pk">${img('ui/bolt')}<b>連線對戰</b><small>2–${MAX_PLAYERS} 人比手快</small></button>
         <button class="big end" data-go="endless">${img('ui/moon')}<b>無限模式</b><small>${save.stats.endlessBest ? `最高 ${save.stats.endlessBest} 位客人` : '氣走三位就收攤'}</small></button>
       </nav>
-      <div class="sub"><button data-go="shop">${img('up/blade')}設備升級</button><button data-go="ach">${img('ui/trophy')}成就 ${got}/${ACH.length}</button><button data-go="how">${img('ing/cilantro')}怎麼玩</button><button data-go="song">${img('ui/star')}主題曲</button><a href="../game-lobby/">${img('ui/home')}回大廳</a>
+      <div class="sub"><button data-go="shop">${img('up/blade')}設備升級</button><button data-go="chs">${img('ui/fire')}挑戰 ${Object.keys(save.ch).length}/${CHALLENGES.length}</button><button data-go="ach">${img('ui/trophy')}成就 ${got}/${ACH.length}</button><button data-go="how">${img('ing/cilantro')}怎麼玩</button><button data-go="song">${img('ui/star')}主題曲</button><a href="../game-lobby/">${img('ui/home')}回大廳</a>
         ${volume()}</div>
     </section><div class="hero">${img('scene/hero')}</div>`,
-  { days, pk: () => pkHome(), endless: () => solo({ endless: true }), shop, ach, how, song });
+  { days, pk: () => pkHome(), endless: () => solo({ endless: true }), shop, chs, ach, how, song });
 }
 
 function days() {
   show('days', `${head('選一天營業', `<span class="purse">${money(save.coins)}</span><button class="btn small" data-go="shop">升級</button>`)}
-    <div class="days">${DAYS.map((d, i) => { const ok = i <= save.day; return `<button class="day ${i === save.day ? 'now' : ''}" data-go="go" data-v="${i}" ${ok ? '' : 'disabled'}><i>${i + 1}</i><b>${ok ? d.name : '？？？'}</b><span>${ok ? (save.stars[i] ? star(save.stars[i]) : `目標 ${d.goal}`) : img('ui/lock', 'ic')}</span></button>`; }).join('')}</div>`,
+    ${CHAPTERS.map((C, k) => `<h2 class="chapter">${C.name}</h2><div class="days">${DAYS.map((d, i) => { if (i < C.from || i >= (CHAPTERS[k + 1]?.from ?? DAYS.length)) return ''; const ok = i <= save.day; return `<button class="day ${i === save.day ? 'now' : ''}" data-go="go" data-v="${i}" ${ok ? '' : 'disabled'}><i>${i + 1}</i><b>${ok ? d.name : '？？？'}</b><span>${ok ? (save.stars[i] ? star(save.stars[i]) : `目標 ${d.goal}`) : img('ui/lock', 'ic')}</span></button>`; }).join('')}</div>`).join('')}`,
   { go: (v) => solo({ day: +v }), shop });
+}
+
+// ---- 挑戰 ----
+function chs() {
+  show('chs', `${head('挑戰', `<span class="purse">${Object.keys(save.ch).length} / ${CHALLENGES.length}</span>`)}
+    <div class="chs">${CHALLENGES.map((c) => `<article class="card ch"><h2>${c.name}</h2><button class="btn small" data-go="go" data-v="${c.id}">${save.ch[c.id] ? '再玩' : '挑戰'}</button><p>${c.desc}</p><small class="${save.ch[c.id] ? 'ok' : ''}">${save.ch[c.id] ? '已完成' : money(c.prize)}</small></article>`).join('')}</div>
+    <p class="foot">挑戰一律用同一套設備，和你買的升級無關。隨時可以玩，不用先解鎖天數。</p>`, { go: (v) => challenge(v) });
+}
+function challenge(id) {
+  const c = CHALLENGES.find((x) => x.id === id), again = () => challenge(id);
+  const game = new Game({ ...challengeOptions(c), seed: (Math.random() * 2 ** 31) | 0 });
+  begin({
+    game, title: c.name, twist: c.twist, onPause: pause,
+    info: () => { const n = Math.min(c.count(game), c.need); return `<span class="${game.dur - game.t < 15 ? 'hot' : ''}">${img('ui/clock', 'ic')}${mmss(Math.max(0, Math.ceil(game.dur - game.t)))}</span><span class="goal ${n >= c.need ? 'ok' : ''}"><i style="width:${n / c.need * 100}%"></i><em>${n} / ${c.need} ${c.unit}</em></span>${line3(game)}${comboTag(game)}`; },
+    onEnd: () => {
+      const first = game.won && !save.ch[id];
+      save.coins += game.revenue + (first ? c.prize : 0); bump('earned', game.revenue);
+      if (first) { save.ch[id] = Date.now(); bump('challenges'); }
+      store(); stop(); chs(); sfx(game.won ? 'win' : 'lose');
+      const why = c.breaks?.(game) ? (game.wrong && id === 'clean' ? '送錯了一次' : '氣走太多客人') : '時間到了';
+      popup(`<small class="eyebrow">${c.name}</small><h2>${game.won ? '挑戰成功！' : why}</h2>${line('進度', `${Math.min(c.count(game), c.need)} / ${c.need} ${c.unit}`)}${line('用時', mmss(game.t))}${line('賺到', money(game.revenue))}${first ? line('首次完成獎金', money(c.prize)) : ''}<button class="btn" data-go="again">再來一次</button><button class="btn alt" data-go="back">選挑戰</button>`, { again, back: closePopup });
+    },
+  }).again = again;
 }
 
 function shop() {
@@ -106,10 +129,10 @@ async function song() {
 }
 
 // ---- 遊戲執行 ----
-function begin({ game, title, tutorial, info, onEnd, onTick, onEvent, onPause, countdown = 0 }) {
+function begin({ game, title, tutorial, twist, info, onEnd, onTick, onEvent, onPause, countdown = 0 }) {
   stop(); closePopup(); app.hidden = true; play.hidden = false;
   const me = run = { game, paused: false, last: performance.now(), hold: countdown };
-  const view = me.view = new View({ root: stage, game, title, tutorial, onPause });
+  const view = me.view = new View({ root: stage, game, title, tutorial, twist, onPause });
   game.emit = (ev, d = {}) => { view.on(ev, d); track(ev, d, game); onEvent?.(ev, d); if (ev === 'end') setTimeout(() => run === me && onEnd(), 700); };
   view.locked = countdown > 0;
   let shown = null;
@@ -154,10 +177,10 @@ const comboTag = (g) => (g.combo > 1 ? `<span class="combo">${img('ui/fire', 'ic
 function solo({ day = 0, endless = false }) {
   const again = () => solo({ day, endless }), D = DAYS[day];
   const launch = () => {
-    const menu = endless ? unlockedAt(Math.max(3, Math.min(save.day, 14))) : unlockedAt(day);
-    const game = new Game({ mode: endless ? 'endless' : 'day', seed: (Math.random() * 2 ** 31) | 0, menu, cfg: config(save.ups), dur: D.dur, gap: endless ? 8 : D.gap, patience: endless ? 42 : D.patience, level: endless ? 4 : day, starRate: D.star ?? 0.1 });
+    const seed = (Math.random() * 2 ** 31) | 0;
+    const game = endless ? new Game({ mode: 'endless', seed, menu: unlockedAt(Math.max(3, Math.min(save.day, DAYS.length - 1))), cfg: config(save.ups), dur: D.dur, gap: 8, patience: 42, level: 4 }) : new Game({ ...dayOptions(day, save.ups), seed });
     begin({
-      game, title: endless ? '無限模式' : `第 ${day + 1} 天`, tutorial: !endless && !save.stars[day] && D.unlock.length > 0, onPause: pause,
+      game, twist: endless ? '' : D.twist, title: endless ? '無限模式' : `第 ${day + 1} 天`, tutorial: !endless && !save.stars[day] && D.unlock.length > 0, onPause: pause,
       info: () => endless ? `<span class="hearts">${[1, 2, 3].map((i) => img('ui/heart', `ic ${i > game.hearts ? 'gone' : ''}`)).join('')}</span><span>${game.served} 位</span><span>${money(game.revenue)}</span>${line3(game)}${comboTag(game)}`
         : `<span class="${game.dur - game.t < 15 ? 'hot' : ''}">${img('ui/clock', 'ic')}${game.closing ? '打烊' : mmss(Math.max(0, Math.ceil(game.dur - game.t)))}</span><span class="goal ${game.revenue >= D.goal ? 'ok' : ''}"><i style="width:${Math.min(100, game.revenue / D.goal * 100)}%"></i><em>${money(game.revenue)} / ${D.goal}</em></span>${line3(game)}${comboTag(game)}`,
       onTick: () => { const h = !endless && game.dur - game.t < 15 && !game.closing; if (h !== run?.hurried && run) { run.hurried = h; hurry(h); } },
@@ -175,10 +198,10 @@ function dayEnd(g, day, again) {
   save.coins += g.revenue; bump('earned', g.revenue);
   if (ok) { save.day = Math.max(save.day, day + 1); save.stars[day] = Math.max(save.stars[day] || 0, n); best('dayDone', save.day); if (day >= 2 && !g.lost && !g.wrong) unlock('perfect'); }
   store(); stop(); days(); sfx(ok ? 'win' : 'lose');
-  popup(`<small class="eyebrow">第 ${day + 1} 天結算</small><h2>${ok ? (day === 14 ? '你是老街第一捲！' : '今天生意真好') : `還差 ${D.goal - g.revenue} 元`}</h2><div class="stars">${star(n)}</div>
+  popup(`<small class="eyebrow">第 ${day + 1} 天結算</small><h2>${ok ? (day === 14 ? '你是老街第一捲！' : day === DAYS.length - 1 ? '你是全台第一捲！' : '今天生意真好') : `還差 ${D.goal - g.revenue} 元`}</h2><div class="stars">${star(n)}</div>
     ${line('營業額', money(g.revenue))}${line('其中小費', money(g.tips))}${line('服務客人', `${g.served} 位`)}${line('氣走客人', `${g.lost} 位`)}${line('最多連續滿意', `${g.bestCombo} 位`)}
     ${ok ? '' : '<p>賺到的錢可以留著。去買設備，再來一次。</p>'}
-    ${ok && day < 14 ? '<button class="btn" data-go="next">下一天</button>' : '<button class="btn" data-go="again">再來一次</button>'}<button class="btn alt" data-go="shop2">去升級</button><button class="btn alt" data-go="back">選天數</button>`,
+    ${ok && day === 14 ? '<p>名聲傳出去了。攤車裝上輪子，明天開始全台巡迴！</p>' : ''}${ok && day < DAYS.length - 1 ? '<button class="btn" data-go="next">下一天</button>' : '<button class="btn" data-go="again">再來一次</button>'}<button class="btn alt" data-go="shop2">去升級</button><button class="btn alt" data-go="back">選天數</button>`,
   { next: () => { closePopup(); solo({ day: day + 1 }); }, again: () => { closePopup(); again(); }, shop2: () => { closePopup(); shop(); }, back: closePopup });
 }
 function endlessEnd(g, again) {
@@ -273,4 +296,4 @@ home();
 const invited = cleanCode(new URLSearchParams(location.search).get('room'));
 if (invited.length === 6) pkHome(invited);
 // 給自動測試用
-window.__ptjj = { get run() { return run; }, get room() { return room; }, save, solo };
+window.__ptjj = { get run() { return run; }, get room() { return room; }, save, solo, challenge };

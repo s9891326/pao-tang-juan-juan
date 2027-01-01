@@ -7,12 +7,14 @@ const A = 'assets/';
 export const img = (p, cls = '') => `<img src="${A}${p}.svg" class="${cls}" alt="" draggable="false">`;
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 export const face = (id) => `<i class="face" style="background-image:url(${A}cust/${/^[a-z]+$/.test(id) ? id : 'granny'}-ok.svg)"></i>`;
-const BINS = ['skin', 'taro', 'peanut', 'pineapple', 'cilantro', 'mochi', 'milk'];
+const BINS = ['skin', 'taro', 'peanut', 'pineapple', 'strawberry', 'sesame', 'cilantro', 'mochi', 'milk'];
+// 第二章才有的料，還沒解鎖就不佔位子
+const LATE = ['strawberry', 'sesame'];
 const TAPS = ['tea', 'melon'];
 // 拿起來的東西：圖、寬度、可以放的地方。點一下會自動放，也可以拖到指定的位置
 const CARRY = {
   skin: { pic: 'station/skin', w: 170, to: '.board' }, powder: { pic: 'station/spoon', w: 110, to: '.board' },
-  taro: { pic: 'station/scoop-taro', w: 74, to: '.board' }, peanut: { pic: 'station/scoop-peanut', w: 74, to: '.board' }, pineapple: { pic: 'station/scoop-pineapple', w: 74, to: '.board' },
+  taro: { pic: 'station/scoop-taro', w: 74, to: '.board' }, peanut: { pic: 'station/scoop-peanut', w: 74, to: '.board' }, pineapple: { pic: 'station/scoop-pineapple', w: 74, to: '.board' }, strawberry: { pic: 'station/scoop-strawberry', w: 74, to: '.board' }, sesame: { pic: 'station/scoop-sesame', w: 74, to: '.board' },
   cilantro: { pic: 'ing/cilantro', w: 84, to: '.board' }, mochi: { pic: 'ing/mochi', w: 80, to: '.board' }, milk: { pic: 'station/milkcan', w: 90, to: '.board' },
   rawballs: { pic: 'station/balls-raw', w: 90, to: '.pot' }, plum: { pic: 'station/shaker', w: 84, to: '.sball' },
   cup: { pic: 'station/cup-empty', w: 62, to: '.cupslot' }, ice: { pic: 'ing/ice', w: 66, to: '.cupslot' }, lid: { pic: 'ing/lid', w: 66, to: '.cupslot' },
@@ -53,25 +55,26 @@ function bubbleHTML(c) {
 }
 
 // 會臨時出現的圖先載好，第一次用到才不會閃一下空白
-const PRELOAD = ['cup-empty', 'cup-ice', 'cup-lid', 'skin', 'roll', 'lay-powder1', 'lay-powder2', 'lay-cilantro', 'lay-mochi', 'lay-milk', 'scoop-taro', 'scoop-peanut', 'scoop-pineapple', 'balls-raw', 'balls-done', 'balls-burnt', 'balls-bag', 'balls-plum'];
+const PRELOAD = ['cup-empty', 'cup-ice', 'cup-lid', 'skin', 'roll', 'lay-powder1', 'lay-powder2', 'lay-cilantro', 'lay-mochi', 'lay-milk', 'scoop-taro', 'scoop-peanut', 'scoop-pineapple', 'scoop-strawberry', 'scoop-sesame', 'balls-raw', 'balls-done', 'balls-burnt', 'balls-bag', 'balls-plum'];
 const kept = [];
 const preload = () => { if (!kept.length) for (const n of PRELOAD) kept.push(Object.assign(new Image(), { src: `${A}station/${n}.svg` })); };
 
 export class View {
-  constructor({ root, game, title, tutorial = false, onPause }) {
+  constructor({ root, game, title, tutorial = false, twist = '', onPause }) {
     Object.assign(this, { root, g: game, tutorial, onPause });
     this.cache = new Map(); this.pointers = new Map(); this.ac = new AbortController();
     preload();
     const g = game;
     const src = (id, pic, name, on = true) => `<button class="src ${id}" data-act="src" data-id="${id}" ${on ? '' : 'disabled'}>${on ? img(pic) : img('ui/lock', 'lk')}<span>${on ? name : '未解鎖'}</span></button>`;
-    root.className = g.pk ? 'pk' : '';
+    root.className = `${g.pk ? 'pk' : ''} ${twist ? `tw-${twist}` : ''}`;
+    const bins = BINS.filter((id) => g.menu.has(id) || !LATE.includes(id));
     root.innerHTML = `
-      <div class="bg"></div>
+      <div class="bg"></div>${twist ? '<div class="sky"></div>' : ''}
       <div class="hud"><button class="hbtn" data-act="pause" aria-label="暫停">${img(g.pk ? 'ui/home' : 'ui/pause')}</button><div class="htitle">${title}</div><div class="hinfo"></div></div>
       <div class="seats">${g.seats.map((_, i) => `<div class="seat" data-act="seat" data-i="${i}"><div class="who"></div><div class="bubble"></div><div class="pat"><i></i></div><div class="fx"></div></div>`).join('')}</div>
       <div class="cat ${g.boards.length > 2 ? 'small' : ''}" data-act="shoo"><div class="cattag"><b>點我 <em>3</em> 下！</b><div class="cattime"><i></i></div></div><div class="catpic">${img('scene/cat')}</div></div>
       <div class="zone prep"><div class="boards n${g.boards.length}">${g.boards.map((_, i) => `<div class="board" data-act="board" data-i="${i}"></div>`).join('')}</div>
-        <div class="bins">${BINS.map((id) => `<button class="ibin ${id}" data-act="src" data-id="${id}" ${g.menu.has(id) ? '' : 'disabled'}>${g.menu.has(id) ? img(`ing/${id}`) : img('ui/lock', 'lk')}<span>${g.menu.has(id) ? ING[id].name : '未解鎖'}</span></button>`).join('')}</div>
+        <div class="bins ${bins.length > 7 ? `wide n${bins.length}` : ''}">${bins.map((id) => `<button class="ibin ${id}" data-act="src" data-id="${id}" ${g.menu.has(id) ? '' : 'disabled'}>${g.menu.has(id) ? img(`ing/${id}`) : img('ui/lock', 'lk')}<span>${g.menu.has(id) ? ING[id].name : '未解鎖'}</span></button>`).join('')}</div>
         <div class="storm"></div></div>
       <div class="zone block" data-act="shave"><div class="blk">${img('station/block')}</div>${img('station/planer', 'planer')}<div class="tray" data-act="src" data-id="powder">${img('station/tray')}${img('station/powder', 'heap')}<b class="cnt"></b></div><div class="lab">左右刨</div></div>
       <div class="zone fry ${g.menu.has('balls') ? '' : 'off'}">

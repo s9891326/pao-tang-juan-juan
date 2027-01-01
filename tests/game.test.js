@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { ACH, CUSTOMERS, DAYS, ING, PK_UPGRADES, UPGRADES, config, unlockedAt } from '../js/data.js';
+import { ACH, CUSTOMERS, DAYS, ING, PK_UPGRADES, UPGRADES, CHALLENGES, SCOOPS, applyMod, config, unlockedAt } from '../js/data.js';
 import { Game, drinkKind, makeOrder, perform, recipeKey, suggest } from '../js/game.js';
-import { simulate } from '../tools/balance.mjs';
+import { challenge, simulate } from '../tools/balance.mjs';
 
 const all = unlockedAt(14);
 const mk = (o = {}) => new Game({ menu: all, cfg: config(), seed: 5, ...o });
@@ -13,7 +13,7 @@ test('同樣的種子，客人和餐點完全一樣', () => {
   for (let i = 0; i < 40; i++) assert.deepEqual(makeOrder(99, i, { menu: all, level: 7 }), makeOrder(99, i, { menu: all, level: 7 }));
 });
 test('只會點已解鎖的東西，配料不超過六格', () => {
-  for (let d = 0; d < 15; d++) for (let i = 0; i < 300; i++) {
+  for (let d = 0; d < DAYS.length; d++) for (let i = 0; i < 300; i++) {
     const m = unlockedAt(d), o = makeOrder(d, i, { menu: m, level: d }), r = o.items[0];
     for (const it of o.items) if (it.type !== 'roll') assert.ok(m.has(it.type));
     for (const s of r.scoops) assert.ok(m.has(s));
@@ -92,14 +92,26 @@ test('搶單賽可以打完，客人不會走掉', () => {
 });
 test('限時賽準時結束', () => { const g = mk({ mode: 'timed', dur: 60 }); while (!g.over) g.tick(0.05); assert.ok(g.t < 60.1); });
 test('每一天用普通手速加上升級都過得了關', () => {
-  for (let d = 0; d < 15; d++) {
-    const u = d > 9 ? { blade: 2, board: 1, fan: 1, recipe: 1 } : d > 4 ? { blade: 1, board: 1 } : {};
+  for (let d = 0; d < DAYS.length; d++) {
+    const u = d > 14 ? { blade: 3, tray: 2, board: 2, fan: 2, recipe: 2, drink: 2 } : d > 9 ? { blade: 2, board: 1, fan: 1, recipe: 1 } : d > 4 ? { blade: 1, board: 1 } : {};
     const avg = [1, 2, 3, 4, 5, 6].reduce((s, x) => s + simulate(d, u, 0.95, x * 31).revenue, 0) / 6;
     assert.ok(avg >= DAYS[d].goal, `第 ${d + 1} 天 ${avg}/${DAYS[d].goal}`);
   }
 });
+test('挑戰：手腳快一點都過得了，慢慢來過不了', () => {
+  for (const c of CHALLENGES) {
+    const wins = (d) => Array.from({ length: 12 }, (_, s) => challenge(c, d, s * 91 + 3).won).filter(Boolean).length;
+    assert.ok(wins(0.7) >= 5, `${c.name} 太難 ${wins(0.7)}`); assert.ok(wins(1.5) <= 4, `${c.name} 太簡單 ${wins(1.5)}`);
+  }
+});
+test('挑戰：不准出錯的，一送錯就結束', () => {
+  const g = mk({ mode: 'day', challenge: CHALLENGES.find((c) => c.id === 'clean') }); g.wrong = 1; g.tick(0.05); assert.ok(g.over); assert.equal(g.won, false);
+});
+test('當天的狀況會改設備，粉盤至少留兩格', () => {
+  assert.equal(applyMod(config(), { powderCap: 0.5 }).powderCap, 4); assert.equal(applyMod(config(), { powderCap: 0.01 }).powderCap, 2); assert.ok(applyMod(config(), { pour: 2 }).pour > config().pour);
+});
 test('需要的圖都在', () => {
-  const extra = ['ing/rawballs', 'ui/hand', ...['spoon', 'milkcan', 'shaker', 'balls-plum', 'cup-ice', 'cup-lid', 'cup-empty', 'cupstack', 'icebucket', 'lids'].map((x) => `station/${x}`)];
+  const extra = ['ing/rawballs', 'ui/hand', ...SCOOPS.map((s) => `station/scoop-${s}`), ...['spoon', 'milkcan', 'shaker', 'balls-plum', 'cup-ice', 'cup-lid', 'cup-empty', 'cupstack', 'icebucket', 'lids'].map((x) => `station/${x}`)];
   const f = [...extra, ...ACH.map((a) => `badge/${a.id}`), ...Object.keys(UPGRADES).map((k) => `up/${k}`), ...Object.keys(ING).map((k) => `ing/${k}`), ...[...CUSTOMERS, 'star', 'thief'].flatMap((c) => ['ok', 'happy', 'mad'].map((m) => `cust/${c}-${m}`))];
   for (const p of f) assert.ok(existsSync(new URL(`../assets/${p}.svg`, import.meta.url)), p);
   assert.equal(new Set(ACH.map((a) => a.id)).size, ACH.length);
